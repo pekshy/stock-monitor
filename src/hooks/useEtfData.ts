@@ -287,9 +287,35 @@ const GLOBAL_CATEGORIES: CategoryRule[] = [
     color: '#ca8a04',
     matches: (id) => {
       const u = id.toUpperCase()
+      // 比价类指标（copper_gold_ratio / oil_copper_ratio）的 id 里也含 GOLD/OIL，
+      // 必须先排除，否则会被贵金属/能源重复收纳，导致卡片多成员、共用 Y 轴失真
+      if (u.includes('RATIO')) return false
       return u === 'GOLD' || u === 'XAU' || u === 'SILVER' || u === 'XAG' || u.includes('GOLD') || u.includes('SILVER')
     },
     defaultIndicator: 'GOLD'
+  },
+  // 铜与两个比价：三者量级差 3 个数量级（12,259 / 3.33 / 0.0074），
+  // 各自单卡独立缩放，不做成同卡多成员——共享 Y 轴会让比值贴成一条直线
+  {
+    id: 'copper',
+    label: '铜价',
+    color: '#b45309',
+    matches: (id) => id.toLowerCase() === 'copper',
+    defaultIndicator: 'copper'
+  },
+  {
+    id: 'copper_gold_ratio',
+    label: '铜金比',
+    color: '#92400e',
+    matches: (id) => id.toLowerCase() === 'copper_gold_ratio',
+    defaultIndicator: 'copper_gold_ratio'
+  },
+  {
+    id: 'oil_copper_ratio',
+    label: '油铜比',
+    color: '#0f766e',
+    matches: (id) => id.toLowerCase() === 'oil_copper_ratio',
+    defaultIndicator: 'oil_copper_ratio'
   },
   {
     id: 'commodities',
@@ -297,6 +323,7 @@ const GLOBAL_CATEGORIES: CategoryRule[] = [
     color: '#16a34a',
     matches: (id) => {
       const u = id.toUpperCase()
+      if (u.includes('RATIO')) return false
       return u.includes('CRUDE') || u.includes('BRENT') || u.includes('OIL') || u.includes('WTI')
     },
     defaultIndicator: 'brent_crude'

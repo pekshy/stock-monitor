@@ -28,6 +28,16 @@ const formatValue = (value: number | null, indicatorId: string): string => {
   if (u === 'DXY' || u.startsWith('DTWEX') || u === 'DOLLAR_INDEX') {
     return value.toFixed(2)
   }
+  // 铜价与两个比价：比价量级只有 0.0074，走 OIL 的 toFixed(2) 会显示成「$0.01」
+  if (u === 'COPPER') {
+    return '$' + value.toLocaleString(undefined, { maximumFractionDigits: 0 })
+  }
+  if (u === 'COPPER_GOLD_RATIO') {
+    return value.toFixed(2)
+  }
+  if (u === 'OIL_COPPER_RATIO') {
+    return value.toFixed(4)
+  }
   if (u === 'GOLD' || u === 'XAU') {
     return '$' + value.toLocaleString(undefined, { maximumFractionDigits: 2 })
   }
@@ -136,6 +146,12 @@ const getIndicatorLabel = (id: string): string => {
     'XAU': '黄金',
     'SILVER': '白银',
     'XAG': '白银',
+    'copper': '铜价',
+    'COPPER': '铜价',
+    'copper_gold_ratio': '铜金比',
+    'COPPER_GOLD_RATIO': '铜金比',
+    'oil_copper_ratio': '油铜比',
+    'OIL_COPPER_RATIO': '油铜比',
     'BITCOIN': 'BTC',
     'BTC': 'BTC',
     'BTCUSD': 'BTC',
@@ -192,6 +208,13 @@ function calculateGoldSilverRatio(seriesList: IndicatorSeries[]): number | null 
 }
 
 const SERIES_COLORS = ['#2563eb', '#dc2626', '#16a34a', '#f59e0b', '#7c3aed', '#ec4899']
+
+// 只给需要解释「怎么读」的指标加脚注，其余卡片保持干净
+const CATEGORY_NOTES: Record<string, string> = {
+  copper: 'LME 铜价（美元/吨）。全球制造业需求与供给扰动的合成，对电网、地产、新能源需求最敏感。',
+  copper_gold_ratio: '铜价 ÷ 金价。顺周期相对避险的强弱，历史上与美债 10Y 同向；比值抬升通常对应增长预期改善。',
+  oil_copper_ratio: '布油 ÷ 铜价。上行偏成本推动（滞胀），下行偏需求扩张（复苏）；与铜金比同看可区分「谁在驱动」。',
+}
 
 interface MultiChartProps {
   seriesList: IndicatorSeries[]
@@ -593,6 +616,12 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
           北向：外资经沪深股通净买A股｜南向：内资经港股通净买港股
         </div>
       )}
+
+      {CATEGORY_NOTES[category.id] && (
+        <div className="mt-2 pt-2 border-t border-gray-100 text-xs text-gray-400 leading-relaxed">
+          {CATEGORY_NOTES[category.id]}
+        </div>
+      )}
     </div>
   )
 }
@@ -603,7 +632,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
  */
 const OVERSEAS_CATEGORY_IDS = [
   'dollar_index', 'treasury_yield_curve', 'inflation_us', 'fear_index', 'sox_index',
-  'precious_metals', 'commodities', 'crypto',
+  'precious_metals', 'copper', 'copper_gold_ratio', 'oil_copper_ratio', 'commodities', 'crypto',
 ]
 const CHINA_CATEGORY_IDS = [
   'cny_exchange', 'interest_rate', 'cn_bond_yield', 'cn_macro', 'cn_index', 'a_stock_volume',
