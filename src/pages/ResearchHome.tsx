@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect, useCallback } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { FileText, Zap, StickyNote, RefreshCw, CloudOff, ChevronRight, ChevronDown, TrendingUp, Flame, Building2, Layers, X } from 'lucide-react'
-import { INDUSTRY_DATA, TREE, isGrouped, treeLeaves, type TreeStage, type TreeLeaf } from '../research/data'
+import { INDUSTRY_DATA, TREE, isStage, treeLeaves, type TreeItem, type TreeStage } from '../research/data'
 import { useIntel, useCloudCompanies, parseList, type CloudNote, type CompanyRecord } from '../research/api'
 import { fmtDate } from '../research/format'
 import { CompanyTable } from './ResearchCompanies'
@@ -178,12 +178,11 @@ const ResearchHome: React.FC = () => {
     return treeLeaves(seg).find(s => s.name === sub) ?? null
   }, [seg, sub])
 
-  // 当前选中工艺阶段（仅带中间层的环节，如半导体设备）
+  // 当前选中的中间层（工艺阶段 / 分组细分，如半导体设备的前道、算力硬件的光模块 / 光器件）
   const stageInfo = useMemo(() => {
     if (!seg || !stage) return null
-    const v = TREE[seg]
-    if (!isGrouped(v)) return null
-    return v.find(s => s.id === stage) ?? null
+    const hit = TREE[seg]?.find(x => isStage(x) && x.id === stage)
+    return hit && isStage(hit) ? (hit as TreeStage) : null
   }, [seg, stage])
 
   /** 当前环节允许的 seg 取值：环节自身 + 其下细分 id。
@@ -197,10 +196,10 @@ const ResearchHome: React.FC = () => {
   }, [industry, seg])
 
   /** 范围企业池（口径同原工作台 currentCompanies）：
-      行业过滤 → 环节按 c.seg（含该环节下的细分 id）→ 阶段按并集 → 细分按 TREE 名单精确匹配公司名。
+      行业过滤 → 环节按 c.seg（含该环节下的细分 id）→ 中间层按并集 → 细分按 TREE 名单精确匹配公司名。
       选了细分时以 TREE 名单为准：同一家公司可能被列在多个细分下（如金山办公既在
       AI 编程又在 AI 办公），而 c.seg 只能取一个值，此时再用 seg 卡会误杀。
-      分支顺序不可调换：sub > stage > 环节，保证细分精确名单不被阶段的并集覆盖。 */
+      分支顺序不可调换：sub > stage（中间层）> 环节，保证细分精确名单不被中间层的并集覆盖。 */
   const scopePool = useMemo(() => {
     let list = cloudCompanies
     if (seg && sub) {
@@ -209,15 +208,18 @@ const ResearchHome: React.FC = () => {
       // 先按行业卡会把它们从名单里误杀，导致左侧显示 13 家、右侧只剩 9 家。
       const names = subInfo?.companies ?? []
       list = list.filter(c => names.includes(c.name))
+    } else if (seg && stageInfo) {
+      // 中间层级：该阶段下全部子细分企业并集去重（同一家公司可出现在多个子细分里，如新凯来）
+      const names = new Set(stageInfo.leaves.flatMap(l => l.companies ?? []))
+      list = list.filter(c => names.has(c.name))
+    } else if (seg && (TREE[seg] ?? []).some(isStage)) {
+      // 环节级、且该环节含中间层（算力硬件 / 半导体设备）：取全部细分名单的并集，
+      // 同样不按行业卡——光模块五段里的公司多挂在 semiconductor/quantum 下。
+      const names = new Set(treeLeaves(seg).flatMap(l => l.companies ?? []))
+      list = list.filter(c => names.has(c.name) || c.seg === seg)
     } else {
       if (industry) list = list.filter(c => c.industry === industry)
-      if (seg && stageInfo) {
-        // 阶段级：该阶段下全部设备种类企业并集去重（同一家公司可出现在多个设备种类里，如新凯来）
-        const names = new Set(stageInfo.leaves.flatMap(l => l.companies ?? []))
-        list = list.filter(c => names.has(c.name))
-      } else if (seg) {
-        list = list.filter(c => (segKeys ? !!c.seg && segKeys.has(c.seg) : c.seg === seg))
-      }
+      if (seg) list = list.filter(c => (segKeys ? !!c.seg && segKeys.has(c.seg) : c.seg === seg))
     }
     return list
   }, [cloudCompanies, industry, seg, stage, sub, subInfo, stageInfo, segKeys])
@@ -347,7 +349,7 @@ const ResearchHome: React.FC = () => {
         {/* 当前范围卡 */}
         {segInfo && (
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 px-5 py-4 mb-4">
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="text-gray-500">{segInfo.industryName}</span>
               {segInfo.seg && (
                 <>
@@ -597,10 +599,8 @@ const IndustryTree: React.FC<{
                 {expandedInds.includes(id) && (
                   <div className="bg-gray-50/60">
                     {ind.segs.map(s => {
-                      const segVal = TREE[s.id]
-                      const grouped = isGrouped(segVal)
-                      const stages = grouped ? (segVal as TreeStage[]) : []
-                      const subs = grouped ? [] : ((segVal as TreeLeaf[]) ?? [])
+                      const items = (TREE[s.id] ?? []) as TreeItem[]
+                      const leafCount = treeLeaves(s.id).length
                       return (
                         <div key={s.id}>
                           <button
@@ -610,57 +610,55 @@ const IndustryTree: React.FC<{
                             <span className="truncate">{s.name}</span>
                             <span className="shrink-0 flex items-center gap-1.5">
                               {s.heat && <span className="text-[11px] text-gray-400">{s.heat}</span>}
-                              {grouped && stages.length > 0 && <span className="text-[10px] text-gray-300">{stages.length} 工艺阶段</span>}
-                              {!grouped && subs.length > 0 && <span className="text-[10px] text-gray-300">{subs.length} 细分</span>}
+                              {leafCount > 0 && <span className="text-[10px] text-gray-300">{leafCount} 细分</span>}
                             </span>
                           </button>
-                          {/* 第三级：带「工艺阶段」中间层的环节（如半导体设备），先列阶段再列设备种类 */}
-                          {expandedSeg === s.id && grouped && (
+                          {/* 第三级：细分，或「中间层」（如光模块 / 光器件）——中间层展开后才是第四级 */}
+                          {expandedSeg === s.id && items.length > 0 && (
                             <div className="bg-gray-50">
-                              {stages.map(st => (
-                                <div key={st.id}>
-                                  <button
-                                    onClick={() => pickStage(st.id)}
-                                    className={`w-full text-left pl-11 pr-4 py-1 text-xs hover:bg-gray-100 flex items-center gap-1.5 ${stage === st.id ? 'text-blue-700 font-semibold' : 'text-gray-600'}`}
-                                    title={st.desc || st.name}
-                                  >
-                                    <span className="truncate">{st.name}</span>
-                                    <span className="shrink-0 text-gray-300 ml-auto">{st.leaves.length}</span>
-                                  </button>
-                                  {/* 第四级：设备种类（阶段展开时展示，点击直达该设备种类的企业名单） */}
-                                  {expandedStage === st.id && st.leaves.length > 0 && (
-                                    <div className="bg-gray-100/70">
-                                      {st.leaves.map(sb => (
-                                        <button
-                                          key={sb.name}
-                                          onClick={() => pickSub(sb.name)}
-                                          className={`w-full text-left pl-16 pr-4 py-1 text-xs hover:bg-gray-200/60 flex items-center gap-1.5 ${sub === sb.name ? 'text-blue-700 font-medium' : 'text-gray-500'}`}
-                                          title={sb.desc || sb.name}
-                                        >
-                                          <span className="truncate">{sb.name}</span>
-                                          {sb.companies?.length ? <span className="shrink-0 text-gray-400 ml-auto">{sb.companies.length}</span> : null}
-                                        </button>
-                                      ))}
+                              {items.map(it => {
+                                if (isStage(it)) {
+                                  return (
+                                    <div key={it.id}>
+                                      <button
+                                        onClick={() => pickStage(it.id)}
+                                        className={`w-full text-left pl-11 pr-4 py-1 text-xs hover:bg-gray-100 flex items-center gap-1.5 ${stage === it.id ? 'text-blue-700 font-semibold' : 'text-gray-600'}`}
+                                        title={it.desc || it.name}
+                                      >
+                                        <span className="truncate">{it.name}</span>
+                                        <span className="shrink-0 text-gray-300 ml-auto">{it.leaves.length}</span>
+                                      </button>
+                                      {/* 第四级：中间层下的细分（点击直达该细分的企业名单） */}
+                                      {expandedStage === it.id && it.leaves.length > 0 && (
+                                        <div className="bg-gray-100/70">
+                                          {it.leaves.map(sb => (
+                                            <button
+                                              key={sb.name}
+                                              onClick={() => pickSub(sb.name)}
+                                              className={`w-full text-left pl-16 pr-4 py-1 text-xs hover:bg-gray-200/60 flex items-center gap-1.5 ${sub === sb.name ? 'text-blue-700 font-medium' : 'text-gray-500'}`}
+                                              title={sb.desc || sb.name}
+                                            >
+                                              <span className="truncate">{sb.name}</span>
+                                              {sb.companies?.length ? <span className="shrink-0 text-gray-400 ml-auto">{sb.companies.length}</span> : null}
+                                            </button>
+                                          ))}
+                                        </div>
+                                      )}
                                     </div>
-                                  )}
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                          {/* 第三级：无中间层的环节，直接列细分（原行为） */}
-                          {expandedSeg === s.id && !grouped && subs.length > 0 && (
-                            <div className="bg-gray-50">
-                              {subs.map(sb => (
-                                <button
-                                  key={sb.name}
-                                  onClick={() => pickSub(sb.name)}
-                                  className={`w-full text-left pl-12 pr-4 py-1 text-xs hover:bg-gray-100 flex items-center gap-1.5 ${sub === sb.name ? 'text-blue-700 font-medium' : 'text-gray-500'}`}
-                                  title={sb.desc || sb.name}
-                                >
-                                  <span className="truncate">{sb.name}</span>
-                                  {sb.companies?.length ? <span className="shrink-0 text-gray-300 ml-auto">{sb.companies.length}</span> : null}
-                                </button>
-                              ))}
+                                  )
+                                }
+                                return (
+                                  <button
+                                    key={it.name}
+                                    onClick={() => pickSub(it.name)}
+                                    className={`w-full text-left pl-12 pr-4 py-1 text-xs hover:bg-gray-100 flex items-center gap-1.5 ${sub === it.name ? 'text-blue-700 font-medium' : 'text-gray-500'}`}
+                                    title={it.desc || it.name}
+                                  >
+                                    <span className="truncate">{it.name}</span>
+                                    {it.companies?.length ? <span className="shrink-0 text-gray-300 ml-auto">{it.companies.length}</span> : null}
+                                  </button>
+                                )
+                              })}
                             </div>
                           )}
                         </div>

@@ -1,4 +1,4 @@
-import { TREE, INDUSTRY_DATA, isGrouped } from './data'
+import { TREE, INDUSTRY_DATA, isStage, type TreeValue } from './data'
 
 /** 企业所属的一处产业链位置（行业 → 环节 → 工艺阶段 → 细分）。 */
 export interface CompanyChainLocation {
@@ -76,10 +76,13 @@ export function findCompanyLocations(name?: string | null): CompanyChainLocation
   for (const [segId, value] of Object.entries(TREE)) {
     const meta = SEG_INDEX.get(segId)
     if (!meta) continue
-    // 统一成 { leaf, stage } 列表：分组环节展开各阶段，扁平环节 stage 为 null
-    const entries = isGrouped(value)
-      ? value.flatMap(st => st.leaves.map(leaf => ({ leaf, stage: st as { id: string; name: string } | null })))
-      : (value as { name: string; companies?: string[] }[]).map(leaf => ({ leaf, stage: null }))
+    // 统一成 { leaf, stage } 列表：中间层展开其子细分并回填 stage，平级细分 stage 为 null
+    // （同一环节里中间层与平级细分可混排，如算力硬件：光模块 / 光器件 一组 + OCS / 整机 / 液冷 / IDC）
+    type StageRef = { id: string; name: string } | null
+    const entries = (value as TreeValue).flatMap(it =>
+      isStage(it)
+        ? it.leaves.map(leaf => ({ leaf, stage: { id: it.id, name: it.name } as StageRef }))
+        : [{ leaf: it, stage: null as StageRef }])
     for (const { leaf, stage } of entries) {
       if ((leaf.companies ?? []).includes(name)) {
         out.push({
