@@ -264,12 +264,14 @@ const CompanyDetail: React.FC = () => {
         )}
       </div>
 
-      {/* 国际巨头：国产替代对标关系 */}
+      {/* 备注：国际巨头为国产替代对标，早期公司多为数据口径提示 */}
       {company.note && (
         <div className="bg-indigo-50/60 rounded-xl border border-indigo-100 px-5 py-3.5 mb-4">
           <div className="flex items-center gap-2 mb-1.5">
             <Scale className="h-3.5 w-3.5 text-indigo-600" />
-            <span className="text-xs font-bold text-indigo-900">国产替代对标</span>
+            <span className="text-xs font-bold text-indigo-900">
+              {company.note.startsWith('口径提示') ? '数据口径' : '国产替代对标'}
+            </span>
           </div>
           <p className="text-[13px] text-indigo-800/90 leading-relaxed">{company.note}</p>
         </div>
