@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useMemo } from 'react'
 import { supabase } from '../utils/supabase'
 import { COMPANIES, INTEL_FALLBACK, ANN_FALLBACK, type ResearchCompany } from './data'
 import type { ResearchQuote } from './quotes'
@@ -46,14 +46,20 @@ export interface CloudCompanyRow {
  * Supabase 服务端有单次返回行数上限（默认 1000），单纯 .limit(2000) 仍会被截到 1000，
  * 企业池已超千行，超出部分（按排序落在末尾的公司）会静默丢失，因此这里按 range 翻页取。
  */
-async function fetchTable<T>(table: string, order: string, limit = 5000): Promise<T[] | null> {
+async function fetchTable<T>(
+  table: string,
+  order: string,
+  limit = 5000,
+  /** 只取 >= since 的行（服务端过滤，减少传输量） */
+  since?: { col: string; value: string },
+): Promise<T[] | null> {
   try {
     const pageSize = 1000
     const out: T[] = []
     for (let from = 0; from < limit; from += pageSize) {
-      const { data, error } = await supabase
-        .from(table).select('*').order(order, { ascending: false })
-        .range(from, from + pageSize - 1)
+      let q = supabase.from(table).select('*').order(order, { ascending: false })
+      if (since) q = q.gte(since.col, since.value)
+      const { data, error } = await q.range(from, from + pageSize - 1)
       if (error) throw error
       const rows = (data ?? []) as T[]
       out.push(...rows)
@@ -79,6 +85,22 @@ export function parseList(s: string | string[] | null | undefined): string[] {
 
 // ---------- 行业情报（研报 / 事件 / 笔记） ----------
 
+/**
+ * 研报 / 重大事件的保留窗口（天，含今天）。
+ * 前端只展示、云端只保留最近 7 天——两侧口径必须一致：
+ * 云端清理脚本 scripts/research-sync/prune_cloud.py 的 RETENTION_DAYS 也是 7。
+ * 研究笔记不在范围内，长期积累不清理。
+ */
+export const INTEL_RETENTION_DAYS = 7
+
+/** 情报窗口起点（ISO 日期串）：7 天保留 = 含今天在内往前数 7 个日历日 */
+export function intelCutoff(days = INTEL_RETENTION_DAYS): string {
+  const d = new Date()
+  d.setDate(d.getDate() - (days - 1))
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+
 export interface IntelData {
   reports: CloudReport[]
   events: CloudEvent[]
@@ -87,11 +109,14 @@ export interface IntelData {
   cloudOk: boolean
   loading: boolean
   refresh: () => void
+  /** 情报窗口起点（ISO 日期），UI 上用它标注「近 7 天」 */
+  cutoff: string
 }
 
 export function useIntel(): IntelData {
-  const [reports, setReports] = useState<CloudReport[]>(() => INTEL_FALLBACK.reports as CloudReport[])
-  const [events, setEvents] = useState<CloudEvent[]>(() => INTEL_FALLBACK.events as CloudEvent[])
+  const cutoff = useMemo(() => intelCutoff(), [])
+  const [reports, setReports] = useState<CloudReport[]>([])
+  const [events, setEvents] = useState<CloudEvent[]>([])
   const [notes, setNotes] = useState<CloudNote[]>([])
   const [cloudOk, setCloudOk] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -104,23 +129,25 @@ export function useIntel(): IntelData {
     setLoading(true)
     ;(async () => {
       const [r, e, n] = await Promise.all([
-        fetchTable<CloudReport>('research_reports', 'date'),
-        fetchTable<CloudEvent>('research_events', 'date'),
+        fetchTable<CloudReport>('research_reports', 'date', 5000, { col: 'date', value: cutoff }),
+        fetchTable<CloudEvent>('research_events', 'date', 5000, { col: 'date', value: cutoff }),
         fetchTable<CloudNote>('research_notes', 'occurred_at'),
       ])
       if (!alive) return
       const ok = r !== null || e !== null
       setCloudOk(ok)
-      // 云端可用用云端（云端为空表也尊重空表）；不可达才用兜底
-      setReports(ok ? (r ?? []) : INTEL_FALLBACK.reports as CloudReport[])
-      setEvents(ok ? (e ?? []) : INTEL_FALLBACK.events as CloudEvent[])
+      // 云端可用用云端（云端为空表也尊重空表）；不可达才用兜底。
+      // 兜底是打包时的静态快照，同样要过 7 天窗口——过期数据宁可空着也不展示。
+      const inWindow = <T extends { date: string }>(rows: T[]): T[] => rows.filter(x => x.date >= cutoff)
+      setReports(inWindow(ok ? (r ?? []) : INTEL_FALLBACK.reports as CloudReport[]))
+      setEvents(inWindow(ok ? (e ?? []) : INTEL_FALLBACK.events as CloudEvent[]))
       setNotes(n ?? [])
       setLoading(false)
     })()
     return () => { alive = false }
-  }, [tick])
+  }, [tick, cutoff])
 
-  return { reports, events, notes, cloudOk, loading, refresh }
+  return { reports, events, notes, cloudOk, loading, refresh, cutoff }
 }
 
 // ---------- 企业库（云端为准，内置兜底） ----------

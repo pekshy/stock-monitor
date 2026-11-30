@@ -2,7 +2,7 @@ import React, { useMemo, useState, useEffect, useCallback } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { FileText, Zap, StickyNote, RefreshCw, CloudOff, ChevronRight, ChevronDown, TrendingUp, Flame, Building2, Layers, X } from 'lucide-react'
 import { INDUSTRY_DATA, TREE, isStage, treeLeaves, type TreeItem, type TreeStage } from '../research/data'
-import { useIntel, useCloudCompanies, parseList, type CloudNote, type CompanyRecord } from '../research/api'
+import { useIntel, useCloudCompanies, parseList, INTEL_RETENTION_DAYS, type CloudNote, type CompanyRecord } from '../research/api'
 import { fmtDate } from '../research/format'
 import { CompanyTable } from './ResearchCompanies'
 import { useWatchlist } from '../research/watchlist'
@@ -78,7 +78,7 @@ function softMatch(itemIndustry: string | null, itemSeg: string | null, itemSub:
 }
 
 const ResearchHome: React.FC = () => {
-  const { reports, events, notes, cloudOk, loading, refresh } = useIntel()
+  const { reports, events, notes, cloudOk, loading, refresh, cutoff } = useIntel()
   const { companies: cloudCompanies, loading: coLoading, refresh: coRefresh, quoteDate } = useCloudCompanies()
   const watch = useWatchlist()
   const { refresh: refreshStocks } = useStockContext()
@@ -511,9 +511,15 @@ const ResearchHome: React.FC = () => {
                 </button>
               ))}
               <div className="ml-auto flex items-center gap-2 pr-2">
+                <span
+                  className="hidden sm:inline text-[11px] text-gray-400 whitespace-nowrap"
+                  title={`研报与重大事件只保留最近 ${INTEL_RETENTION_DAYS} 天（${cutoff} 起），更早的已从云端清理`}
+                >
+                  近 {INTEL_RETENTION_DAYS} 天
+                </span>
                 {!cloudOk && !loading && (
-                  <span className="flex items-center gap-1 text-xs text-amber-600" title="Supabase 未连通，展示内置兜底数据">
-                    <CloudOff className="h-3.5 w-3.5" /> 离线兜底
+                  <span className="flex items-center gap-1 text-xs text-amber-600" title="Supabase 未连通，且内置兜底快照已超出保留窗口">
+                    <CloudOff className="h-3.5 w-3.5" /> 离线
                   </span>
                 )}
                 <button
@@ -529,7 +535,9 @@ const ResearchHome: React.FC = () => {
             <div className="divide-y divide-gray-50">
               {loading && <div className="px-5 py-10 text-center text-sm text-gray-400">加载中...</div>}
               {!loading && current.list.length === 0 && (
-                <div className="px-5 py-10 text-center text-sm text-gray-400">该范围暂无内容</div>
+                <div className="px-5 py-10 text-center text-sm text-gray-400">
+                  该范围近 {INTEL_RETENTION_DAYS} 天暂无内容
+                </div>
               )}
               {!loading && tab === 'reports' && filteredReports.map(r => (
                 <a key={r.url} href={r.url} target="_blank" rel="noreferrer"

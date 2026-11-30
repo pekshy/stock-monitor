@@ -1,0 +1,28 @@
+name: intel-prune
+
+# 行业情报保留窗口清理：只删过期行，不抓数据。
+# 研报 / 重大事件保留 7 天（与前端 src/research/api.ts 的 INTEL_RETENTION_DAYS 同口径），
+# 个股公告保留 92 天。没有这一步，云端会一直积累历史行，前端窗口过滤只是「看不见」而非「不存在」。
+# 依赖 Secrets：SUPABASE_URL、SUPABASE_SERVICE_KEY
+on:
+  schedule:
+    # 每天 UTC 23:30 = 北京时间 07:30，赶在开盘前跑完
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Prune expired cloud rows
+        run: python scripts/research-sync/prune_cloud.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}

@@ -33,8 +33,10 @@ jobs:
             exit 1
           fi
 
+      # 回溯 7 天 = 一次同步即补齐整个保留窗口，即使上一周漏跑也不会留下空洞。
+      # 与 prune_cloud.py 的 research_reports/research_events=7 天对齐。
       - name: Sync intel (reports + events)
-        run: python scripts/research-sync/update_intel_to_db.py --event-days 2 --reports 2
+        run: python scripts/research-sync/update_intel_to_db.py --event-days 7 --reports 7
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
