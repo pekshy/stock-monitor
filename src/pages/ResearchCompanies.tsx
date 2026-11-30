@@ -8,8 +8,12 @@ import { useWatchlist } from '../research/watchlist'
 import { fundDateNum, fmtDate } from '../research/format'
 import { fmtCapLive, currencyOfCode, capInCny, marketOfCode, MARKET_LABEL, pctClass, fmtPctLive, type MarketId } from '../research/quotes'
 
-type CoFilter = 'all' | 'listed' | 'unlisted'
-type MarketFilter = MarketId | 'all'
+/**
+ * 企业名单的单维视图：上市状态与上市市场合并成一条 tab（互斥单选）。
+ * 顺序固定：全部 → 上市 → A股 → 港股 → 美股 → 未上市。
+ * 「其他」市场（日/台/韩/欧）不单独占 tab，仍归在「全部」「上市」里。
+ */
+type CoView = 'all' | 'listed' | 'unlisted' | Exclude<MarketId, 'OTHER'>
 
 /** 排序：上市在前（市值降序），未上市在后（最近融资倒序；披露越细越靠前，无日期最后） */
 export function coSort(list: CompanyRecord[]): CompanyRecord[] {
@@ -37,94 +41,66 @@ export const CompanyTable: React.FC<{
     toggle: (c: CompanyRecord) => Promise<{ error?: string }>
   }
 }> = ({ pool, loading, pageSize = 20, canEdit, onDescSaved, quoteDate, watch }) => {
-  const [filter, setFilter] = useState<CoFilter>('all')
-  const [market, setMarket] = useState<MarketFilter>('all')
+  const [view, setView] = useState<CoView>('all')
   const [q, setQ] = useState('')
   const [page, setPage] = useState(1)
 
-  useEffect(() => { setPage(1) }, [filter, market, q, pool])
+  useEffect(() => { setPage(1) }, [view, q, pool])
 
   const filtered = useMemo(() => {
     let list = pool
-    if (filter === 'listed') list = list.filter(c => c.listed)
-    if (filter === 'unlisted') list = list.filter(c => !c.listed)
-    // 市场筛选只对上市场所有意义：未上市企业没有交易所归属，选中市场时一并排除
-    if (market !== 'all') list = list.filter(c => c.listed && marketOfCode(c.code) === market)
+    if (view === 'listed') list = list.filter(c => c.listed)
+    else if (view === 'unlisted') list = list.filter(c => !c.listed)
+    else if (view !== 'all') list = list.filter(c => c.listed && marketOfCode(c.code) === view)
     const kw = q.trim()
     if (kw) list = list.filter(c => c.name.includes(kw) || (c.code ?? '').includes(kw) || (c.desc ?? '').includes(kw))
     return coSort(list)
-  }, [pool, filter, market, q])
+  }, [pool, view, q])
 
-  /** 各市场上市家数（口径固定为全池，不随上市/未上市 tab 变化） */
-  const marketCounts = useMemo(() => {
-    const acc: Record<MarketId, number> = { A: 0, HK: 0, US: 0, OTHER: 0 }
+  /** 各 tab 家数：口径固定为全池，不随当前选中项变化 */
+  const counts = useMemo(() => {
+    const acc = { all: pool.length, listed: 0, unlisted: 0, A: 0, HK: 0, US: 0 }
     for (const c of pool) {
-      if (!c.listed) continue
+      if (!c.listed) { acc.unlisted += 1; continue }
+      acc.listed += 1
       const m = marketOfCode(c.code)
-      if (m) acc[m] += 1
+      if (m === 'A' || m === 'HK' || m === 'US') acc[m] += 1
     }
     return acc
   }, [pool])
 
-  /** 选中市场时同步切到「上市」，避免出现「未上市 + A 股」这种空集合 */
-  const pickMarket = (m: MarketFilter) => {
-    setMarket(m)
-    if (m !== 'all' && filter === 'unlisted') setFilter('listed')
-  }
-
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
   const pageRows = filtered.slice((page - 1) * pageSize, page * pageSize)
 
-  const tabs: { key: CoFilter; label: string; n: number }[] = [
-    { key: 'all', label: '全部', n: pool.length },
-    { key: 'listed', label: '上市', n: pool.filter(c => c.listed).length },
-    { key: 'unlisted', label: '未上市', n: pool.filter(c => !c.listed).length },
+  const tabs: { key: CoView; label: string; n: number; title: string }[] = [
+    { key: 'all', label: '全部', n: counts.all, title: '不限上市状态与市场' },
+    { key: 'listed', label: '上市', n: counts.listed, title: '全部已上市企业' },
+    { key: 'A', label: MARKET_LABEL.A, n: counts.A, title: '只看 A 股（沪深北）上市公司' },
+    { key: 'HK', label: MARKET_LABEL.HK, n: counts.HK, title: '只看港股上市公司' },
+    { key: 'US', label: MARKET_LABEL.US, n: counts.US, title: '只看美股上市公司' },
+    { key: 'unlisted', label: '未上市', n: counts.unlisted, title: '未上市公司与一级市场标的' },
   ]
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-gray-100 px-3 py-2">
-        {/* 上市状态：主导航式 tab，无容器 */}
-        <div className="flex items-center gap-0.5 shrink-0">
+        {/* 全部 / 上市 / A股 / 港股 / 美股 / 未上市：一条互斥的 tab 组 */}
+        <div className="flex items-center gap-0.5 flex-wrap min-w-0">
           {tabs.map(t => (
             <button
               key={t.key}
-              onClick={() => setFilter(t.key)}
+              onClick={() => setView(t.key)}
+              title={t.title}
               className={`px-2.5 py-1 text-[13px] rounded-lg whitespace-nowrap transition-colors ${
-                filter === t.key ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-500 hover:bg-gray-50'}`}
+                view === t.key ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-500 hover:bg-gray-50'}`}
             >
               {t.label}
-              <span className={`ml-1 text-[11px] tabular-nums ${filter === t.key ? 'text-blue-400' : 'text-gray-400'}`}>{t.n}</span>
+              <span className={`ml-1 text-[11px] tabular-nums ${view === t.key ? 'text-blue-400' : 'text-gray-400'}`}>{t.n}</span>
             </button>
           ))}
         </div>
 
-        <span className="hidden sm:block h-4 w-px bg-gray-200 shrink-0" />
-
-        {/* 市场：分段控件（灰底容器 + 选中白底），与上方 tab 在视觉上区分为「筛选器」 */}
-        <div className="flex items-center gap-0.5 p-0.5 rounded-lg bg-gray-100/80 shrink-0">
-          {(['all', 'A', 'HK', 'US', 'OTHER'] as MarketFilter[]).map(m => (
-            <button
-              key={m}
-              onClick={() => pickMarket(m)}
-              title={
-                m === 'all' ? '不限上市市场'
-                  : m === 'OTHER' ? '日本、中国台湾、韩国、欧洲等市场（A 股 / 港股 / 美股之外）'
-                    : `只看${MARKET_LABEL[m]}上市公司`}
-              className={`px-2.5 py-1 text-xs rounded-md whitespace-nowrap transition-colors ${
-                market === m
-                  ? 'bg-white text-gray-900 font-medium shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'}`}
-            >
-              {m === 'all' ? '全部市场' : MARKET_LABEL[m]}
-              {m !== 'all' && (
-                <span className={`ml-1 tabular-nums ${market === m ? 'text-gray-400' : 'text-gray-400'}`}>{marketCounts[m]}</span>
-              )}
-            </button>
-          ))}
-        </div>
-
-        <div className="ml-auto flex items-center gap-2.5 min-w-0 shrink-0">
+        <div className="ml-auto flex items-center gap-2.5 min-w-0 w-full sm:w-auto">
           {quoteDate && (
             <span
               className="hidden 2xl:inline text-[11px] text-gray-400 whitespace-nowrap"
@@ -133,13 +109,13 @@ export const CompanyTable: React.FC<{
               行情 {quoteDate.slice(5).replace('-', '/')}
             </span>
           )}
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-none min-w-0">
             <Search className="h-4 w-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               value={q}
               onChange={e => setQ(e.target.value)}
               placeholder="搜索公司 / 代码 / 业务"
-              className="pl-9 pr-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400 w-40 sm:w-52"
+              className="pl-9 pr-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400 w-full sm:w-52"
             />
           </div>
         </div>
