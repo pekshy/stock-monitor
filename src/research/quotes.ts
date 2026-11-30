@@ -70,6 +70,27 @@ export function currencyOfCode(code?: string | null): string | null {
   return SUFFIX_CCY[code.split('.').pop()!.toUpperCase()] ?? null
 }
 
+/** 上市市场：A=A 股 / HK=港股 / US=美股 / OTHER=日韩台欧等其他市场 */
+export type MarketId = 'A' | 'HK' | 'US' | 'OTHER'
+
+export const MARKET_LABEL: Record<MarketId, string> = {
+  A: 'A股', HK: '港股', US: '美股', OTHER: '其他',
+}
+
+/**
+ * 按代码后缀判断上市市场（与 currencyOfCode 同源，理由一致：档案里的 market 字段有错标）。
+ * 无后缀视为美股（如 NVDA、TSLA）；未上市企业 code 为「—」，返回 null。
+ */
+export function marketOfCode(code?: string | null): MarketId | null {
+  if (!code || code === '—' || code === '-') return null
+  if (!code.includes('.')) return 'US'
+  const s = code.split('.').pop()!.toUpperCase()
+  if (s === 'SH' || s === 'SZ' || s === 'BJ') return 'A'
+  if (s === 'HK') return 'HK'
+  if (s === 'US') return 'US'
+  return 'OTHER'
+}
+
 /** 市值（亿元）→「¥8,790.1亿」；币种缺省时不带符号，只出数字 */
 export function fmtCapLive(
   v: number | string | null | undefined,
