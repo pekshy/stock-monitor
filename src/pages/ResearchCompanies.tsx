@@ -83,39 +83,54 @@ export const CompanyTable: React.FC<{
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100">
-      <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 px-3 py-2">
-        {tabs.map(t => (
-          <button
-            key={t.key}
-            onClick={() => setFilter(t.key)}
-            className={`px-3 py-1.5 text-sm rounded-lg whitespace-nowrap shrink-0 transition-colors ${
-              filter === t.key ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-500 hover:bg-gray-50'}`}
-          >
-            {t.label} <span className="text-xs text-gray-400">{t.n}</span>
-          </button>
-        ))}
-        <span className="mx-0.5 hidden sm:block w-px h-5 bg-gray-100" />
-        {/* 市场筛选整体成组，窄屏时整组换行，避免最后一个按钮被挤到单独一行 */}
-        <div className="flex items-center gap-1 flex-wrap">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-gray-100 px-3 py-2">
+        {/* 上市状态：主导航式 tab，无容器 */}
+        <div className="flex items-center gap-0.5 shrink-0">
+          {tabs.map(t => (
+            <button
+              key={t.key}
+              onClick={() => setFilter(t.key)}
+              className={`px-2.5 py-1 text-[13px] rounded-lg whitespace-nowrap transition-colors ${
+                filter === t.key ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-500 hover:bg-gray-50'}`}
+            >
+              {t.label}
+              <span className={`ml-1 text-[11px] tabular-nums ${filter === t.key ? 'text-blue-400' : 'text-gray-400'}`}>{t.n}</span>
+            </button>
+          ))}
+        </div>
+
+        <span className="hidden sm:block h-4 w-px bg-gray-200 shrink-0" />
+
+        {/* 市场：分段控件（灰底容器 + 选中白底），与上方 tab 在视觉上区分为「筛选器」 */}
+        <div className="flex items-center gap-0.5 p-0.5 rounded-lg bg-gray-100/80 shrink-0">
           {(['all', 'A', 'HK', 'US', 'OTHER'] as MarketFilter[]).map(m => (
             <button
               key={m}
               onClick={() => pickMarket(m)}
-              title={m === 'all' ? '不限上市市场' : `只看${MARKET_LABEL[m]}上市公司`}
-              className={`px-2 py-1 text-xs rounded-md whitespace-nowrap shrink-0 transition-colors ${
-                market === m ? 'bg-gray-800 text-white font-medium' : 'text-gray-500 hover:bg-gray-50'}`}
+              title={
+                m === 'all' ? '不限上市市场'
+                  : m === 'OTHER' ? '日本、中国台湾、韩国、欧洲等市场（A 股 / 港股 / 美股之外）'
+                    : `只看${MARKET_LABEL[m]}上市公司`}
+              className={`px-2.5 py-1 text-xs rounded-md whitespace-nowrap transition-colors ${
+                market === m
+                  ? 'bg-white text-gray-900 font-medium shadow-sm'
+                  : 'text-gray-500 hover:text-gray-700'}`}
             >
               {m === 'all' ? '全部市场' : MARKET_LABEL[m]}
               {m !== 'all' && (
-                <span className={`ml-1 ${market === m ? 'text-white/60' : 'text-gray-400'}`}>{marketCounts[m]}</span>
+                <span className={`ml-1 tabular-nums ${market === m ? 'text-gray-400' : 'text-gray-400'}`}>{marketCounts[m]}</span>
               )}
             </button>
           ))}
         </div>
-        <div className="ml-auto w-full sm:w-auto flex items-center gap-3 min-w-0">
+
+        <div className="ml-auto flex items-center gap-2.5 min-w-0 shrink-0">
           {quoteDate && (
-            <span className="hidden sm:inline text-[11px] text-gray-400 whitespace-nowrap" title="涨跌幅 / 市值 / PE / PB 的行情日期">
-              行情截至 {fmtDate(quoteDate)}
+            <span
+              className="hidden 2xl:inline text-[11px] text-gray-400 whitespace-nowrap"
+              title={`涨跌幅 / 市值 / PE / PB 的行情日期：${fmtDate(quoteDate)}`}
+            >
+              行情 {quoteDate.slice(5).replace('-', '/')}
             </span>
           )}
           <div className="relative">
@@ -124,7 +139,7 @@ export const CompanyTable: React.FC<{
               value={q}
               onChange={e => setQ(e.target.value)}
               placeholder="搜索公司 / 代码 / 业务"
-              className="pl-9 pr-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400 w-full sm:w-52"
+              className="pl-9 pr-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400 w-40 sm:w-52"
             />
           </div>
         </div>
