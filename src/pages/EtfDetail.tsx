@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { memo, useEffect, useMemo, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, TrendingUp, MessageSquare, Plus, Star, BarChart3, Lock, ChevronDown } from 'lucide-react'
 import { useEtfContext } from '../context/EtfContext'
@@ -34,6 +34,27 @@ import { SellConfirmModal } from '../components/SellConfirmModal'
  * 移动端图表折叠条：K 线常驻，下方三张图默认收起。
  * 只在 < md 渲染（桌面端三张图继续平铺，折叠交互不出现）。
  */
+/**
+ * 副图延迟挂载：K 线是首屏主内容，三张副图各自都要重新测量容器、算刻度、
+ * 铺 240 多个数据点，和主图同时挂载会把首帧挤到 1 秒开外（实测 ~1s）。
+ * 这里让主图先完成绘制，随后两帧再挂副图 —— 用户先看到 K 线，副图紧接着补齐。
+ * 占位高度与三张副图接近，避免补进来时页面高度跳动。
+ */
+const DeferredCharts: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    let raf2 = 0
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => setReady(true))
+    })
+    return () => {
+      cancelAnimationFrame(raf1)
+      cancelAnimationFrame(raf2)
+    }
+  }, [])
+  return ready ? <>{children}</> : <div className="h-[420px]" aria-hidden />
+}
+
 const ChartFold: React.FC<{
   title: string
   summary: string
@@ -55,7 +76,7 @@ const ChartFold: React.FC<{
   </div>
 )
 
-const MainChart: React.FC<{
+const MainChartInner: React.FC<{
   dailyData: EtfDailyData[]
   indicators: EtfIndicators[]
   signals: EtfClawSignal[]
@@ -511,15 +532,15 @@ const MainChart: React.FC<{
                 ]
           } />
           
-          <Bar dataKey="high" barSize={barWidth(chartData.length, narrow)} shape={<CustomBar />} name="K线" legendType="none" />
+          <Bar isAnimationActive={false} dataKey="high" barSize={barWidth(chartData.length, narrow)} shape={<CustomBar />} name="K线" legendType="none" />
           
-          <Line type="monotone" dataKey="ma5" stroke="#f59e0b" dot={false} strokeWidth={1} name="MA5" />
-          <Line type="monotone" dataKey="ma10" stroke="#8b5cf6" dot={false} strokeWidth={1} name="MA10" hide={narrow} />
-          <Line type="monotone" dataKey="ma20" stroke="#06b6d4" dot={false} strokeWidth={1} name="MA20" />
-          <Line type="monotone" dataKey="ma60" stroke="#ec4899" dot={false} strokeWidth={1} name="MA60" hide={narrow} />
+          <Line isAnimationActive={false} type="monotone" dataKey="ma5" stroke="#f59e0b" dot={false} strokeWidth={1} name="MA5" />
+          <Line isAnimationActive={false} type="monotone" dataKey="ma10" stroke="#8b5cf6" dot={false} strokeWidth={1} name="MA10" hide={narrow} />
+          <Line isAnimationActive={false} type="monotone" dataKey="ma20" stroke="#06b6d4" dot={false} strokeWidth={1} name="MA20" />
+          <Line isAnimationActive={false} type="monotone" dataKey="ma60" stroke="#ec4899" dot={false} strokeWidth={1} name="MA60" hide={narrow} />
           
           {/* Butterworth 拟合曲线 */}
-          <Line type="monotone" dataKey="fitted" stroke="#c4b5fd" dot={false} strokeWidth={1} name="拟合值" legendType="none" connectNulls={true} />
+          <Line isAnimationActive={false} type="monotone" dataKey="fitted" stroke="#c4b5fd" dot={false} strokeWidth={1} name="拟合值" legendType="none" connectNulls={true} />
           
         </ComposedChart>
       </ResponsiveContainer>
@@ -539,6 +560,9 @@ const CHART_RANGES = [
  * K 线类图表的柱宽。243 根塞进固定宽度时，固定 barSize 会让柱子互相覆盖、
  * rect 高度失真（曾导致 K 线被压成一条线），因此按样本数反比压缩。
  */
+// memo：详情页一屏 4 张图，父组件因行情/笔记等无关 state 重渲染时不应全量重绘
+const MainChart = memo(MainChartInner)
+
 const barWidth = (n: number, narrow: boolean, maxW = 10) => {
   const base = narrow ? 216 : 900
   return Math.max(1, Math.min(maxW, Math.floor(base / Math.max(n, 1))))
@@ -575,7 +599,7 @@ const amountPercentile6m = (
 /** 成交额单位是万元，统一按「亿 / 万」展示 */
 const fmtAmount = (v: number) => (v >= 10000 ? (v / 10000).toFixed(2) + '亿' : v.toFixed(0) + '万')
 
-const VolumeChart: React.FC<{ data: EtfDailyData[] }> = ({ data }) => {
+const VolumeChartInner: React.FC<{ data: EtfDailyData[] }> = ({ data }) => {
   const narrow = useNarrow()
   const chartData = useMemo(() => {
     return [...data].reverse().map(d => ({
@@ -627,7 +651,7 @@ const VolumeChart: React.FC<{ data: EtfDailyData[] }> = ({ data }) => {
               wrapperStyle={{ pointerEvents: 'none', zIndex: 50 }}
               formatter={(value: number) => [(value / 10000).toFixed(0) + ' 万份', '成交量']}
             />
-            <Bar dataKey="value" barSize={barWidth(chartData.length, narrow)} shape={(props: any) => {
+            <Bar isAnimationActive={false} dataKey="value" barSize={barWidth(chartData.length, narrow)} shape={(props: any) => {
               const { x, y, width, height, payload } = props
               return (
                 <rect
@@ -646,7 +670,9 @@ const VolumeChart: React.FC<{ data: EtfDailyData[] }> = ({ data }) => {
   )
 }
 
-const DerivativeChart: React.FC<{ butterworthFit: ButterworthFit[] }> = ({ butterworthFit }) => {
+const VolumeChart = memo(VolumeChartInner)
+
+const DerivativeChartInner: React.FC<{ butterworthFit: ButterworthFit[] }> = ({ butterworthFit }) => {
   const chartData = useMemo(() => {
     const sorted = [...butterworthFit].sort((a, b) => new Date(a.trade_date).getTime() - new Date(b.trade_date).getTime())
     return sorted.map((d) => {
@@ -721,17 +747,19 @@ const DerivativeChart: React.FC<{ butterworthFit: ButterworthFit[] }> = ({ butte
             }}
           />
           <ReferenceLine y={0} stroke="#9ca3af" strokeDasharray="3 3" />
-          <Bar dataKey="positive" stackId="derivative" barSize={barWidth(chartData.length, false, 4)} fill="#ef4444" fillOpacity={0.7} name="上升" />
-          <Bar dataKey="negative" stackId="derivative" barSize={barWidth(chartData.length, false, 4)} fill="#22c55e" fillOpacity={0.7} name="下降" />
-          <Scatter dataKey="buySignal" fill="#ef4444" shape={BuyShape} name="买入" />
-          <Scatter dataKey="sellSignal" fill="#22c55e" shape={SellShape} name="卖出" />
+          <Bar isAnimationActive={false} dataKey="positive" stackId="derivative" barSize={barWidth(chartData.length, false, 4)} fill="#ef4444" fillOpacity={0.7} name="上升" />
+          <Bar isAnimationActive={false} dataKey="negative" stackId="derivative" barSize={barWidth(chartData.length, false, 4)} fill="#22c55e" fillOpacity={0.7} name="下降" />
+          <Scatter isAnimationActive={false} dataKey="buySignal" fill="#ef4444" shape={BuyShape} name="买入" />
+          <Scatter isAnimationActive={false} dataKey="sellSignal" fill="#22c55e" shape={SellShape} name="卖出" />
         </ComposedChart>
       </ResponsiveContainer>
     </div>
   )
 }
 
-const MomentumScoreChart: React.FC<{ data: EtfMomentumSignal[] }> = ({ data }) => {
+const DerivativeChart = memo(DerivativeChartInner)
+
+const MomentumScoreChartInner: React.FC<{ data: EtfMomentumSignal[] }> = ({ data }) => {
   const chartData = useMemo(() => {
     return [...data].reverse().map(d => ({
       date: formatDate(d.trade_date),
@@ -775,22 +803,26 @@ const MomentumScoreChart: React.FC<{ data: EtfMomentumSignal[] }> = ({ data }) =
             { value: '风险调整评分', type: 'line', color: '#ec4899' },
             { value: '技术面评分', type: 'line', color: '#22c55e' },
           ]} />
-          <Line type="monotone" dataKey="final_score" stroke="#8b5cf6" strokeWidth={2} dot={false} name="综合评分" />
-          <Line type="monotone" dataKey="regression_score" stroke="#f59e0b" strokeWidth={1.5} dot={false} strokeDasharray="3 3" name="回归评分" />
-          <Line type="monotone" dataKey="multi_period_score" stroke="#06b6d4" strokeWidth={1.5} dot={false} strokeDasharray="3 3" name="多周期评分" />
-          <Line type="monotone" dataKey="risk_adjusted_score" stroke="#ec4899" strokeWidth={1.5} dot={false} strokeDasharray="3 3" name="风险调整评分" />
-          <Line type="monotone" dataKey="technical_score" stroke="#22c55e" strokeWidth={1.5} dot={false} strokeDasharray="3 3" name="技术面评分" />
+          <Line isAnimationActive={false} type="monotone" dataKey="final_score" stroke="#8b5cf6" strokeWidth={2} dot={false} name="综合评分" />
+          <Line isAnimationActive={false} type="monotone" dataKey="regression_score" stroke="#f59e0b" strokeWidth={1.5} dot={false} strokeDasharray="3 3" name="回归评分" />
+          <Line isAnimationActive={false} type="monotone" dataKey="multi_period_score" stroke="#06b6d4" strokeWidth={1.5} dot={false} strokeDasharray="3 3" name="多周期评分" />
+          <Line isAnimationActive={false} type="monotone" dataKey="risk_adjusted_score" stroke="#ec4899" strokeWidth={1.5} dot={false} strokeDasharray="3 3" name="风险调整评分" />
+          <Line isAnimationActive={false} type="monotone" dataKey="technical_score" stroke="#22c55e" strokeWidth={1.5} dot={false} strokeDasharray="3 3" name="技术面评分" />
         </ComposedChart>
       </ResponsiveContainer>
     </div>
   )
 }
 
+const MomentumScoreChart = memo(MomentumScoreChartInner)
+
 const EtfDetail: React.FC = () => {
   const { code } = useParams<{ code: string }>()
   const navigate = useNavigate()
   const { etfs, priceByDateMap, momentumSignals, toggleFocus } = useEtfContext()
   const { isAuthenticated } = useAuth()
+  /** 副图渲染走哪一套：窄屏用折叠条，桌面端平铺。用 JS 断点而非 CSS 隐藏，见渲染处注释 */
+  const narrow = useNarrow()
 
   // 按需加载详情页数据
   const { dailyData, indicators, signals, butterworthFit, momentumHistory, loading: detailLoading } = useEtfDetailData(code)
@@ -1153,50 +1185,53 @@ const EtfDetail: React.FC = () => {
               onRangeChange={setChartRange}
             />
 
-            {/* 移动端：K 线常驻，其余三张图折叠（一次只展开一张时不挤压 K 线） */}
-            <div className="md:hidden mt-1">
-              <ChartFold
-                title="成交量"
-                summary={foldSummaries.vol}
-                open={openCharts.includes('vol')}
-                onToggle={() => toggleChart('vol')}
-              >
-                <VolumeChart data={dailyData} />
-              </ChartFold>
-              <ChartFold
-                title="拟合值"
-                summary={foldSummaries.fit}
-                open={openCharts.includes('fit')}
-                onToggle={() => toggleChart('fit')}
-              >
-                <DerivativeChart butterworthFit={butterworthFit} />
-              </ChartFold>
-              {momentumHistory.length > 0 && (
+            {/* 三张副图按屏宽二选一，而不是用 CSS 隐藏：
+                原先是「移动端折叠组 + 桌面端 md:block」两份同时挂载，
+                CSS 的 hidden 挡不住 React 渲染，手机上照样白算了一遍 4 张图。 */}
+            {narrow ? (
+              <div className="mt-1">
                 <ChartFold
-                  title="动量评分"
-                  summary={foldSummaries.mom}
-                  open={openCharts.includes('mom')}
-                  onToggle={() => toggleChart('mom')}
+                  title="成交量"
+                  summary={foldSummaries.vol}
+                  open={openCharts.includes('vol')}
+                  onToggle={() => toggleChart('vol')}
                 >
-                  <MomentumScoreChart data={momentumHistory} />
+                  <VolumeChart data={dailyData} />
                 </ChartFold>
-              )}
-            </div>
-
-            {/* 桌面端：三张图保持原有平铺 */}
-            <div className="hidden md:block">
-              <DerivativeChart butterworthFit={butterworthFit} />
-              <VolumeChart data={dailyData} />
-              {momentumHistory.length > 0 && (
-                <div className="mt-4 pt-4 border-t border-gray-100">
-                  <h3 className="text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
-                    <BarChart3 className="h-3.5 w-3.5" />
-                    动量评分走势（近3个月）
-                  </h3>
-                  <MomentumScoreChart data={momentumHistory} />
-                </div>
-              )}
-            </div>
+                <ChartFold
+                  title="拟合值"
+                  summary={foldSummaries.fit}
+                  open={openCharts.includes('fit')}
+                  onToggle={() => toggleChart('fit')}
+                >
+                  <DerivativeChart butterworthFit={butterworthFit} />
+                </ChartFold>
+                {momentumHistory.length > 0 && (
+                  <ChartFold
+                    title="动量评分"
+                    summary={foldSummaries.mom}
+                    open={openCharts.includes('mom')}
+                    onToggle={() => toggleChart('mom')}
+                  >
+                    <MomentumScoreChart data={momentumHistory} />
+                  </ChartFold>
+                )}
+              </div>
+            ) : (
+              <DeferredCharts>
+                <DerivativeChart butterworthFit={butterworthFit} />
+                <VolumeChart data={dailyData} />
+                {momentumHistory.length > 0 && (
+                  <div className="mt-4 pt-4 border-t border-gray-100">
+                    <h3 className="text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
+                      <BarChart3 className="h-3.5 w-3.5" />
+                      动量评分走势（近3个月）
+                    </h3>
+                    <MomentumScoreChart data={momentumHistory} />
+                  </div>
+                )}
+              </DeferredCharts>
+            )}
           </>
         )}
       </div>

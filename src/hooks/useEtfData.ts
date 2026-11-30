@@ -24,24 +24,47 @@ type AnyIndicator = ChinaIndicator | FredIndicator | MarketIndicator | StockMark
  * 而 china_indicators 是长表（多指标 × 多日期，约 2.6 万行），
  * 不分页只能取到最近约 100 天，且新增日频指标会进一步挤压其他指标的可用历史。
  * 这里按 range 翻页取全（配合 since 限制时间跨度）。
+ *
+ * 并发策略：先 count 拿到总页数，再开 PAGE_CONCURRENCY 条并发拉。
+ * 早期做法是串行试探边界（拉满一页就继续），10 页 = 10 个往返，
+ * 实测耗时 5.2 秒，期间一直占着 1 个 HTTP 连接，把 /etf/:code 详情页
+ * 自己的请求挤到 6 个并发连接之外排队 —— 详情页 K 线要等它跑完才拿得到数据。
+ * 改成并发后总时长降到 1.5 秒量级，连接更早释放。
  */
+const PAGE_SIZE = 1000
+const PAGE_CONCURRENCY = 4
+/** 宏观长表的发起延迟：先让列表页 / 详情页的小请求抢到连接，见 fetchAllData 注释 */
+const MACRO_DELAY_MS = 450
+
 async function fetchPaged(table: string, orderCol: string, since?: string): Promise<any[]> {
-  const PAGE = 1000
-  const rows: any[] = []
-  for (let from = 0; ; from += PAGE) {
-    let q: any = supabase
-      .from(table)
-      .select('*')
-      .order(orderCol, { ascending: false })
-      .range(from, from + PAGE - 1)
-    if (since) q = q.gte(orderCol, since)
-    const { data, error } = await q
-    if (error) throw error
-    if (!data || data.length === 0) break
-    rows.push(...data)
-    if (data.length < PAGE) break
+  let countQ: any = supabase.from(table).select('*', { count: 'exact', head: true })
+  if (since) countQ = countQ.gte(orderCol, since)
+  const { count, error: countErr } = await countQ
+  if (countErr) throw countErr
+
+  const total = count ?? 0
+  if (total === 0) return []
+  const pages = Math.ceil(total / PAGE_SIZE)
+
+  const chunks: any[][] = new Array(pages)
+  let cursor = 0
+  const worker = async () => {
+    for (;;) {
+      const i = cursor++
+      if (i >= pages) return
+      let q: any = supabase
+        .from(table)
+        .select('*')
+        .order(orderCol, { ascending: false })
+        .range(i * PAGE_SIZE, i * PAGE_SIZE + PAGE_SIZE - 1)
+      if (since) q = q.gte(orderCol, since)
+      const { data, error } = await q
+      if (error) throw error
+      chunks[i] = data || []
+    }
   }
-  return rows
+  await Promise.all(Array.from({ length: Math.min(PAGE_CONCURRENCY, pages) }, worker))
+  return chunks.flat()
 }
 
 function groupIndicatorsBySeries(indicators: AnyIndicator[]): IndicatorSeries[] {
@@ -428,20 +451,28 @@ export function useEtfData() {
       console.log('开始获取ETF数据...')
       
       // 第一波：并行获取所有独立数据（ETF信息 + 各类指标）
-      const [
-        etfInfoResult,
-        chinaResult,
-        fredResult,
-        marketResult,
-        volumeResult,
-        fedForecastResult,
-        momentumResult
-      ] = await Promise.all([
-        supabase.from('etf_info').select('*'),
+      //
+      // 宏观长表（china / fred）刻意延后 MACRO_DELAY_MS 再发起：
+      //   fetchPaged 内部是 4 条并发，两张表一起会瞬间开 8 个连接，
+      //   把浏览器对同一域名的 6 连接名额占死。而 /etf/:code 详情页
+      //   自己的 4~5 个请求和这里是同时发出的，只能排在后面干等 ——
+      //   实测 K 线要 2.4 秒后才拿得到数据，5.6 秒才画出来。
+      //   让宏观数据晚一拍，连接先留给列表页与详情页，宏观图表只慢一点点。
+      const macroSince = new Date(Date.now() - 730 * 864e5).toISOString().slice(0, 10)
+      const delayedPaged = async (table: string) => {
+        await new Promise(r => setTimeout(r, MACRO_DELAY_MS))
+        return fetchPaged(table, 'date', macroSince)
+      }
+      // etf_info 单独先落地：它决定 etfs 是否为空，而 EtfDetail 的
+      // `if (!etf) return 骨架` 直接卡在这上面。原先它和宏观分页同处一个
+      // Promise.all，会被最慢的那个拖到两三秒 —— 期间 K 线区只能一直转圈，
+      // 哪怕详情页自己的数据早就到了。这里先 await 它，其余请求照常并发在飞。
+      const etfInfoPromise = supabase.from('etf_info').select('*')
+      const restPromise = Promise.all([
         // 近 2 年足够看趋势，分页避免被 1000 行上限截断
-        fetchPaged('china_indicators', 'date', new Date(Date.now() - 730 * 864e5).toISOString().slice(0, 10)),
+        delayedPaged('china_indicators'),
         // fred_indicators 已超 6 万行（含 SOX 等日频指标），同样分页取近 2 年
-        fetchPaged('fred_indicators', 'date', new Date(Date.now() - 730 * 864e5).toISOString().slice(0, 10)),
+        delayedPaged('fred_indicators'),
         // etf_* 是宽基资金流指标（2500+ 行），由 NationalTeam 单独读取；
         // 这里排除掉，否则 1000 行上限会把比特币/黄金等老指标挤掉
         supabase.from('market_indicators').select('*')
@@ -451,11 +482,30 @@ export function useEtfData() {
         supabase.from('fed_forecast').select('*').order('date', { ascending: false }),
         supabase.from('etf_momentum_signals').select('*').order('trade_date', { ascending: false })
       ])
-      
+
+      const etfInfoResult = await etfInfoPromise
       const { data: etfInfoData, error: etfInfoErr } = etfInfoResult
       if (etfInfoErr) throw etfInfoErr
       const etfInfo: EtfInfo[] = etfInfoData || []
-      console.log('ETF info:', etfInfo)
+
+      // 基础信息一到就先铺出去（只有 symbol/name/跟踪指数这些字段），
+      // 让列表页与详情页外壳立即成型，历史数据随后再补。
+      if (etfInfo.length > 0) {
+        setEtfs(etfInfo.map(e => ({
+          ...e,
+          latest_daily: undefined,
+          latest_indicator: undefined,
+          latest_signal: undefined,
+          latest_index_valuation: undefined,
+          latest_trend_signal: null,
+          daily_data: undefined,
+          indicators: undefined,
+          signals: undefined,
+          butterworth_fit: undefined
+        })))
+      }
+
+      const [chinaResult, fredResult, marketResult, volumeResult, fedForecastResult, momentumResult] = await restPromise
 
       const chinaData = chinaResult as any[]
       console.log('China indicators:', chinaData?.length)
@@ -546,15 +596,27 @@ export function useEtfData() {
         // 列表页只需要最新数据，详情页按需加载历史数据
         // etf_butterworth_fit 单独处理：先取最新日期，再查最近 7 天数据
         // 确保每个 symbol 都能拿到最新 trend_signal，避免 limit 截断导致部分 ETF 数据丢失
+        //
+        // 时间窗口说明：列表页真正用到历史的只有两处 ——
+        //   daily：Home 的 getRecentCloses 要近 30 个交易日收盘价（画笔记提醒线）
+        //   indicators / signals：只要每只的最新一条
+        // 早期这里是不带 gte 的 limit(10000)，等于把 33 只 × 全部历史（上万行 × 全列）拉下来，
+        // 单这一组请求就要 1.1 秒并占满并发连接。按窗口收窄后行数降到 2 千以内。
+        const recentStart = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10)
+        const recent7 = new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10)
         const requests = [
-          supabase.from('etf_daily_data').select('*').in('symbol', symbols).order('trade_date', { ascending: false }).limit(10000),
-          supabase.from('etf_indicators').select('*').in('symbol', symbols).order('trade_date', { ascending: false }).limit(10000),
-          supabase.from('etf_claw_signals').select('*').in('symbol', symbols).order('trade_date', { ascending: false }).limit(10000)
+          supabase.from('etf_daily_data').select('*').in('symbol', symbols)
+            .gte('trade_date', recentStart).order('trade_date', { ascending: false }).limit(3000),
+          supabase.from('etf_indicators').select('*').in('symbol', symbols)
+            .gte('trade_date', recent7).order('trade_date', { ascending: false }).limit(3000),
+          supabase.from('etf_claw_signals').select('*').in('symbol', symbols)
+            .gte('trade_date', recent7).order('trade_date', { ascending: false }).limit(3000)
         ]
 
         if (indexCodes.length > 0) {
           requests.push(
-            supabase.from('etf_tracked_index_history').select('*').in('index_code', indexCodes).order('trade_date', { ascending: false }).limit(10000)
+            supabase.from('etf_tracked_index_history').select('*').in('index_code', indexCodes)
+              .gte('trade_date', recentStart).order('trade_date', { ascending: false }).limit(3000)
           )
         }
 
