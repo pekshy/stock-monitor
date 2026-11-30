@@ -23,9 +23,29 @@ export interface CompanyChainLocation {
  * 因此可安全地由 TREE 的 key 反查行业。
  */
 const SEG_INDEX = new Map<string, { industry: string; industryName: string; segName: string }>()
+
+/** 中间层 id → 名称（如 ai-science → AI for Science），供细分同时也是一层分组时优先使用 */
+const STAGE_NAME = new Map<string, string>()
+for (const value of Object.values(TREE)) {
+  for (const it of value) if (isStage(it)) STAGE_NAME.set(it.id, it.name)
+}
+
 for (const [industry, data] of Object.entries(INDUSTRY_DATA)) {
   for (const seg of data.segs) {
     SEG_INDEX.set(seg.id, { industry, industryName: data.name, segName: seg.name })
+  }
+  // 公司记录的 seg 也常直接写细分 id（ai-coding / ai-science …）。补一层索引，
+  // 让详情页与投资人持仓不裸出内部 id；二级分类仍归并到父环节名，
+  // 只有中细分同时是图谱中间层（如 AI for Science）时才用该层自己的名字。
+  for (const seg of data.segs) {
+    for (const sub of seg.subs ?? []) {
+      if (SEG_INDEX.has(sub.id)) continue
+      SEG_INDEX.set(sub.id, {
+        industry,
+        industryName: data.name,
+        segName: STAGE_NAME.get(sub.id) ?? seg.name,
+      })
+    }
   }
 }
 

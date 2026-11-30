@@ -109,6 +109,27 @@ const ResearchHome: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams])
 
+  // 兼容旧链接：AI for Science 曾是独立环节（seg=ai-science），现改为「AI 应用」下的分组层，
+  // 旧链接自动改写成 seg=ai-app&stage=ai-science，保持 sub 不变
+  useEffect(() => {
+    const s = searchParams.get('seg')
+    if (!s) return
+    const isSeg = Object.values(INDUSTRY_DATA).some(ind => ind.segs.some(x => x.id === s))
+    if (isSeg) return
+    for (const [indId, ind] of Object.entries(INDUSTRY_DATA)) {
+      for (const item of ind.segs) {
+        const hit = (TREE[item.id] ?? []).find(x => isStage(x) && (x as TreeStage).id === s)
+        if (hit) {
+          patchParams({ ind: indId, seg: item.id, stage: s })
+          // 左侧树同步展开到该分组，避免重定向后仍停在一级行业
+          setExpandedInds([indId]); setExpandedSeg(item.id); setExpandedStage(s)
+          return
+        }
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams])
+
   const patchParams = useCallback((patch: Record<string, string | null>) => {
     setSearchParams(prev => {
       const next = new URLSearchParams(prev)
@@ -134,6 +155,14 @@ const ResearchHome: React.FC = () => {
   const [expandedStage, setExpandedStage] = useState<string | null>(() => searchParams.get('stage'))
   // 移动端：产业链树以全屏抽屉呈现（桌面端始终显示在左侧栏，不受此状态影响）
   const [treeOpen, setTreeOpen] = useState(false)
+
+  // URL 里的层级若不在当前展开路径上（刷新 / 从详情页回退 / 手动改地址），把树同步展开到该层
+  useEffect(() => {
+    if (!industry) return
+    setExpandedInds(e => (e.includes(industry) ? e : [industry]))
+    if (seg) setExpandedSeg(s => (s === seg ? s : seg))
+    if (stage) setExpandedStage(s => (s === stage ? s : stage))
+  }, [industry, seg, stage])
 
   // 切换层级时清下级选择
   const pickIndustry = (id: string | null) => {
@@ -246,7 +275,10 @@ const ResearchHome: React.FC = () => {
     const ind = n.industry ? INDUSTRY_DATA[n.industry] : null
     if (ind?.name) parts.push(ind.name)
     if (n.seg) {
-      const segName = ind?.segs.find(s => s.id === n.seg)?.name ?? n.seg
+      // 笔记的 seg 可能写到细分 id（ai-coding / ai-science），先查环节再查细分
+      const segName = ind?.segs.find(s => s.id === n.seg)?.name
+        ?? ind?.segs.flatMap(s => s.subs ?? []).find(t => t.id === n.seg)?.name
+        ?? n.seg
       parts.push(segName)
     }
     if (n.sub) parts.push(n.sub)
@@ -394,7 +426,7 @@ const ResearchHome: React.FC = () => {
               {subInfo
                 ? (subInfo.detail || subInfo.desc)
                 : stageInfo
-                  ? stageInfo.desc
+                  ? (stageInfo.detail || stageInfo.desc)
                   : segInfo.seg
                     ? (segInfo.seg.detail || segInfo.seg.summary)
                     : segInfo.industryDetail}
