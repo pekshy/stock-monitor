@@ -163,12 +163,31 @@ export const UnifiedTradeBoard: React.FC = memo(() => {
     return map
   }, [stocks])
 
+  // 每笔买入记录被卖出的金额（一笔买入可对应多笔部分卖出）
+  const soldAmountByBuyId = useMemo(() => {
+    const m = new Map<number, number>()
+    records.forEach(r => {
+      if (r.direction !== 'sell' || r.linked_id == null) return
+      m.set(r.linked_id, (m.get(r.linked_id) || 0) + (Number(r.amount) || 0))
+    })
+    return m
+  }, [records])
+
+  const remainingOf = (record: TradeRecord) =>
+    Math.max(0, Math.round(((Number(record.amount) || 0) - (soldAmountByBuyId.get(record.id) || 0)) * 100) / 100)
+
   const positions = useMemo(() => {
     const symbolMap = new Map<string, Position & { type: 'etf' | 'stock' }>()
 
     filteredRecords.forEach(record => {
-      if (record.direction !== 'buy' || record.status !== 'open') return
-      const { symbol, name, amount, buy_price, stop_loss_pct, take_profit_pct } = record
+      if (record.direction !== 'buy') return
+      const sold = soldAmountByBuyId.get(record.id) || 0
+      // 剩余金额 = 买入金额 - 累计卖出金额（支持多笔部分卖出）
+      const remaining = (Number(record.amount) || 0) - sold
+      // 已全部卖出、或手工标记 closed 且无卖出记录的，不计入持仓
+      if (remaining <= 0.005) return
+      if (record.status !== 'open' && sold === 0) return
+      const { symbol, name, buy_price, stop_loss_pct, take_profit_pct } = record
       if (!symbolMap.has(symbol)) {
         symbolMap.set(symbol, {
           symbol,
@@ -188,11 +207,12 @@ export const UnifiedTradeBoard: React.FC = memo(() => {
         })
       }
       const pos = symbolMap.get(symbol)!
-      // amount 为买入金额，计算股数
-      const shares = buy_price && buy_price > 0 ? amount / buy_price : 0
-      pos.totalBuy += amount
+      // 份额按「剩余金额 / 买入单价」折算
+      const shares = buy_price && buy_price > 0 ? remaining / buy_price : 0
+      pos.totalBuy += remaining
+      pos.totalSell += sold
       pos.totalShares += shares
-      pos.netPosition += amount
+      pos.netPosition += remaining
       if (stop_loss_pct) pos.stopLossPct = stop_loss_pct
       if (take_profit_pct) pos.takeProfitPct = take_profit_pct
     })
@@ -215,7 +235,7 @@ export const UnifiedTradeBoard: React.FC = memo(() => {
     })
 
     return Array.from(symbolMap.values()).filter(p => p.netPosition > 0)
-  }, [filteredRecords, etfPriceMap, stockPriceMap])
+  }, [filteredRecords, soldAmountByBuyId, etfPriceMap, stockPriceMap])
 
   // 仓位配置与总收益
   const portfolioSummary = useMemo(() => {
@@ -223,17 +243,15 @@ export const UnifiedTradeBoard: React.FC = memo(() => {
     const totalValue = positions.reduce((sum, p) => sum + p.currentPrice * p.totalShares, 0)
     const unrealizedProfitLoss = totalValue - totalCost
 
-    // 已清仓损益：卖出记录 linked_id 指向买入记录
-    // 损益 = 股数 × (卖出价 - 买入价)，股数 = 买入金额 / 买入价
+    // 已实现损益：卖出记录 linked_id 指向买入记录
+    // 损益 = 本次卖出份额 × (卖出价 - 买入价)，份额 = 本次卖出金额 / 买入价
+    // 部分卖出时卖出记录 amount 只是本次金额，不能再用买入记录的总额折算份额
     const realizedProfitLoss = records.reduce((sum, r) => {
-      if (r.direction === 'sell' && r.linked_id != null) {
-        const buyRecord = records.find(b => b.id === r.linked_id)
-        if (buyRecord && buyRecord.buy_price && buyRecord.buy_price > 0 && r.buy_price) {
-          const shares = buyRecord.amount / buyRecord.buy_price
-          return sum + shares * (r.buy_price - buyRecord.buy_price)
-        }
-      }
-      return sum
+      if (r.direction !== 'sell' || r.linked_id == null) return sum
+      const buyRecord = records.find(b => b.id === r.linked_id)
+      if (!buyRecord || !buyRecord.buy_price || buyRecord.buy_price <= 0 || !r.buy_price) return sum
+      const shares = (Number(r.amount) || 0) / buyRecord.buy_price
+      return sum + shares * (r.buy_price - buyRecord.buy_price)
     }, 0)
 
     const totalProfitLoss = unrealizedProfitLoss + realizedProfitLoss
@@ -324,18 +342,29 @@ export const UnifiedTradeBoard: React.FC = memo(() => {
     setEditRecord(null)
   }
 
-  const handleSellConfirm = async (sellPrice: number, sellDate: string) => {
+  const handleSellConfirm = async (sellPrice: number, sellDate: string, sellAmount: number) => {
     if (!sellRecord) return
+    const sold = soldAmountByBuyId.get(sellRecord.id) || 0
+    const remaining = Math.max(0, (Number(sellRecord.amount) || 0) - sold)
+    if (!(sellAmount > 0)) {
+      alert('卖出金额需大于 0')
+      return
+    }
+    if (sellAmount > remaining + 0.005) {
+      alert('卖出金额超出可卖额度')
+      return
+    }
+    // 允许 0.5 分以内的浮点误差，避免 99.99 / 100 这类边界判成部分卖出
+    const isFullClose = sellAmount >= remaining - 0.005
+    // 入库金额取到分，避免 13208 - 9245.6 这类减法留下 3962.3999999999996 的长尾
+    const bookAmount = Math.round((isFullClose ? remaining : sellAmount) * 100) / 100
     try {
-      await updateRecord(sellRecord.id!, {
-        status: 'closed'
-      })
       await addRecord({
         symbol: sellRecord.symbol,
         name: sellRecord.name,
         direction: 'sell',
         trade_date: sellDate,
-        amount: sellRecord.amount,
+        amount: bookAmount,
         buy_price: sellPrice,
         stop_loss_pct: null,
         take_profit_pct: null,
@@ -343,6 +372,10 @@ export const UnifiedTradeBoard: React.FC = memo(() => {
         status: 'closed',
         linked_id: sellRecord.id
       })
+      // 仅在累计卖出覆盖全部买入金额时才关掉买入记录，部分卖出保持 open 继续持仓
+      if (isFullClose) {
+        await updateRecord(sellRecord.id!, { status: 'closed' })
+      }
       setSellModalOpen(false)
       setSellRecord(null)
     } catch (error) {
@@ -636,6 +669,8 @@ export const UnifiedTradeBoard: React.FC = memo(() => {
         record={sellRecord}
         currentPrice={sellRecord ? getCurrentPrice(sellRecord.symbol) : undefined}
         priceMap={sellRecord ? getPriceMap(sellRecord.symbol) : undefined}
+        availableAmount={sellRecord ? remainingOf(sellRecord) : undefined}
+        soldAmount={sellRecord ? (soldAmountByBuyId.get(sellRecord.id) || 0) : undefined}
         onConfirm={handleSellConfirm}
         onClose={() => { setSellModalOpen(false); setSellRecord(null) }}
       />

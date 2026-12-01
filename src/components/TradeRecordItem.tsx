@@ -22,29 +22,37 @@ export const TradeRecordItem: React.FC<TradeRecordItemProps> = ({
   const isBuy = record.direction === 'buy'
   const isOpen = record.status === 'open'
 
-  // 查找配对的卖出记录（仅对买入记录有意义）
-  const getPairedSellRecord = (): TradeRecord | undefined => {
-    if (!isBuy) return undefined
-    // 优先通过反向 linked_id 查找（卖出记录 linked_id === 买入记录 id）
-    const linkedSell = allRecords.find(r =>
-      r.direction === 'sell' && r.linked_id === record.id
-    )
-    if (linkedSell) return linkedSell
-    // 兼容：找同一标的、买入日期早于卖出日期、未被反向链接的卖出记录
-    return allRecords
-      .filter(r =>
-        r.direction === 'sell' &&
-        r.symbol === record.symbol &&
-        r.trade_date >= record.trade_date &&
-        r.linked_id == null
-      )
-      .sort((a, b) => a.trade_date.localeCompare(b.trade_date))[0]
-  }
+  const amount = Number(record.amount) || 0
 
-  const pairedSell = isBuy ? getPairedSellRecord() : undefined
-  // 如果有配对的卖出记录，认为这笔买入已清仓
-  const isPaired = !!pairedSell
-  const effectiveIsOpen = isOpen && !isPaired
+  // 与这笔买入关联的卖出记录（支持多笔部分卖出）。只认 linked_id，
+  // 不再按日期兜底猜测——多笔部分卖出时按日期找「未被链接的 sell」会认错对象
+  const pairedSells = isBuy
+    ? allRecords.filter(r => r.direction === 'sell' && r.linked_id === record.id)
+    : []
+  const soldAmount = pairedSells.reduce((s, r) => s + (Number(r.amount) || 0), 0)
+  const remaining = Math.max(0, amount - soldAmount)
+  const soldPct = amount > 0 ? Math.min(100, (soldAmount / amount) * 100) : 0
+  // 累计卖出覆盖全部买入金额才算清仓，否则仍是部分持仓
+  const isPaid = isBuy && soldAmount > 0 && soldAmount >= amount - 0.005
+  const isPartial = isBuy && soldAmount > 0 && !isPaid
+  const effectiveIsOpen = isOpen && !isPaid
+
+  // 卖出均价（按金额加权）与最近一次卖出
+  const avgSellPrice = soldAmount > 0
+    ? pairedSells.reduce((s, r) => s + (r.buy_price || 0) * (Number(r.amount) || 0), 0) / soldAmount
+    : 0
+  const lastSell = pairedSells.length > 0
+    ? [...pairedSells].sort((a, b) => b.trade_date.localeCompare(a.trade_date))[0]
+    : undefined
+
+  // 已实现损益：每笔卖出金额 / 买入价 = 该笔卖出份额
+  const realizedPL = isBuy && record.buy_price && record.buy_price > 0 && soldAmount > 0
+    ? pairedSells.reduce((s, r) => {
+        if (!r.buy_price) return s
+        const shares = (Number(r.amount) || 0) / record.buy_price!
+        return s + shares * (r.buy_price - record.buy_price!)
+      }, 0)
+    : 0
 
   // 计算收益率
   const getReturnDisplay = () => {
@@ -84,11 +92,9 @@ export const TradeRecordItem: React.FC<TradeRecordItemProps> = ({
       }
     }
 
-    // 买入记录 + 已配对卖出：展示已清仓的收益率
-    if (isBuy && isPaired && record.buy_price && pairedSell!.buy_price) {
-      const buyP = record.buy_price
-      const sellP = pairedSell!.buy_price!
-      const returnPct = ((sellP - buyP) / buyP) * 100
+    // 买入记录 + 已全部卖出：按加权卖出均价展示总收益
+    if (isBuy && isPaid && record.buy_price && avgSellPrice > 0) {
+      const returnPct = ((avgSellPrice - record.buy_price) / record.buy_price) * 100
       const isPositive = returnPct >= 0
       return {
         label: '总收益',
@@ -98,7 +104,7 @@ export const TradeRecordItem: React.FC<TradeRecordItemProps> = ({
       }
     }
 
-    // 买入记录：未配对且有现价，显示当前收益率
+    // 买入记录（含部分卖出）：未卖完的部分按现价算当前收益率
     if (isBuy && record.buy_price && currentPrice && currentPrice > 0) {
       const returnPct = ((currentPrice - record.buy_price) / record.buy_price) * 100
       const isPositive = returnPct >= 0
@@ -131,24 +137,31 @@ export const TradeRecordItem: React.FC<TradeRecordItemProps> = ({
           <span className="text-sm font-semibold text-gray-900">{record.name || record.symbol}</span>
           <span className="text-xs text-gray-500">{record.symbol}</span>
           <span className="text-xs text-gray-400">{record.trade_date}</span>
-          {isBuy && isPaired && (
+          {isBuy && isPaid && (
             <span className="text-xs bg-orange-100 text-orange-600 px-1.5 py-0.5 rounded">已清仓</span>
           )}
-          {isBuy && effectiveIsOpen && <span className="text-xs bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded">持仓中</span>}
+          {isBuy && effectiveIsOpen && (
+            <span className="text-xs bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded">
+              {isPartial ? `持仓中 · 已卖 ${soldPct.toFixed(0)}%` : '持仓中'}
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-x-3 gap-y-0.5 mt-1 text-sm flex-wrap">
-          <span className="text-gray-700">
-            总额：<span className="font-semibold">¥{record.amount.toLocaleString()}</span>
+          <span className="text-gray-700 whitespace-nowrap">
+            {isBuy && !isPaid ? '持仓' : '总额'}：<span className="font-semibold">¥{(isBuy && !isPaid ? remaining : amount).toLocaleString()}</span>
+            {isBuy && soldAmount > 0 && !isPaid && (
+              <span className="text-gray-400 text-xs whitespace-nowrap"> / 买入 ¥{amount.toLocaleString()}</span>
+            )}
           </span>
           {record.buy_price && (
-            <span className="text-gray-600 text-xs">
+            <span className="text-gray-600 text-xs whitespace-nowrap">
               {isBuy ? `成本 ¥${record.buy_price.toFixed(3)}` : `卖出价 ¥${record.buy_price.toFixed(3)}`}
             </span>
           )}
-          {isBuy && isPaired && pairedSell?.buy_price && (
-            <span className="text-gray-600 text-xs">
-              卖出价 ¥{pairedSell.buy_price.toFixed(3)} · {pairedSell.trade_date}
+          {isBuy && soldAmount > 0 && avgSellPrice > 0 && (
+            <span className="text-gray-600 text-xs whitespace-nowrap">
+              卖出均价 ¥{avgSellPrice.toFixed(3)}{lastSell ? ` · ${lastSell.trade_date}` : ''}
             </span>
           )}
           {record.stop_loss_pct && (
@@ -163,6 +176,18 @@ export const TradeRecordItem: React.FC<TradeRecordItemProps> = ({
           <div className={`flex items-center gap-1 mt-1 text-sm font-semibold ${returnInfo.className}`}>
             <span>{returnInfo.label}：</span>
             <span>{returnInfo.value}</span>
+          </div>
+        )}
+
+        {isPartial && (
+          <div className="mt-1 text-xs text-gray-500 flex flex-wrap items-center gap-x-1.5">
+            <span className="whitespace-nowrap">已卖 ¥{soldAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+            <span className="whitespace-nowrap">
+              已实现
+              <span className={`ml-1 font-semibold ${realizedPL >= 0 ? 'text-red-600' : 'text-green-600'}`}>
+                {realizedPL >= 0 ? '+' : ''}¥{realizedPL.toFixed(2)}
+              </span>
+            </span>
           </div>
         )}
 

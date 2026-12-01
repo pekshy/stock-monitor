@@ -1,3 +1,6 @@
+// 已废弃：这两块看板已被 UnifiedTradeBoard 取代（Home 不再引用）。
+// 注意其卖出逻辑仍是「全额平仓」，改成部分卖出（sell.amount 记本次金额）后与库内数据模型不一致，
+// 若要恢复使用，请先照 UnifiedTradeBoard 的 soldAmountByBuyId / remainingOf 改一遍。
 import React, { useState, useMemo } from 'react'
 import { Plus, AlertTriangle, X } from 'lucide-react'
 import { useTradeRecords } from '../hooks/useTradeRecords'

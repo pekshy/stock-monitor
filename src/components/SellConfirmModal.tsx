@@ -8,7 +8,11 @@ interface SellConfirmModalProps {
   currentPrice?: number
   dailyData?: EtfDailyData[]
   priceMap?: Map<string, number>  // date string → close price
-  onConfirm: (sellPrice: number, sellDate: string) => void
+  /** 剩余可卖金额（买入金额 - 已卖出金额）；未传时按全额可卖处理 */
+  availableAmount?: number
+  /** 已卖出金额，用于显示进度 */
+  soldAmount?: number
+  onConfirm: (sellPrice: number, sellDate: string, sellAmount: number) => void
   onClose: () => void
 }
 
@@ -54,6 +58,8 @@ export const SellConfirmModal: React.FC<SellConfirmModalProps> = ({
   currentPrice,
   dailyData = [],
   priceMap,
+  availableAmount,
+  soldAmount,
   onConfirm,
   onClose
 }) => {
@@ -66,6 +72,8 @@ export const SellConfirmModal: React.FC<SellConfirmModalProps> = ({
         currentPrice={currentPrice}
         dailyData={dailyData}
         priceMap={priceMap}
+        availableAmount={availableAmount}
+        soldAmount={soldAmount}
         onConfirm={onConfirm}
         onClose={onClose}
       />
@@ -73,23 +81,39 @@ export const SellConfirmModal: React.FC<SellConfirmModalProps> = ({
   )
 }
 
+const round2 = (v: number) => Math.round(v * 100) / 100
+
 const SellConfirmModalContent: React.FC<{
   record: TradeRecord
   currentPrice?: number
   dailyData: EtfDailyData[]
   priceMap?: Map<string, number>
-  onConfirm: (sellPrice: number, sellDate: string) => void
+  availableAmount?: number
+  soldAmount?: number
+  onConfirm: (sellPrice: number, sellDate: string, sellAmount: number) => void
   onClose: () => void
-}> = ({ record, currentPrice, dailyData, priceMap, onConfirm, onClose }) => {
+}> = ({ record, currentPrice, dailyData, priceMap, availableAmount, soldAmount, onConfirm, onClose }) => {
   const today = new Date().toISOString().split('T')[0]
   const [sellDate, setSellDate] = useState(today)
   const [sellPrice, setSellPrice] = useState('')
+
+  const buyPrice = record.buy_price || 0
+  const amount = record.amount || 0
+  const sold = soldAmount ?? 0
+  // 可卖金额优先用外部传入（含历史部分卖出），否则按买入金额全额
+  const maxAmount = Math.max(0, availableAmount ?? (amount - sold))
+  const [sellAmount, setSellAmount] = useState(() => (maxAmount > 0 ? String(round2(maxAmount)) : ''))
 
   // 当弹窗打开时，重置日期和价格
   useEffect(() => {
     setSellDate(today)
     setSellPrice('')
   }, [today])
+
+  // 切换记录（或可卖额度变化）时重置卖出金额
+  useEffect(() => {
+    setSellAmount(maxAmount > 0 ? String(round2(maxAmount)) : '')
+  }, [record.id, maxAmount])
 
   // 当选择日期变化时，自动填充该日期的收盘价（优先从 dailyData，其次从 priceMap）
   useEffect(() => {
@@ -109,15 +133,24 @@ const SellConfirmModalContent: React.FC<{
     }
   }, [sellDate, dailyData, priceMap])
 
-  const buyPrice = record.buy_price || 0
-  const amount = record.amount || 0
   const priceToUse = sellPrice ? parseFloat(sellPrice) : (currentPrice || buyPrice || 0)
   const profitLossPct = buyPrice > 0 ? ((priceToUse - buyPrice) / buyPrice) * 100 : 0
   const isProfit = profitLossPct >= 0
 
+  const sellAmountNum = parseFloat(sellAmount) || 0
+  const amountOver = sellAmountNum > maxAmount + 0.005
+  const amountValid = sellAmountNum > 0 && !amountOver
+  const sellRatio = maxAmount > 0 ? (sellAmountNum / maxAmount) * 100 : 0
+  const profitAmount = buyPrice > 0 ? sellAmountNum * (priceToUse / buyPrice - 1) : 0
+
+  const setRatio = (r: number) => {
+    const v = r >= 1 ? maxAmount : round2(maxAmount * r)
+    setSellAmount(String(v))
+  }
+
   const handleConfirm = () => {
-    if (!sellPrice.trim() || !sellDate.trim()) return
-    onConfirm(parseFloat(sellPrice), sellDate)
+    if (!sellPrice.trim() || !sellDate.trim() || !amountValid) return
+    onConfirm(parseFloat(sellPrice), sellDate, Math.min(sellAmountNum, maxAmount))
   }
 
   const safeDailyData = Array.isArray(dailyData) ? dailyData : []
@@ -178,8 +211,13 @@ const SellConfirmModalContent: React.FC<{
               <div className="font-medium">{record.trade_date}</div>
             </div>
             <div className="bg-gray-50 rounded-lg p-3">
-              <div className="text-gray-500 text-xs">买入总额</div>
-              <div className="font-medium">¥{amount.toLocaleString()}</div>
+              <div className="text-gray-500 text-xs">可卖金额</div>
+              <div className="font-medium text-green-600">¥{maxAmount.toLocaleString()}</div>
+              {sold > 0 && (
+                <div className="text-[11px] text-gray-400 mt-0.5">
+                  已卖 ¥{sold.toLocaleString(undefined, { maximumFractionDigits: 2 })} / 共 ¥{amount.toLocaleString()}
+                </div>
+              )}
             </div>
             <div className="bg-gray-50 rounded-lg p-3">
               <div className="text-gray-500 text-xs">买入单价</div>
@@ -238,12 +276,66 @@ const SellConfirmModalContent: React.FC<{
             )}
           </div>
 
+          {/* 卖出金额输入 */}
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-sm font-medium text-gray-700">卖出金额（元）</label>
+              <span className="text-xs text-gray-400">卖出 {sellRatio.toFixed(0)}%</span>
+            </div>
+            <input
+              type="number"
+              value={sellAmount}
+              onChange={e => setSellAmount(e.target.value)}
+              step="0.01"
+              min="0"
+              max={maxAmount}
+              className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+                amountOver
+                  ? 'border-red-300 focus:ring-red-400'
+                  : 'border-gray-200 focus:ring-green-400'
+              }`}
+            />
+            <div className="mt-2 flex flex-wrap gap-1">
+              {[
+                { label: '25%', r: 0.25 },
+                { label: '50%', r: 0.5 },
+                { label: '75%', r: 0.75 },
+                { label: '全部', r: 1 }
+              ].map(({ label, r }) => {
+                const active = r >= 1
+                  ? Math.abs(sellAmountNum - maxAmount) < 0.01
+                  : Math.abs(sellAmountNum / (maxAmount || 1) - r) < 0.01
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setRatio(r)}
+                    className={`text-xs px-2.5 py-1 rounded ${
+                      active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                )
+              })}
+            </div>
+            {amountOver && (
+              <p className="text-xs text-red-500 mt-1">
+                超出可卖金额，最多 ¥{maxAmount.toLocaleString()}
+              </p>
+            )}
+          </div>
+
           {/* 预估收益 */}
-          {sellPrice && buyPrice > 0 && (
+          {sellPrice && buyPrice > 0 && amountValid && (
             <div className={`text-center py-3 rounded-lg ${isProfit ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
-              <div className="text-sm">预估收益</div>
+              <div className="text-sm">本次预估收益</div>
               <div className="text-2xl font-bold">
                 {isProfit ? '+' : ''}{profitLossPct.toFixed(2)}%
+              </div>
+              <div className="text-xs mt-0.5">
+                {profitAmount >= 0 ? '+' : ''}¥{profitAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                {' · '}¥{sellAmountNum.toLocaleString(undefined, { maximumFractionDigits: 2 })}
               </div>
             </div>
           )}
@@ -258,10 +350,10 @@ const SellConfirmModalContent: React.FC<{
           </button>
           <button
             onClick={handleConfirm}
-            disabled={!sellPrice.trim() || !sellDate.trim()}
+            disabled={!sellPrice.trim() || !sellDate.trim() || !amountValid}
             className="flex-1 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 disabled:bg-gray-300 transition-colors"
           >
-            确认卖出
+            {maxAmount > 0 && Math.abs(sellAmountNum - maxAmount) < 0.01 ? '全部卖出' : '部分卖出'}
           </button>
         </div>
       </div>

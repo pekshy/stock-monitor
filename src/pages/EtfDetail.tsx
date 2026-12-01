@@ -1276,15 +1276,33 @@ function TradesSection({ symbol, etfName, currentPrice, dailyData, priceByDateMa
     return records.filter(r => r.symbol.toUpperCase() === symbol.toUpperCase())
   }, [records, symbol])
 
+  // 每笔买入被卖出的金额（一笔买入可对应多笔部分卖出）
+  const soldAmountByBuyId = useMemo(() => {
+    const m = new Map<number, number>()
+    records.forEach(r => {
+      if (r.direction !== 'sell' || r.linked_id == null) return
+      m.set(r.linked_id, (m.get(r.linked_id) || 0) + (Number(r.amount) || 0))
+    })
+    return m
+  }, [records])
+
+  const remainingOf = (record: typeof records[0]) =>
+    Math.max(0, Math.round(((Number(record.amount) || 0) - (soldAmountByBuyId.get(record.id) || 0)) * 100) / 100)
+
   const handleEdit = (record: typeof records[0]) => {
     setEditRecord(record)
     setModalOpen(true)
   }
 
   const handleDelete = async (id: number) => {
-    if (confirm('确定要删除这条交易记录吗？')) {
-      await deleteRecord(id)
-    }
+    // 部分卖出会让一笔买入挂多条卖出记录，删除时要一并清理，避免留下孤儿记录
+    const paired = records.filter(r => r.direction === 'sell' && r.linked_id === id)
+    const msg = paired.length > 0
+      ? `该记录有关联的卖出记录（${paired.length} 条），将一并删除。确定删除吗？`
+      : '确定要删除这条交易记录吗？'
+    if (!confirm(msg)) return
+    for (const s of paired) await deleteRecord(s.id)
+    await deleteRecord(id)
   }
 
   const handleSell = (record: typeof records[0]) => {
@@ -1292,29 +1310,27 @@ function TradesSection({ symbol, etfName, currentPrice, dailyData, priceByDateMa
     setSellModalOpen(true)
   }
 
-  const handleSellConfirm = async (sellPrice: number, sellDate: string) => {
+  const handleSellConfirm = async (sellPrice: number, sellDate: string, sellAmount: number) => {
     if (!sellRecord) return
+    const remaining = remainingOf(sellRecord)
+    if (!(sellAmount > 0)) {
+      alert('卖出金额需大于 0')
+      return
+    }
+    if (sellAmount > remaining + 0.005) {
+      alert('卖出金额超出可卖额度')
+      return
+    }
+    const isFullClose = sellAmount >= remaining - 0.005
+    const bookAmount = Math.round((isFullClose ? remaining : sellAmount) * 100) / 100
     try {
-      // 先将原买入记录标记为已卖出（保留买入信息用于收益率计算）
-      await updateRecord(sellRecord.id, {
-        symbol: sellRecord.symbol,
-        name: sellRecord.name,
-        direction: 'buy',
-        trade_date: sellRecord.trade_date,
-        amount: sellRecord.amount,
-        buy_price: sellRecord.buy_price,
-        stop_loss_pct: sellRecord.stop_loss_pct,
-        take_profit_pct: sellRecord.take_profit_pct,
-        notes: sellRecord.notes,
-        status: 'closed'
-      })
-      // 再新增一条卖出记录
+      // 先新增卖出记录（金额为本次卖出额），再按是否卖完决定是否关闭买入记录
       await addRecord({
         symbol: sellRecord.symbol,
         name: sellRecord.name,
         direction: 'sell',
         trade_date: sellDate,
-        amount: sellRecord.amount,
+        amount: bookAmount,
         buy_price: sellPrice,
         stop_loss_pct: null,
         take_profit_pct: null,
@@ -1322,6 +1338,9 @@ function TradesSection({ symbol, etfName, currentPrice, dailyData, priceByDateMa
         status: 'closed',
         linked_id: sellRecord.id
       })
+      if (isFullClose) {
+        await updateRecord(sellRecord.id, { status: 'closed' })
+      }
       setSellModalOpen(false)
       setSellRecord(null)
     } catch (error) {
@@ -1339,18 +1358,25 @@ function TradesSection({ symbol, etfName, currentPrice, dailyData, priceByDateMa
     setEditRecord(null)
   }
 
-  // 计算持仓概览 — 只统计 status='open' 的买入记录
+  // 计算持仓概览 — 只统计仍有剩余份额的买入记录（部分卖出按剩余金额计）
   const position = useMemo(() => {
-    const openBuyRecords = filteredRecords.filter(r => r.direction === 'buy' && r.status === 'open')
-    const totalBuy = openBuyRecords.reduce((sum, r) => sum + r.amount, 0)
-    const costBasis = openBuyRecords.reduce((sum, r) => sum + (r.buy_price || 0) * r.amount, 0)
+    const openBuyRecords = filteredRecords.filter(r => {
+      if (r.direction !== 'buy') return false
+      const sold = soldAmountByBuyId.get(r.id) || 0
+      if ((Number(r.amount) || 0) - sold <= 0.005) return false
+      return r.status === 'open' || sold > 0
+    })
+    const remainingOfIn = (r: typeof records[0]) =>
+      Math.max(0, (Number(r.amount) || 0) - (soldAmountByBuyId.get(r.id) || 0))
+    const totalBuy = openBuyRecords.reduce((sum, r) => sum + remainingOfIn(r), 0)
+    const costBasis = openBuyRecords.reduce((sum, r) => sum + (r.buy_price || 0) * remainingOfIn(r), 0)
     const netPosition = totalBuy
     const costPrice = totalBuy > 0 ? costBasis / totalBuy : 0
     const latestStopLoss = openBuyRecords.find(r => r.stop_loss_pct)?.stop_loss_pct
     const latestTakeProfit = openBuyRecords.find(r => r.take_profit_pct)?.take_profit_pct
 
     return { totalBuy, costBasis, costPrice, netPosition, stopLossPct: latestStopLoss, takeProfitPct: latestTakeProfit }
-  }, [filteredRecords])
+  }, [filteredRecords, soldAmountByBuyId])
 
   return (
     <div className="bg-white rounded-xl shadow-md p-6 mb-6">
@@ -1434,6 +1460,8 @@ function TradesSection({ symbol, etfName, currentPrice, dailyData, priceByDateMa
         record={sellRecord}
         currentPrice={currentPrice}
         dailyData={dailyData}
+        availableAmount={sellRecord ? remainingOf(sellRecord) : undefined}
+        soldAmount={sellRecord ? (soldAmountByBuyId.get(sellRecord.id) || 0) : undefined}
         onConfirm={handleSellConfirm}
         onClose={() => { setSellModalOpen(false); setSellRecord(null) }}
       />
