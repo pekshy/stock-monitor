@@ -328,9 +328,14 @@ const CompanyDetail: React.FC = () => {
                 return t && !['未披露', '—', '-', 'N/A'].includes(t) ? t : null
               }
               const thisRound = roundKey(f.round)
-              const structured = (company.investorsStructured ?? [])
-                .filter(s => (f.date && s.date === f.date) || (!!thisRound && s.round === thisRound))
-                .map(s => ({ name: s.name, role: s.role, note: s.note }))
+              const all = company.investorsStructured ?? []
+              // 日期优先：同一轮次名可能出现在不同月份（智元的 2025-07 与 2025-08 都叫「战略融资」），
+              // 只按轮次名匹配会把相邻轮的投资人串到一起。该日期有结构化记录时只认日期。
+              const byDate = f.date ? all.filter(s => s.date === f.date) : []
+              const structured = (byDate.length
+                ? byDate
+                : (thisRound ? all.filter(s => s.round === thisRound) : [])
+              ).map(s => ({ name: s.name, role: s.role, note: s.note }))
               const insts = structured.length
                 ? structured
                 : splitInvestors(f.investors || f.inv).map(s => ({ ...s, note: undefined as string | undefined }))
