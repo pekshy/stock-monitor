@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { X } from 'lucide-react'
 import { TradeRecord } from '../types'
 
@@ -11,6 +11,8 @@ interface TradeModalProps {
   priceMapsBySymbol?: Map<string, Map<string, number>>  // symbol → (date → close price)
   readOnlySymbol?: boolean
 }
+
+const round4 = (v: number) => Math.round(v * 10000) / 10000
 
 export const TradeModal: React.FC<TradeModalProps> = ({
   isOpen,
@@ -25,13 +27,13 @@ export const TradeModal: React.FC<TradeModalProps> = ({
   const [name, setName] = useState('')
   const [direction, setDirection] = useState<'buy' | 'sell'>('buy')
   const [tradeDate, setTradeDate] = useState(new Date().toISOString().split('T')[0])
-  const [amount, setAmount] = useState('')
-  const [buyPrice, setBuyPrice] = useState('')
+  const [price, setPrice] = useState('')
+  const [qty, setQty] = useState('')
   const [stopLossPct, setStopLossPct] = useState('')
   const [takeProfitPct, setTakeProfitPct] = useState('')
   const [notes, setNotes] = useState('')
   const [saving, setSaving] = useState(false)
-  const [buyPriceEdited, setBuyPriceEdited] = useState(false)
+  const [priceEdited, setPriceEdited] = useState(false)
 
   useEffect(() => {
     if (editRecord) {
@@ -39,37 +41,41 @@ export const TradeModal: React.FC<TradeModalProps> = ({
       setName(editRecord.name || '')
       setDirection(editRecord.direction)
       setTradeDate(editRecord.trade_date)
-      setAmount(editRecord.amount.toString())
-      setBuyPrice(editRecord.buy_price?.toString() || '')
+      setPrice(editRecord.buy_price?.toString() || '')
+      // 份额由金额与单价反算，保留 4 位避免浮点长尾
+      const q = editRecord.buy_price && editRecord.buy_price > 0
+        ? round4((Number(editRecord.amount) || 0) / editRecord.buy_price)
+        : 0
+      setQty(q > 0 ? String(q) : '')
       setStopLossPct(editRecord.stop_loss_pct?.toString() || '')
       setTakeProfitPct(editRecord.take_profit_pct?.toString() || '')
       setNotes(editRecord.notes || '')
-      setBuyPriceEdited(!!editRecord.buy_price)
+      setPriceEdited(!!editRecord.buy_price)
     } else {
       setSymbol('')
       setName('')
       setDirection('buy')
       setTradeDate(new Date().toISOString().split('T')[0])
-      setAmount('')
-      setBuyPrice('')
+      setPrice('')
+      setQty('')
       setStopLossPct('5')
       setTakeProfitPct('15')
       setNotes('')
-      setBuyPriceEdited(false)
+      setPriceEdited(false)
     }
   }, [editRecord, isOpen])
 
   // 当标的或日期改变时，自动从历史收盘价填入价格（如果用户还没手动编辑过）
   useEffect(() => {
-    if (buyPriceEdited) return
+    if (priceEdited) return
     if (!symbol || !tradeDate || !priceMapsBySymbol) return
     const symbolMap = priceMapsBySymbol.get(symbol.toUpperCase())
     if (!symbolMap) return
     const close = symbolMap.get(tradeDate)
     if (close != null) {
-      setBuyPrice(close.toFixed(3))
+      setPrice(close.toFixed(3))
     }
-  }, [symbol, tradeDate, priceMapsBySymbol, buyPriceEdited])
+  }, [symbol, tradeDate, priceMapsBySymbol, priceEdited])
 
   const handleSymbolChange = (value: string) => {
     setSymbol(value.toUpperCase())
@@ -79,14 +85,19 @@ export const TradeModal: React.FC<TradeModalProps> = ({
     }
   }
 
-  const handleBuyPriceChange = (value: string) => {
-    setBuyPrice(value)
-    setBuyPriceEdited(true)
+  const handlePriceChange = (value: string) => {
+    setPrice(value)
+    setPriceEdited(true)
   }
+
+  const priceNum = parseFloat(price) || 0
+  const qtyNum = parseFloat(qty) || 0
+  // 交易总额由「单价 × 份额」自动得出，不再手工输入
+  const totalAmount = useMemo(() => round4(priceNum * qtyNum), [priceNum, qtyNum])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!symbol.trim() || !amount.trim()) return
+    if (!symbol.trim() || !(priceNum > 0) || !(qtyNum > 0)) return
 
     setSaving(true)
     try {
@@ -95,8 +106,8 @@ export const TradeModal: React.FC<TradeModalProps> = ({
         name: name.trim() || undefined,
         direction,
         trade_date: tradeDate,
-        amount: parseFloat(amount),
-        buy_price: buyPrice ? parseFloat(buyPrice) : null,
+        amount: totalAmount,
+        buy_price: priceNum,
         stop_loss_pct: stopLossPct ? parseFloat(stopLossPct) : null,
         take_profit_pct: takeProfitPct ? parseFloat(takeProfitPct) : null,
         notes: notes.trim() || null
@@ -160,13 +171,15 @@ export const TradeModal: React.FC<TradeModalProps> = ({
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">交易总额（元）</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                {direction === 'sell' ? '卖出单价' : '买入单价'}（元）
+              </label>
               <input
                 type="number"
-                value={amount}
-                onChange={e => setAmount(e.target.value)}
-                placeholder="10000"
-                step="0.01"
+                value={price}
+                onChange={e => handlePriceChange(e.target.value)}
+                placeholder={direction === 'sell' ? '如：1.180' : '如：1.230'}
+                step="0.001"
                 min="0"
                 className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
                 required
@@ -174,36 +187,42 @@ export const TradeModal: React.FC<TradeModalProps> = ({
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              {direction === 'sell' ? '卖出单价' : '买入单价'}（元）
-              {(() => {
-                if (!symbol || !priceMapsBySymbol) return null
-                const symbolMap = priceMapsBySymbol.get(symbol.toUpperCase())
-                if (!symbolMap) return null
-                const hasPrice = symbolMap.has(tradeDate)
-                return (
-                  <span className="ml-2 text-xs text-gray-400 font-normal">
-                    {hasPrice ? '已自动填入当日收盘价' : '当日暂无收盘价，请手动输入'}
-                  </span>
-                )
-              })()}
-            </label>
-            <input
-              type="number"
-              value={buyPrice}
-              onChange={e => handleBuyPriceChange(e.target.value)}
-              placeholder={direction === 'sell' ? '如：1.180' : '如：1.230'}
-              step="0.001"
-              min="0"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-            <p className="text-xs text-gray-400 mt-1">
-              {direction === 'sell'
-                ? '记录卖出单价，用于计算总收益'
-                : '记录买入成本，用于计算每日收益率'}
-            </p>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                {direction === 'sell' ? '卖出份额' : '买入份额'}（份/股）
+              </label>
+              <input
+                type="number"
+                value={qty}
+                onChange={e => setQty(e.target.value)}
+                placeholder="如：10000"
+                step="1"
+                min="0"
+                className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">交易总额（元）</label>
+              <div className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 tabular-nums">
+                {totalAmount > 0
+                  ? totalAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })
+                  : <span className="text-gray-400">自动计算</span>}
+              </div>
+            </div>
           </div>
+
+          <p className="text-xs text-gray-400 -mt-2">
+            {(() => {
+              if (!symbol || !priceMapsBySymbol) return '总额 = 单价 × 份额，自动计算'
+              const symbolMap = priceMapsBySymbol.get(symbol.toUpperCase())
+              if (!symbolMap) return '总额 = 单价 × 份额，自动计算'
+              return symbolMap.has(tradeDate)
+                ? '已自动填入当日收盘价 · 总额 = 单价 × 份额'
+                : '当日暂无收盘价，请手动输入单价 · 总额自动计算'
+            })()}
+          </p>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
@@ -253,7 +272,7 @@ export const TradeModal: React.FC<TradeModalProps> = ({
             </button>
             <button
               type="submit"
-              disabled={saving || !symbol.trim() || !amount.trim()}
+              disabled={saving || !symbol.trim() || !(priceNum > 0) || !(qtyNum > 0)}
               className="flex-1 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:bg-gray-300 transition-colors"
             >
               {saving ? '保存中...' : '保存'}
