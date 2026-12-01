@@ -1287,7 +1287,7 @@ function TradesSection({ symbol, etfName, currentPrice, dailyData, priceByDateMa
   }, [records])
 
   const remainingOf = (record: typeof records[0]) =>
-    Math.max(0, Math.round(((Number(record.amount) || 0) - (soldAmountByBuyId.get(record.id) || 0)) * 100) / 100)
+    Math.max(0, Math.round(((Number(record.amount) || 0) - (soldAmountByBuyId.get(record.id) || 0)) * 10000) / 10000)
 
   const handleEdit = (record: typeof records[0]) => {
     setEditRecord(record)
@@ -1322,7 +1322,7 @@ function TradesSection({ symbol, etfName, currentPrice, dailyData, priceByDateMa
       return
     }
     const isFullClose = sellAmount >= remaining - 0.005
-    const bookAmount = Math.round((isFullClose ? remaining : sellAmount) * 100) / 100
+    const bookAmount = Math.round((isFullClose ? remaining : sellAmount) * 10000) / 10000
     try {
       // 先新增卖出记录（金额为本次卖出额），再按是否卖完决定是否关闭买入记录
       await addRecord({

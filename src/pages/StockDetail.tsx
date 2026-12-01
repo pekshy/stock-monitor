@@ -433,7 +433,7 @@ export function TradesSection({ stockCode, stockName, currentPrice, quotes, embe
   }, [records])
 
   const remainingOf = (record: any) =>
-    Math.max(0, Math.round(((Number(record.amount) || 0) - (soldAmountByBuyId.get(record.id) || 0)) * 100) / 100)
+    Math.max(0, Math.round(((Number(record.amount) || 0) - (soldAmountByBuyId.get(record.id) || 0)) * 10000) / 10000)
 
   const priceMap = useMemo(() => {
     const map = new Map<string, number>()
@@ -484,7 +484,7 @@ export function TradesSection({ stockCode, stockName, currentPrice, quotes, embe
       return
     }
     const isFullClose = sellAmount >= remaining - 0.005
-    const bookAmount = Math.round((isFullClose ? remaining : sellAmount) * 100) / 100
+    const bookAmount = Math.round((isFullClose ? remaining : sellAmount) * 10000) / 10000
     try {
       await addRecord({
         symbol: sellRecord.symbol,

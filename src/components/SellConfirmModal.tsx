@@ -81,7 +81,7 @@ export const SellConfirmModal: React.FC<SellConfirmModalProps> = ({
   )
 }
 
-const round2 = (v: number) => Math.round(v * 100) / 100
+const round4 = (v: number) => Math.round(v * 10000) / 10000
 
 const SellConfirmModalContent: React.FC<{
   record: TradeRecord
@@ -100,9 +100,14 @@ const SellConfirmModalContent: React.FC<{
   const buyPrice = record.buy_price || 0
   const amount = record.amount || 0
   const sold = soldAmount ?? 0
-  // 可卖金额优先用外部传入（含历史部分卖出），否则按买入金额全额
+  // 可卖成本额优先用外部传入（含历史部分卖出），否则按买入金额全额
   const maxAmount = Math.max(0, availableAmount ?? (amount - sold))
-  const [sellAmount, setSellAmount] = useState(() => (maxAmount > 0 ? String(round2(maxAmount)) : ''))
+  // 份额由金额 ÷ 买入单价折算：总份额 / 已卖份额 / 可卖份额
+  const totalQty = buyPrice > 0 ? round4(amount / buyPrice) : 0
+  const soldQty = buyPrice > 0 ? round4(sold / buyPrice) : 0
+  const maxQty = buyPrice > 0 ? round4(maxAmount / buyPrice) : 0
+  const qtyEditable = buyPrice > 0 && maxQty > 0
+  const [sellQty, setSellQty] = useState(() => (qtyEditable ? String(maxQty) : ''))
 
   // 当弹窗打开时，重置日期和价格
   useEffect(() => {
@@ -110,10 +115,10 @@ const SellConfirmModalContent: React.FC<{
     setSellPrice('')
   }, [today])
 
-  // 切换记录（或可卖额度变化）时重置卖出金额
+  // 切换记录（或可卖额度变化）时重置卖出份额
   useEffect(() => {
-    setSellAmount(maxAmount > 0 ? String(round2(maxAmount)) : '')
-  }, [record.id, maxAmount])
+    setSellQty(qtyEditable ? String(maxQty) : '')
+  }, [record.id, maxQty, qtyEditable])
 
   // 当选择日期变化时，自动填充该日期的收盘价（优先从 dailyData，其次从 priceMap）
   useEffect(() => {
@@ -137,20 +142,28 @@ const SellConfirmModalContent: React.FC<{
   const profitLossPct = buyPrice > 0 ? ((priceToUse - buyPrice) / buyPrice) * 100 : 0
   const isProfit = profitLossPct >= 0
 
-  const sellAmountNum = parseFloat(sellAmount) || 0
-  const amountOver = sellAmountNum > maxAmount + 0.005
-  const amountValid = sellAmountNum > 0 && !amountOver
-  const sellRatio = maxAmount > 0 ? (sellAmountNum / maxAmount) * 100 : 0
-  const profitAmount = buyPrice > 0 ? sellAmountNum * (priceToUse / buyPrice - 1) : 0
+  const qtyNum = parseFloat(sellQty) || 0
+  const qtyOver = qtyNum > maxQty + 0.001
+  const qtyValid = qtyNum > 0 && !qtyOver && qtyEditable
+  const sellRatio = maxQty > 0 ? (qtyNum / maxQty) * 100 : 0
+  // 本次成本（记账口径）与回款（现金口径）分开算
+  const costAmount = qtyNum * buyPrice
+  const proceeds = qtyNum * priceToUse
+  const profitAmount = qtyNum * (priceToUse - buyPrice)
+  const isFullClose = maxQty > 0 && qtyNum >= maxQty - 0.001
+  const fmtQty = (v: number) => v.toLocaleString(undefined, { maximumFractionDigits: 2 })
 
-  const setRatio = (r: number) => {
-    const v = r >= 1 ? maxAmount : round2(maxAmount * r)
-    setSellAmount(String(v))
+  const setQtyRatio = (r: number) => {
+    if (!qtyEditable) return
+    const v = r >= 1 ? maxQty : round4(maxQty * r)
+    setSellQty(String(v))
   }
 
   const handleConfirm = () => {
-    if (!sellPrice.trim() || !sellDate.trim() || !amountValid) return
-    onConfirm(parseFloat(sellPrice), sellDate, Math.min(sellAmountNum, maxAmount))
+    if (!sellPrice.trim() || !sellDate.trim() || !qtyValid) return
+    // 全额卖出直接记剩余成本额，避免 qty × 单价 与 remaining 留下分位残差；
+    // 部分卖出按「份额 × 买入单价」折算成本额入库，下游仍走金额口径
+    onConfirm(parseFloat(sellPrice), sellDate, isFullClose ? maxAmount : costAmount)
   }
 
   const safeDailyData = Array.isArray(dailyData) ? dailyData : []
@@ -211,11 +224,13 @@ const SellConfirmModalContent: React.FC<{
               <div className="font-medium">{record.trade_date}</div>
             </div>
             <div className="bg-gray-50 rounded-lg p-3">
-              <div className="text-gray-500 text-xs">可卖金额</div>
-              <div className="font-medium text-green-600">¥{maxAmount.toLocaleString()}</div>
-              {sold > 0 && (
+              <div className="text-gray-500 text-xs">可卖份额</div>
+              <div className="font-medium text-green-600">
+                {qtyEditable ? `${fmtQty(maxQty)} 份` : '—'}
+              </div>
+              {qtyEditable && (
                 <div className="text-[11px] text-gray-400 mt-0.5">
-                  已卖 ¥{sold.toLocaleString(undefined, { maximumFractionDigits: 2 })} / 共 ¥{amount.toLocaleString()}
+                  {soldQty > 0 ? `已卖 ${fmtQty(soldQty)} / 共 ${fmtQty(totalQty)} 份` : `共 ${fmtQty(totalQty)} 份`}
                 </div>
               )}
             </div>
@@ -276,66 +291,74 @@ const SellConfirmModalContent: React.FC<{
             )}
           </div>
 
-          {/* 卖出金额输入 */}
+          {/* 卖出份额输入 */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-sm font-medium text-gray-700">卖出金额（元）</label>
-              <span className="text-xs text-gray-400">卖出 {sellRatio.toFixed(0)}%</span>
+              <label className="block text-sm font-medium text-gray-700">卖出份额（份）</label>
+              <span className="text-xs text-gray-400">占持仓 {sellRatio.toFixed(0)}%</span>
             </div>
             <input
               type="number"
-              value={sellAmount}
-              onChange={e => setSellAmount(e.target.value)}
-              step="0.01"
+              value={sellQty}
+              onChange={e => setSellQty(e.target.value)}
+              step="1"
               min="0"
-              max={maxAmount}
-              className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
-                amountOver
+              max={maxQty}
+              disabled={!qtyEditable}
+              className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 disabled:bg-gray-50 disabled:text-gray-400 ${
+                qtyOver
                   ? 'border-red-300 focus:ring-red-400'
                   : 'border-gray-200 focus:ring-green-400'
               }`}
             />
-            <div className="mt-2 flex flex-wrap gap-1">
+            <div className="mt-2 grid grid-cols-4 gap-1">
               {[
-                { label: '25%', r: 0.25 },
-                { label: '50%', r: 0.5 },
-                { label: '75%', r: 0.75 },
+                { label: '1/4', r: 0.25 },
+                { label: '1/2', r: 0.5 },
+                { label: '3/4', r: 0.75 },
                 { label: '全部', r: 1 }
               ].map(({ label, r }) => {
                 const active = r >= 1
-                  ? Math.abs(sellAmountNum - maxAmount) < 0.01
-                  : Math.abs(sellAmountNum / (maxAmount || 1) - r) < 0.01
+                  ? isFullClose
+                  : Math.abs(qtyNum / (maxQty || 1) - r) < 0.005
                 return (
                   <button
                     key={label}
                     type="button"
-                    onClick={() => setRatio(r)}
-                    className={`text-xs px-2.5 py-1 rounded ${
-                      active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
+                    onClick={() => setQtyRatio(r)}
+                    disabled={!qtyEditable}
+                    className={`text-xs py-1.5 rounded transition-colors ${
+                      active ? 'bg-green-100 text-green-700 font-medium' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    } disabled:opacity-40`}
                   >
                     {label}
                   </button>
                 )
               })}
             </div>
-            {amountOver && (
+            {qtyOver && (
               <p className="text-xs text-red-500 mt-1">
-                超出可卖金额，最多 ¥{maxAmount.toLocaleString()}
+                超出可卖份额，最多 {fmtQty(maxQty)} 份
               </p>
+            )}
+            {!qtyEditable && (
+              <p className="text-xs text-orange-500 mt-1">该记录缺少买入单价，无法按份额卖出</p>
             )}
           </div>
 
           {/* 预估收益 */}
-          {sellPrice && buyPrice > 0 && amountValid && (
-            <div className={`text-center py-3 rounded-lg ${isProfit ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
+          {sellPrice && buyPrice > 0 && qtyValid && (
+            <div className={`text-center py-3 rounded-lg ${isProfit ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
               <div className="text-sm">本次预估收益</div>
               <div className="text-2xl font-bold">
                 {isProfit ? '+' : ''}{profitLossPct.toFixed(2)}%
               </div>
               <div className="text-xs mt-0.5">
                 {profitAmount >= 0 ? '+' : ''}¥{profitAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })}
-                {' · '}¥{sellAmountNum.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                {' · '}回款 ¥{proceeds.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+              </div>
+              <div className="text-[11px] text-gray-400 mt-1">
+                {fmtQty(qtyNum)} 份 × ¥{priceToUse.toFixed(3)} · 成本 ¥{costAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })}
               </div>
             </div>
           )}
@@ -350,10 +373,10 @@ const SellConfirmModalContent: React.FC<{
           </button>
           <button
             onClick={handleConfirm}
-            disabled={!sellPrice.trim() || !sellDate.trim() || !amountValid}
+            disabled={!sellPrice.trim() || !sellDate.trim() || !qtyValid}
             className="flex-1 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 disabled:bg-gray-300 transition-colors"
           >
-            {maxAmount > 0 && Math.abs(sellAmountNum - maxAmount) < 0.01 ? '全部卖出' : '部分卖出'}
+            {isFullClose ? '全部卖出' : '部分卖出'}
           </button>
         </div>
       </div>

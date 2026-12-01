@@ -174,7 +174,7 @@ export const UnifiedTradeBoard: React.FC = memo(() => {
   }, [records])
 
   const remainingOf = (record: TradeRecord) =>
-    Math.max(0, Math.round(((Number(record.amount) || 0) - (soldAmountByBuyId.get(record.id) || 0)) * 100) / 100)
+    Math.max(0, Math.round(((Number(record.amount) || 0) - (soldAmountByBuyId.get(record.id) || 0)) * 10000) / 10000)
 
   const positions = useMemo(() => {
     const symbolMap = new Map<string, Position & { type: 'etf' | 'stock' }>()
@@ -357,7 +357,7 @@ export const UnifiedTradeBoard: React.FC = memo(() => {
     // 允许 0.5 分以内的浮点误差，避免 99.99 / 100 这类边界判成部分卖出
     const isFullClose = sellAmount >= remaining - 0.005
     // 入库金额取到分，避免 13208 - 9245.6 这类减法留下 3962.3999999999996 的长尾
-    const bookAmount = Math.round((isFullClose ? remaining : sellAmount) * 100) / 100
+    const bookAmount = Math.round((isFullClose ? remaining : sellAmount) * 10000) / 10000
     try {
       await addRecord({
         symbol: sellRecord.symbol,
