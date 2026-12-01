@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, Component } from 'react'
+import React, { useState, useEffect, useMemo, useRef, Component } from 'react'
 import { X } from 'lucide-react'
 import { TradeRecord, EtfDailyData } from '../types'
 
@@ -12,7 +12,7 @@ interface SellConfirmModalProps {
   availableAmount?: number
   /** 已卖出金额，用于显示进度 */
   soldAmount?: number
-  onConfirm: (sellPrice: number, sellDate: string, sellAmount: number) => void
+  onConfirm: (sellPrice: number, sellDate: string, sellAmount: number) => void | Promise<void>
   onClose: () => void
 }
 
@@ -90,12 +90,18 @@ const SellConfirmModalContent: React.FC<{
   priceMap?: Map<string, number>
   availableAmount?: number
   soldAmount?: number
-  onConfirm: (sellPrice: number, sellDate: string, sellAmount: number) => void
+  onConfirm: (sellPrice: number, sellDate: string, sellAmount: number) => void | Promise<void>
   onClose: () => void
 }> = ({ record, currentPrice, dailyData, priceMap, availableAmount, soldAmount, onConfirm, onClose }) => {
   const today = new Date().toISOString().split('T')[0]
   const [sellDate, setSellDate] = useState(today)
   const [sellPrice, setSellPrice] = useState('')
+  // 提交锁：卖出是「读旧余额 → 插新记录」的非原子流程，
+  // 按钮若不置灰，连点几次就会按同一份旧余额各插一条，累计卖出超出持仓，
+  // 剩余额被算成负数后整笔直接显示「已清仓」。
+  const [submitting, setSubmitting] = useState(false)
+  // 同一帧内的两次点击读到的是同一份 state，必须用 ref 才能真正拦住第二次
+  const submittingRef = useRef(false)
 
   const buyPrice = record.buy_price || 0
   const amount = record.amount || 0
@@ -159,11 +165,19 @@ const SellConfirmModalContent: React.FC<{
     setSellQty(String(v))
   }
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
+    if (submittingRef.current) return
     if (!sellPrice.trim() || !sellDate.trim() || !qtyValid) return
-    // 全额卖出直接记剩余成本额，避免 qty × 单价 与 remaining 留下分位残差；
-    // 部分卖出按「份额 × 买入单价」折算成本额入库，下游仍走金额口径
-    onConfirm(parseFloat(sellPrice), sellDate, isFullClose ? maxAmount : costAmount)
+    submittingRef.current = true
+    setSubmitting(true)
+    try {
+      // 全额卖出直接记剩余成本额，避免 qty × 单价 与 remaining 留下分位残差；
+      // 部分卖出按「份额 × 买入单价」折算成本额入库，下游仍走金额口径
+      await onConfirm(parseFloat(sellPrice), sellDate, isFullClose ? maxAmount : costAmount)
+    } finally {
+      submittingRef.current = false
+      setSubmitting(false)
+    }
   }
 
   const safeDailyData = Array.isArray(dailyData) ? dailyData : []
@@ -367,16 +381,17 @@ const SellConfirmModalContent: React.FC<{
         <div className="flex gap-2 p-4 border-t border-gray-100">
           <button
             onClick={onClose}
-            className="flex-1 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+            disabled={submitting}
+            className="flex-1 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors disabled:opacity-50"
           >
             取消
           </button>
           <button
             onClick={handleConfirm}
-            disabled={!sellPrice.trim() || !sellDate.trim() || !qtyValid}
+            disabled={submitting || !sellPrice.trim() || !sellDate.trim() || !qtyValid}
             className="flex-1 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 disabled:bg-gray-300 transition-colors"
           >
-            {isFullClose ? '全部卖出' : '部分卖出'}
+            {submitting ? '提交中…' : isFullClose ? '全部卖出' : '部分卖出'}
           </button>
         </div>
       </div>
