@@ -32,6 +32,21 @@ export const TradeRecordItem: React.FC<TradeRecordItemProps> = ({
   const soldAmount = pairedSells.reduce((s, r) => s + (Number(r.amount) || 0), 0)
   const remaining = Math.max(0, amount - soldAmount)
   const soldPct = amount > 0 ? Math.min(100, (soldAmount / amount) * 100) : 0
+  // 卖出记录的 amount 是成本口径（份额 × 买入价），回款要用成交价另算，
+  // 否则卡片上的「已卖 ¥X」会比券商里的成交金额大，看着像记错账
+  const buyUnit = record.buy_price && record.buy_price > 0 ? record.buy_price : 0
+  const soldQty = buyUnit > 0 ? soldAmount / buyUnit : 0
+  const soldProceeds = buyUnit > 0
+    ? pairedSells.reduce((s, r) => s + ((Number(r.amount) || 0) / buyUnit) * (r.buy_price || 0), 0)
+    : soldAmount
+  const linkedBuy = !isBuy && record.linked_id
+    ? allRecords.find(r => r.id === record.linked_id)
+    : undefined
+  const sellProceeds = !isBuy
+    ? (linkedBuy?.buy_price && linkedBuy.buy_price > 0
+        ? (amount / linkedBuy.buy_price) * (record.buy_price || 0)
+        : amount)
+    : 0
   // 累计卖出覆盖全部买入金额才算清仓，否则仍是部分持仓
   const isPaid = isBuy && soldAmount > 0 && soldAmount >= amount - 0.005
   const isPartial = isBuy && soldAmount > 0 && !isPaid
@@ -149,7 +164,7 @@ export const TradeRecordItem: React.FC<TradeRecordItemProps> = ({
 
         <div className="flex items-center gap-x-3 gap-y-0.5 mt-1 text-sm flex-wrap">
           <span className="text-gray-700 whitespace-nowrap">
-            {isBuy && !isPaid ? '持仓' : '总额'}：<span className="font-semibold">¥{(isBuy && !isPaid ? remaining : amount).toLocaleString()}</span>
+            {isBuy && !isPaid ? '持仓' : isBuy ? '总额' : '回款'}：<span className="font-semibold">¥{(isBuy && !isPaid ? remaining : isBuy ? amount : sellProceeds).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
             {isBuy && soldAmount > 0 && !isPaid && (
               <span className="text-gray-400 text-xs whitespace-nowrap"> / 买入 ¥{amount.toLocaleString()}</span>
             )}
@@ -181,7 +196,7 @@ export const TradeRecordItem: React.FC<TradeRecordItemProps> = ({
 
         {isPartial && (
           <div className="mt-1 text-xs text-gray-500 flex flex-wrap items-center gap-x-1.5">
-            <span className="whitespace-nowrap">已卖 ¥{soldAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+            <span className="whitespace-nowrap">已卖 {soldQty.toLocaleString(undefined, { maximumFractionDigits: 0 })} 份 · 回款 ¥{soldProceeds.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
             <span className="whitespace-nowrap">
               已实现
               <span className={`ml-1 font-semibold ${realizedPL >= 0 ? 'text-red-600' : 'text-green-600'}`}>
