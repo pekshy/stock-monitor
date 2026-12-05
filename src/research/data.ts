@@ -10696,7 +10696,7 @@ export const COMPANIES: ResearchCompany[] = [
    {"name": "毛智", "title": "CFO", "role": "management", "bio": "原任香港华为 CFO。"}
   ],
   "funding": [
-   {"date": "2025-12", "round": "增资", "inv": "19 家机构，投前 430 亿元、投后约 469 亿元"},
+   {"date": "2025-12", "round": "增资", "inv": "中移资本、国调基金二期、电信投资等 19 家机构"},
    {"date": "2024", "round": "战略融资", "inv": "中移资本、电信投资、国调基金二期、中网投等国资与产业资本"},
    {"date": "2021-09", "round": "设立", "inv": "河南超聚能（豫信电科体系）100% 持股"}
   ],
