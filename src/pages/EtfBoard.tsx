@@ -10,6 +10,7 @@ const EtfListOnly: React.FC = memo(() => {
   const navigate = useNavigate()
   const {
     etfs,
+    priceByDateMap,
     momentumSignals,
     loading,
     error,
@@ -157,6 +158,32 @@ const EtfListOnly: React.FC = memo(() => {
     return map
   }, [momentumSignals])
 
+  /**
+   * 近 30 个交易日最低收盘价。
+   * 数据来自 context 的 priceByDateMap（symbol → date → close），窗口是近 60 个自然日，
+   * 约 40 个交易日，足够覆盖 30 个交易日；不足 30 天时按实际天数计算，不补零不插值。
+   * 每天只在 priceByDateMap 变化时重算一次，不在 render 里逐行排序。
+   */
+  const low30Map = useMemo(() => {
+    const m = new Map<string, { low: number; days: number; date: string }>()
+    priceByDateMap.forEach((history, symbol) => {
+      if (!history || history.size === 0) return
+      const dates = Array.from(history.keys()).sort()
+      const recent = dates.slice(-30)
+      let low = Infinity
+      let lowDate = ''
+      for (const d of recent) {
+        const v = history.get(d)
+        if (v != null && Number.isFinite(v) && v > 0 && v < low) {
+          low = v
+          lowDate = d
+        }
+      }
+      if (low !== Infinity) m.set(symbol, { low, days: recent.length, date: lowDate })
+    })
+    return m
+  }, [priceByDateMap])
+
   if (loading) {
     return (
       <div className="min-h-[400px] flex items-center justify-center">
@@ -183,6 +210,20 @@ const EtfListOnly: React.FC = memo(() => {
   const displayEtfs = signalFilter !== 'all' || showAll
     ? [...filteredBuyEtfs, ...filteredSellEtfs, ...filteredWatchEtfs]
     : [...filteredBuyEtfs, ...filteredSellEtfs]
+
+  /** 最新价下方的一行小字：近 30 个交易日最低收盘价（无历史数据时不占位） */
+  const low30Line = (symbol: string, className: string) => {
+    const v = low30Map.get(symbol)
+    if (!v) return null
+    return (
+      <div
+        className={`${className} tnum leading-none whitespace-nowrap`}
+        title={`近 ${v.days} 个交易日最低收盘 ${v.low.toFixed(3)}（${v.date}）`}
+      >
+        30日低 {v.low.toFixed(3)}
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-6">
@@ -423,6 +464,7 @@ const EtfListOnly: React.FC = memo(() => {
                         <div className={`mt-0.5 text-[12px] font-semibold tnum ${getChangeColor(d?.change_pct)}`}>
                           {formatPercent(d?.change_pct)}
                         </div>
+                        {low30Line(etf.symbol, 'mt-1 text-[10px] text-gray-400')}
                       </div>
                     </div>
 
@@ -536,9 +578,12 @@ const EtfListOnly: React.FC = memo(() => {
                       </div>
                     </td>
                     <td className="text-right py-4 px-4 text-gray-900">
-                      {etf.latest_daily?.close !== null && etf.latest_daily?.close !== undefined
-                        ? etf.latest_daily.close.toFixed(3)
-                        : '--'}
+                      <div className="tnum">
+                        {etf.latest_daily?.close !== null && etf.latest_daily?.close !== undefined
+                          ? etf.latest_daily.close.toFixed(3)
+                          : '--'}
+                      </div>
+                      {low30Line(etf.symbol, 'mt-0.5 text-[11px] text-gray-400')}
                     </td>
                     <td className={`text-right py-4 px-4 font-semibold ${getChangeColor(etf.latest_daily?.change_pct)}`}>
                       {formatPercent(etf.latest_daily?.change_pct)}

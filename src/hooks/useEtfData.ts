@@ -604,38 +604,39 @@ export function useEtfData() {
         // 单这一组请求就要 1.1 秒并占满并发连接。按窗口收窄后行数降到 2 千以内。
         const recentStart = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10)
         const recent7 = new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10)
-        const requests = [
-          supabase.from('etf_daily_data').select('*').in('symbol', symbols)
-            .gte('trade_date', recentStart).order('trade_date', { ascending: false }).limit(3000),
+
+        // etf_daily_data 必须分片查：PostgREST 单次最多返回 1000 行（db-max-rows），
+        // 34 只 × 42 个交易日 ≈ 1400 行会被静默截断，且砍掉的是最早那几天 ——
+        // 结果是「近 30 个交易日最低收盘」实际只覆盖 28～29 天，各只 ETF 边界还不齐。
+        // 按 12 只一组切分，每组 ≤ 900 行，稳定拿满窗口。
+        const dailyChunks: string[][] = []
+        for (let i = 0; i < symbols.length; i += 12) dailyChunks.push(symbols.slice(i, i + 12))
+
+        // 并行：日线分片 + 指标 + 信号 + 指数估值 + butterworth_fit 最新日期
+        const [dailyResults, indicatorsRes, signalsRes, indexRes, fitLatestRes] = await Promise.all([
+          Promise.all(dailyChunks.map(chunk =>
+            supabase.from('etf_daily_data').select('*').in('symbol', chunk)
+              .gte('trade_date', recentStart).order('trade_date', { ascending: false }).limit(900)
+          )),
           supabase.from('etf_indicators').select('*').in('symbol', symbols)
             .gte('trade_date', recent7).order('trade_date', { ascending: false }).limit(3000),
           supabase.from('etf_claw_signals').select('*').in('symbol', symbols)
-            .gte('trade_date', recent7).order('trade_date', { ascending: false }).limit(3000)
-        ]
+            .gte('trade_date', recent7).order('trade_date', { ascending: false }).limit(3000),
+          indexCodes.length > 0
+            ? supabase.from('etf_tracked_index_history').select('*').in('index_code', indexCodes)
+                .gte('trade_date', recentStart).order('trade_date', { ascending: false }).limit(3000)
+            : Promise.resolve({ data: [], error: null }),
+          supabase.from('etf_butterworth_fit').select('trade_date')
+            .order('trade_date', { ascending: false }).limit(1).single()
+        ])
 
-        if (indexCodes.length > 0) {
-          requests.push(
-            supabase.from('etf_tracked_index_history').select('*').in('index_code', indexCodes)
-              .gte('trade_date', recentStart).order('trade_date', { ascending: false }).limit(3000)
-          )
-        }
-
-        // 并行：requests 数组 + butterworth_fit 最新日期查询（limit 1，很快）
-        const fitLatestPromise = supabase
-          .from('etf_butterworth_fit')
-          .select('trade_date')
-          .order('trade_date', { ascending: false })
-          .limit(1)
-          .single()
-
-        const [results, fitLatestRes] = await Promise.all([Promise.all(requests), fitLatestPromise])
-
-        const { data: dailyData, error: dailyErr } = results[0]
-        if (dailyErr) throw dailyErr
-        console.log('ETF daily data:', dailyData)
+        const dailyFail = dailyResults.find(r => r.error)
+        if (dailyFail?.error) throw dailyFail.error
+        const dailyData = dailyResults.flatMap(r => r.data || [])
+        console.log('ETF daily data:', dailyData.length)
 
         const symbolDatePriceMap = new Map<string, Map<string, number>>()
-        dailyData?.forEach(d => {
+        dailyData.forEach(d => {
           if (d.close == null) return
           let inner = symbolDatePriceMap.get(d.symbol)
           if (!inner) {
@@ -646,11 +647,11 @@ export function useEtfData() {
         })
         setPriceByDateMap(symbolDatePriceMap)
 
-        const { data: indicatorsData, error: indicatorsErr } = results[1]
+        const { data: indicatorsData, error: indicatorsErr } = indicatorsRes
         if (indicatorsErr) throw indicatorsErr
         console.log('ETF indicators:', indicatorsData)
 
-        const { data: signalsData, error: signalsErr } = results[2]
+        const { data: signalsData, error: signalsErr } = signalsRes
         if (signalsErr) throw signalsErr
         console.log('ETF signals:', signalsData)
 
@@ -672,8 +673,8 @@ export function useEtfData() {
         console.log('Butterworth fit data:', fitData)
 
         let indexValuations: EtfTrackedIndexHistory[] = []
-        if (indexCodes.length > 0 && results[3]) {
-          const { data: indexData, error: indexErr } = results[3]
+        if (indexCodes.length > 0 && indexRes) {
+          const { data: indexData, error: indexErr } = indexRes
           if (indexErr) throw indexErr
           indexValuations = (indexData as EtfTrackedIndexHistory[]) || []
           console.log('Index valuations:', indexData)
