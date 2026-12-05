@@ -220,7 +220,7 @@ const EtfListOnly: React.FC = memo(() => {
         className={`${className} tnum leading-none whitespace-nowrap`}
         title={`近 ${v.days} 个交易日最低收盘 ${v.low.toFixed(3)}（${v.date}）`}
       >
-        30日低 {v.low.toFixed(3)}
+        {v.low.toFixed(3)}
       </div>
     )
   }
