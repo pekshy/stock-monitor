@@ -211,16 +211,27 @@ const EtfListOnly: React.FC = memo(() => {
     ? [...filteredBuyEtfs, ...filteredSellEtfs, ...filteredWatchEtfs]
     : [...filteredBuyEtfs, ...filteredSellEtfs]
 
-  /** 最新价下方的一行小字：近 30 个交易日最低收盘价（无历史数据时不占位） */
-  const low30Line = (symbol: string, className: string) => {
+  /**
+   * 最新价下方的一行小字：近 30 个交易日最低收盘价 + 当前收盘价相对该低点的增幅。
+   * 低点取自窗口内含当日的最小收盘，所以增幅恒 ≥ 0；当天即最低点时为 +0.0%。
+   */
+  const low30Line = (symbol: string, className: string, close?: number | null) => {
     const v = low30Map.get(symbol)
     if (!v) return null
+    const gain = close != null && v.low > 0 ? ((close - v.low) / v.low) * 100 : null
     return (
       <div
-        className={`${className} tnum leading-none whitespace-nowrap`}
-        title={`近 ${v.days} 个交易日最低收盘 ${v.low.toFixed(3)}（${v.date}）`}
+        className={`${className} tnum leading-none whitespace-nowrap flex items-baseline justify-end gap-1`}
+        title={`近 ${v.days} 个交易日最低收盘 ${v.low.toFixed(3)}（${v.date}）${
+          gain != null ? `，当前收盘较该低点 +${gain.toFixed(2)}%` : ''
+        }`}
       >
-        {v.low.toFixed(3)}
+        <span>{v.low.toFixed(3)}</span>
+        {gain != null && (
+          <span className={`font-semibold ${getChangeColor(gain)}`}>
+            {gain >= 0 ? '+' : ''}{gain.toFixed(1)}%
+          </span>
+        )}
       </div>
     )
   }
@@ -464,7 +475,7 @@ const EtfListOnly: React.FC = memo(() => {
                         <div className={`mt-0.5 text-[12px] font-semibold tnum ${getChangeColor(d?.change_pct)}`}>
                           {formatPercent(d?.change_pct)}
                         </div>
-                        {low30Line(etf.symbol, 'mt-1 text-[10px] text-gray-400')}
+                        {low30Line(etf.symbol, 'mt-1 text-[10px] text-gray-400', d?.close)}
                       </div>
                     </div>
 
@@ -583,7 +594,7 @@ const EtfListOnly: React.FC = memo(() => {
                           ? etf.latest_daily.close.toFixed(3)
                           : '--'}
                       </div>
-                      {low30Line(etf.symbol, 'mt-0.5 text-[11px] text-gray-400')}
+                      {low30Line(etf.symbol, 'mt-0.5 text-[11px] text-gray-400', etf.latest_daily?.close)}
                     </td>
                     <td className={`text-right py-4 px-4 font-semibold ${getChangeColor(etf.latest_daily?.change_pct)}`}>
                       {formatPercent(etf.latest_daily?.change_pct)}
