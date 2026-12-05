@@ -19041,6 +19041,97 @@ export const COMPANIES: ResearchCompany[] = [
     "round": "天使轮",
     "date": "2025-08",
     "kind": "vc"
+   },
+   {
+    "name": "博原资本",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-11",
+    "kind": "vc"
+   },
+   {
+    "name": "方广资本",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-11",
+    "kind": "vc"
+   },
+   {
+    "name": "复容投资",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-11",
+    "kind": "vc"
+   },
+   {
+    "name": "海望资本",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-11",
+    "kind": "gov"
+   },
+   {
+    "name": "龙芯创投",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-11",
+    "kind": "cvc"
+   },
+   {
+    "name": "仁智资本",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-11",
+    "kind": "vc"
+   },
+   {
+    "name": "上德合利",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-11",
+    "kind": "pe"
+   },
+   {
+    "name": "同创伟业",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-11",
+    "kind": "vc"
+   },
+   {
+    "name": "BV 百度风投",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-11",
+    "kind": "cvc"
+   },
+   {
+    "name": "高瓴创投",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-11",
+    "kind": "pe"
+   },
+   {
+    "name": "高瓴创投",
+    "role": "lead",
+    "round": "天使+ 轮",
+    "date": "2026-08",
+    "kind": "pe"
+   },
+   {
+    "name": "同创伟业",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-08",
+    "kind": "vc"
+   },
+   {
+    "name": "BV 百度风投",
+    "role": "follow",
+    "round": "天使+ 轮",
+    "date": "2026-08",
+    "kind": "cvc"
    }
   ],
   "executives": [
@@ -36432,6 +36523,14 @@ export const COMPANIES: ResearchCompany[] = [
     "round": "B+ 轮",
     "date": "2026-12",
     "kind": "pe"
+   },
+   {
+    "name": "同鑫投资",
+    "role": "follow",
+    "round": "B+ 轮",
+    "date": "2025-06",
+    "kind": "pe",
+    "note": "2025-06 单独一轮，金额未披露"
    }
   ],
   "executives": [
