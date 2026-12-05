@@ -10703,14 +10703,14 @@ export const COMPANIES: ResearchCompany[] = [
    {"date": "2021-09", "round": "设立", "inv": "河南超聚能（豫信电科体系）100% 持股"}
   ],
   "investorsStructured": [
-   {"name": "河南超聚能", "role": "lead", "round": "设立", "date": "2021-09", "kind": "soe", "note": "控股股东，持股 31.3777%，豫信电科体系，实控人河南省国资委"},
+   {"name": "河南超聚能", "role": "lead", "round": "设立", "date": "2021-09", "kind": "gov", "note": "控股股东，持股 31.3777%，豫信电科体系，实控人河南省国资委"},
    {"name": "中移资本", "role": "follow", "round": "战略融资", "date": "2024", "kind": "cvc", "note": "第二大股东，持股 13.76%"},
-   {"name": "中国国有企业结构调整基金二期", "role": "follow", "round": "战略融资", "date": "2024", "kind": "fund", "note": "国调基金二期"},
+   {"name": "中国国有企业结构调整基金二期", "role": "follow", "round": "战略融资", "date": "2024", "kind": "gov", "note": "国调基金二期"},
    {"name": "电信投资", "role": "follow", "round": "战略融资", "date": "2024", "kind": "cvc", "note": "中国电信体系投资平台"},
-   {"name": "中国互联网投资基金", "role": "follow", "round": "战略融资", "date": "2024", "kind": "fund", "note": "中网投"},
-   {"name": "人保资本", "role": "follow", "round": "战略融资", "date": "2024", "kind": "insurance", "note": "保险系资金"},
-   {"name": "申万创新投资", "role": "follow", "round": "战略融资", "date": "2024", "kind": "securities", "note": "券商直投"},
-   {"name": "员工持股计划", "role": "follow", "round": "员工持股", "date": "2025", "kind": "esop", "note": "资管计划覆盖 3479 名员工"}
+   {"name": "中国互联网投资基金", "role": "follow", "round": "战略融资", "date": "2024", "kind": "gov", "note": "中网投"},
+   {"name": "人保资本", "role": "follow", "round": "战略融资", "date": "2024", "kind": "other", "note": "保险系资金"},
+   {"name": "申万创新投资", "role": "follow", "round": "战略融资", "date": "2024", "kind": "pe", "note": "券商直投"},
+   {"name": "员工持股计划", "role": "follow", "round": "员工持股", "date": "2025", "kind": "other", "note": "资管计划覆盖 3479 名员工"}
   ]
  },
  {
@@ -10751,9 +10751,9 @@ export const COMPANIES: ResearchCompany[] = [
    {"date": "2020-06", "round": "设立", "inv": "成都高新投资集团、申万宏源长虹股权投资基金、四川长虹电子控股"}
   ],
   "investorsStructured": [
-   {"name": "成都高投电子信息产业集团", "role": "lead", "round": "设立", "date": "2020-06", "kind": "soe", "note": "控股股东，工商口径持股 48.59%，最终实益拥有人为成都高新区财政国资局"},
-   {"name": "申万宏源长虹股权投资基金", "role": "follow", "round": "设立", "date": "2020-06", "kind": "fund", "note": "长虹系与申万宏源合设基金"},
-   {"name": "四川长虹电子控股集团", "role": "follow", "round": "设立", "date": "2020-06", "kind": "strategic", "note": "参股 2.65%，提供制造与供应链体系"}
+   {"name": "成都高投电子信息产业集团", "role": "lead", "round": "设立", "date": "2020-06", "kind": "gov", "note": "控股股东，工商口径持股 48.59%，最终实益拥有人为成都高新区财政国资局"},
+   {"name": "申万宏源长虹股权投资基金", "role": "follow", "round": "设立", "date": "2020-06", "kind": "pe", "note": "长虹系与申万宏源合设基金"},
+   {"name": "四川长虹电子控股集团", "role": "follow", "round": "设立", "date": "2020-06", "kind": "cvc", "note": "参股 2.65%，提供制造与供应链体系"}
   ]
  },
  {
@@ -10797,9 +10797,9 @@ export const COMPANIES: ResearchCompany[] = [
    {"date": "1997", "round": "设立", "inv": "深圳宝德集团"}
   ],
   "investorsStructured": [
-   {"name": "慧博云通", "role": "lead", "round": "并购", "date": "2026-12", "kind": "strategic", "note": "作价 29.46 亿元收购 65.47%，整体估值 45 亿元，方案待股东会审议"},
-   {"name": "深圳宝德集团", "role": "follow", "round": "设立", "date": "1997", "kind": "strategic", "note": "原控股方，圈内称「小华为」，2025-10 完成实控人变更"},
-   {"name": "余浩", "role": "follow", "round": "实控人变更", "date": "2025-10", "kind": "angel", "note": "个人接盘并出任董事长兼 CEO，同时为慧博云通实控人"}
+   {"name": "慧博云通", "role": "lead", "round": "并购", "date": "2026-12", "kind": "cvc", "note": "作价 29.46 亿元收购 65.47%，整体估值 45 亿元，方案待股东会审议"},
+   {"name": "深圳宝德集团", "role": "follow", "round": "设立", "date": "1997", "kind": "cvc", "note": "原控股方，圈内称「小华为」，2025-10 完成实控人变更"},
+   {"name": "余浩", "role": "follow", "round": "实控人变更", "date": "2025-10", "kind": "other", "note": "个人接盘并出任董事长兼 CEO，同时为慧博云通实控人"}
   ]
  },
  {
