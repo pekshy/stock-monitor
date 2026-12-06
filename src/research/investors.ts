@@ -304,29 +304,49 @@ export interface InvestorAggregate {
 }
 
 /**
+ * 机构类型索引：机构名 → 类型。
+ *
+ * 单独从「全池」构建一次（而不是只看当前产业链范围），否则同一家机构在不同范围里
+ * 会因命中的企业不同而显示不同类型（如元禾璞华在半导体范围是「其他」、在全池是「风险投资」）。
+ * 类型来源优先级：investorsStructured 里人工校正的 kind > 命名规则推断。
+ * 按数组引用缓存，范围切换时不重复计算。
+ */
+const KIND_CACHE = new WeakMap<ResearchCompany[], Map<string, InvestorKind>>()
+
+function kindIndex(companies: ResearchCompany[]): Map<string, InvestorKind> {
+  const hit = KIND_CACHE.get(companies)
+  if (hit) return hit
+  const out = new Map<string, InvestorKind>()
+  for (const c of companies) {
+    for (const i of c.investorsStructured ?? []) {
+      if (!i.kind) continue
+      const prev = out.get(i.name)
+      // 人工标注优先；同一机构多处标注不一致时，取第一个非 other 的
+      if (!prev || prev === 'other') out.set(i.name, i.kind)
+    }
+  }
+  KIND_CACHE.set(companies, out)
+  return out
+}
+
+/**
  * 把所有企业的机构记录聚合成「机构 → 投资版图」。
  * 这是「统计机构在半导体领域的投资情况」的核心函数。
+ *
+ * @param companies 要统计的企业（通常已按产业链范围裁好）
+ * @param kindScope 机构类型的判定来源，默认同 companies；传全池可保证跨范围类型一致
  */
-export function aggregateInvestors(companies: ResearchCompany[]): InvestorAggregate[] {
+export function aggregateInvestors(
+  companies: ResearchCompany[],
+  kindScope: ResearchCompany[] = companies,
+): InvestorAggregate[] {
   const map = new Map<string, InvestorAggregate>()
   const cutoff12 = monthsAgoKey(12)
-  /**
-   * 机构类型的来源优先级：结构化数据里人工校正的 kind > 命名规则推断。
-   * ref.kind 与 kindOf(name) 不同，说明这条是 investorsStructured 显式声明的
-   * （funding 文本解析出来的 kind 恒等于 kindOf），据此区分两者。
-   */
-  const explicitKind = new Map<string, InvestorKind>()
-  const heuristicKind = new Map<string, InvestorKind>()
+  const kinds = kindIndex(kindScope)
   for (const c of companies) {
     // 同一企业内同一机构只算一次企业数，但轮次要都记上
     const byName = new Map<string, InvestorCompanyHit>()
     for (const ref of companyInvestors(c)) {
-      const base = kindOf(ref.name)
-      if (ref.kind && ref.kind !== base) {
-        if (!explicitKind.has(ref.name)) explicitKind.set(ref.name, ref.kind)
-      } else if (!heuristicKind.has(ref.name)) {
-        heuristicKind.set(ref.name, base)
-      }
       let hit = byName.get(ref.name)
       if (!hit) {
         hit = {
@@ -344,7 +364,7 @@ export function aggregateInvestors(companies: ResearchCompany[]): InvestorAggreg
       let agg = map.get(name)
       if (!agg) {
         agg = {
-          name, kind: explicitKind.get(name) ?? heuristicKind.get(name) ?? kindOf(name),
+          name, kind: kinds.get(name) ?? kindOf(name),
           companyCount: 0, dealCount: 0, leadCount: 0,
           listedCount: 0, unlistedCount: 0, segs: [], lastDate: null, firstDate: null,
           recent12: 0, recentCompanies12: 0, hits: [],

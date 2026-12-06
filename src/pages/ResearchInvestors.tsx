@@ -60,7 +60,7 @@ export const InvestorBoard: React.FC<{
   const [limit, setLimit] = useState(PAGE)
 
   /** 范围内聚合（榜单口径） */
-  const scoped = useMemo(() => aggregateInvestors(pool), [pool])
+  const scoped = useMemo(() => aggregateInvestors(pool, allCompanies), [pool, allCompanies])
   /** 全池聚合（详情页「全部行业」口径；无范围时与上者等价，直接复用） */
   const global = useMemo(
     () => (allCompanies === pool ? scoped : aggregateInvestors(allCompanies)),

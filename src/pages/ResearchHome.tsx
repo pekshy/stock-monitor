@@ -302,10 +302,10 @@ const ResearchHome: React.FC = () => {
     tabRefs.current[mainTab]?.scrollIntoView({ block: 'nearest', inline: 'center' })
   }, [mainTab])
 
-  /** 当前产业链范围内的机构家数（tab 角标）。范围没变时只算一次 */
+  /** 当前产业链范围内的机构家数（tab 角标）。范围没变时只算一次；类型判定用全池，避免跨范围不一致 */
   const investorCount = useMemo(
-    () => aggregateInvestors(scopePool).length,
-    [scopePool])
+    () => aggregateInvestors(scopePool, cloudCompanies).length,
+    [scopePool, cloudCompanies])
 
   const listData = [
     { key: 'reports' as const, list: filteredReports },
