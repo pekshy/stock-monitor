@@ -55,6 +55,50 @@ export const KIND_LABEL: Record<InvestorKind, string> = {
 const ROLE_RANK: Record<InvestorRole, number> = { lead: 3, strategic: 2, follow: 1, other: 0 }
 
 /**
+ * 机构别名归并：同一家机构在不同披露里写法不同（华为哈勃 / 深圳哈勃 / 哈勃科技创业投资…），
+ * 不归并就会在榜上分裂成好几家、每家只有几笔，看不出真实出手强度。
+ * 只收「确认为同一主体」的别名，宁缺勿滥。
+ */
+const ALIAS: Record<string, string> = {
+  '华为哈勃': '哈勃投资',
+  '哈勃': '哈勃投资',
+  '哈勃科技': '哈勃投资',
+  '哈勃科技创业投资': '哈勃投资',
+  '哈勃科技创业投资有限公司': '哈勃投资',
+  '深圳哈勃': '哈勃投资',
+  '深圳哈勃科技': '哈勃投资',
+  '深圳哈勃科技投资': '哈勃投资',
+  '深圳哈勃科技投资合伙企业': '哈勃投资',
+  '深圳哈勃科技投资合伙企业（有限合伙）': '哈勃投资',
+  '深圳哈勃科技投资合伙企业(有限合伙)': '哈勃投资',
+}
+
+/** 机构名归一（去尾部「（有限合伙）」后再查别名表） */
+export function normInvestor(name: string): string {
+  const t = name.replace(/[（(]\s*有限合伙\s*[）)]$/, '').trim()
+  return ALIAS[t] ?? ALIAS[t.replace(/有限公司$/, '')] ?? t
+}
+
+/**
+ * 机构类型归一：存量结构化数据里混用了 soe / fund / insurance / securities / strategic / angel / esop
+ * 这些细分标签，不归到 5 个口径会出现空标签。
+ */
+const KIND_ALIAS: Record<string, InvestorKind> = {
+  soe: 'gov', fund: 'gov', government: 'gov', sovereign: 'gov',
+  insurance: 'pe', securities: 'pe', bank: 'pe', pe_fund: 'pe',
+  strategic: 'cvc', industry: 'cvc',
+  angel: 'vc', vc_fund: 'vc',
+  esop: 'other', individual: 'other', family: 'other',
+}
+
+function normKind(k?: string | null): InvestorKind | null {
+  if (!k) return null
+  if (k in KIND_LABEL) return k as InvestorKind
+  return KIND_ALIAS[k] ?? null
+}
+
+
+/**
  * 把融资日期归一成可比较的 `YYYY-MM`（缺月份记 `-00`，只保证同年排在月份之前）。
  * 存量数据里日期写法并不统一：2026-03 / 2026.3 / 2026年3月 / 2026 / 2026-03-18 都有。
  * 返回 null 表示无日期，排序与「近期」判断时统一沉底。
@@ -242,24 +286,50 @@ function splitTopLevel(s: string): { text: string; isBoundary: boolean }[] {
  * 取一家企业的全部投资机构记录。
  * 优先用显式 investorsStructured（人工校正），否则从 funding 文本解析。
  */
+/**
+ * 「轮次 + 年份」作为覆盖判据：同一轮在不同来源里的日期精度不同（2026 / 2026-03），
+ * 按年比对才能把「结构化已覆盖」和「只在 funding 文本里出现的新轮次」分开。
+ */
+function roundKey(round?: string | null, date?: string | null): string {
+  const y = (date ?? '').match(/\d{4}/)?.[0] ?? ''
+  // 轮次写法也不统一：「A 轮」/「A轮」、「天使轮/股权融资」/「天使轮」都指同一轮
+  const r = (round ?? '').replace(/\s+/g, '').split(/[/、，,]/)[0].toLowerCase()
+  return `${r}|${y}`
+}
+
 export function companyInvestors(c: ResearchCompany): InvestorRef[] {
-  if (c.investorsStructured?.length) {
-    return c.investorsStructured.map(i => ({
-      name: i.name,
-      role: i.role,
-      round: i.round,
-      date: i.date,
-      kind: i.kind ?? kindOf(i.name),
-      note: i.note,
-    }))
-  }
   const refs: InvestorRef[] = []
-  for (const f of c.funding ?? []) {
+  const covered = new Set<string>()
+  const pushFunding = (f: { round?: string; date?: string; inv?: string | string[]; investors?: string }) => {
     for (const it of splitInvestors(f.inv ?? f.investors)) {
-      refs.push({ name: it.name, role: it.role, round: f.round, date: f.date, kind: kindOf(it.name) })
+      refs.push({ name: normInvestor(it.name), role: it.role, round: f.round, date: f.date, kind: kindOf(it.name) })
     }
   }
-  return refs
+
+  if (c.investorsStructured?.length) {
+    for (const i of c.investorsStructured) {
+      const name = normInvestor(i.name)
+      refs.push({
+        name, role: i.role, round: i.round, date: i.date,
+        kind: normKind(i.kind) ?? kindOf(name), note: i.note,
+      })
+      covered.add(roundKey(i.round, i.date))
+    }
+    // 结构化数据通常只人工校正到某一轮，之后的融资只存在于 funding 文本里（如哈勃 2025-2026 的新出手）。
+    // 只补「结构化完全没覆盖的轮次」，已覆盖的轮次仍以人工校正为准，避免解析噪音污染。
+    for (const f of c.funding ?? []) if (!covered.has(roundKey(f.round, f.date))) pushFunding(f)
+  } else {
+    for (const f of c.funding ?? []) pushFunding(f)
+  }
+
+  // 去重：同名同轮只保留角色权重最高的一条
+  const dedup = new Map<string, InvestorRef>()
+  for (const r of refs) {
+    const k = `${r.name}|${roundKey(r.round, r.date)}`
+    const prev = dedup.get(k)
+    if (!prev || ROLE_RANK[r.role] > ROLE_RANK[prev.role]) dedup.set(k, r)
+  }
+  return [...dedup.values()]
 }
 
 /** 单家机构在某企业里的投资足迹 */
@@ -319,10 +389,12 @@ function kindIndex(companies: ResearchCompany[]): Map<string, InvestorKind> {
   const out = new Map<string, InvestorKind>()
   for (const c of companies) {
     for (const i of c.investorsStructured ?? []) {
-      if (!i.kind) continue
-      const prev = out.get(i.name)
+      const k = normKind(i.kind)
+      if (!k) continue
+      const name = normInvestor(i.name)
+      const prev = out.get(name)
       // 人工标注优先；同一机构多处标注不一致时，取第一个非 other 的
-      if (!prev || prev === 'other') out.set(i.name, i.kind)
+      if (!prev || prev === 'other') out.set(name, k)
     }
   }
   KIND_CACHE.set(companies, out)
