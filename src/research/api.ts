@@ -214,6 +214,9 @@ export function useCloudCompanies() {
           if (q) hit += 1
           return {
             ...r.data,
+            // data JSON 里偶尔缺 industry（老行 / 手工补的），用表上的 industry 列兜底，
+            // 否则这家企业会从所有「按行业筛选」的视图里消失，只在「全部」里出现
+            industry: r.data?.industry || r.industry,
             cloudRound: r.round,
             liveCap: q?.total_market_cap ?? null,
             liveClose: q?.close ?? null,
