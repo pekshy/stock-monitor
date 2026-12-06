@@ -789,7 +789,9 @@ export const TREE: Record<string, TreeValue> = {
           "神州股份",
           "上海隐冠",
           "通潮精密"
-          ],
+          ,
+    "苏科思科技",
+    "德玛克精工"],
           "capital": {
             "primary": 88,
             "secondary": 88,
@@ -869,7 +871,8 @@ export const TREE: Record<string, TreeValue> = {
       "环球晶圆",
       "世创",
       "SK Siltron"
-      ],
+      ,
+    "新美光"],
       "capital": {
         "primary": 74,
         "secondary": 78,
@@ -893,7 +896,8 @@ export const TREE: Record<string, TreeValue> = {
         "瀚天天成",
         "天域半导体",
       "IQE"
-      ],
+      ,
+    "立琻半导体"],
       "capital": {
         "primary": 63,
         "secondary": 72,
@@ -1392,7 +1396,9 @@ export const TREE: Record<string, TreeValue> = {
             "原粒半导体",
             "清微智能",
             "东方算芯"
-      ],
+      ,
+    "新芯航途",
+    "曦望"],
       "capital": {
         "primary": 98,
         "secondary": 95,
@@ -1430,7 +1436,10 @@ export const TREE: Record<string, TreeValue> = {
       "local": "中",
       "desc": "自研架构 AI 芯片与稀疏计算，推理侧降本主力。",
       "detail": "NPU 面向推理场景做架构级优化（稀疏计算、低精度量化），以更高能效承担端侧与边缘 AI 计算，是手机、PC、汽车芯片的标配模块。独立 NPU 芯片在边缘服务器与智算推理侧降本。国产端侧算力芯片随 AI 手机/PC 换机潮快速导入。",
-      "companies": ["昆仑芯","平头哥","墨芯人工智能","凌川科技","时维感知","博通","迈威尔科技","Cerebras Systems","SambaNova Systems","Groq","Google（TPU）"],
+      "companies": ["昆仑芯","平头哥","墨芯人工智能","凌川科技","时维感知","博通","迈威尔科技","Cerebras Systems","SambaNova Systems","Groq","Google（TPU）",
+    "容芯致远",
+    "原粒半导体",
+    "影微创新"],
       "capital": {
         "primary": 85,
         "secondary": 88,
@@ -1467,7 +1476,8 @@ export const TREE: Record<string, TreeValue> = {
         "d-Matrix",
         "Rain AI",
         "Axelera AI"
-      ],
+      ,
+    "谦合益邦"],
       "capital": {
         "primary": 78,
         "secondary": 62,
@@ -1592,7 +1602,8 @@ export const TREE: Record<string, TreeValue> = {
       "local": "中",
       "desc": "模组厂 IDM 化，主控芯片国产化。",
       "detail": "模组厂采购晶圆颗粒加工成 SSD、嵌入式存储等产品，主控芯片管理闪存映射与纠错，是模组的大脑。当前模组厂向上 IDM 化（自建封测）、向下自研主控，价值量提升。江波龙、佰维存储规模领先，联芸科技等主控国产化率提升。",
-      "companies": ["江波龙","佰维存储","德明利","联芸科技","国科微","慧荣科技","群联电子","美光","三星电子","SK 海力士"],
+      "companies": ["江波龙","佰维存储","德明利","联芸科技","国科微","慧荣科技","群联电子","美光","三星电子","SK 海力士",
+    "时创意"],
       "capital": {
         "primary": 68,
         "secondary": 70,
@@ -1611,7 +1622,8 @@ export const TREE: Record<string, TreeValue> = {
       "local": "中",
       "desc": "对标 TI 路径，信号链与电源管理品类扩张。",
       "detail": "模拟芯片处理连续信号（电源管理、信号链等），产品生命周期长、不依赖先进制程，强调料号广度与工程师经验积累。圣邦股份持续扩张料号对标 TI 平台化路径，纳芯微深耕车规模拟，艾为电子聚焦音频功放。消费复苏与新能源是主要景气来源。",
-      "companies": ["圣邦股份","思瑞浦","纳芯微","艾为电子","上海贝岭","力芯微","帝奥微","希荻微","英集芯","南芯科技","杰华特","芯朋微","晶丰明源","必易微","灿瑞科技","美芯晟","明微电子","富满微","赛微微电","晶华微","钜泉科技","芯导科技","炎黄国芯","德州仪器","亚德诺","英飞凌","意法半导体","恩智浦","瑞萨","微芯","安森美","MPS","展芯股份"],
+      "companies": ["圣邦股份","思瑞浦","纳芯微","艾为电子","上海贝岭","力芯微","帝奥微","希荻微","英集芯","南芯科技","杰华特","芯朋微","晶丰明源","必易微","灿瑞科技","美芯晟","明微电子","富满微","赛微微电","晶华微","钜泉科技","芯导科技","炎黄国芯","德州仪器","亚德诺","英飞凌","意法半导体","恩智浦","瑞萨","微芯","安森美","MPS","展芯股份",
+    "思敏威"],
       "capital": {
         "primary": 55,
         "secondary": 78,
@@ -1747,7 +1759,8 @@ export const TREE: Record<string, TreeValue> = {
       "local": "高",
       "desc": "CIS 全球前三，MEMS 惯性/声学多点突破。",
       "detail": "CIS 把光信号转为电信号，是手机、安防、汽车摄像头的核心，韦尔股份（豪威）全球前三；MEMS 以微机械结构实现惯性、声学、压力感知，歌尔微、敏芯股份多点突破。两条赛道以消费电子为基本盘，汽车智能化打开第二增长曲线。",
-      "companies": ["韦尔股份","思特威","格科微","敏芯股份","芯动联科","和林微纳","三星电子","索尼","安森美","博世","意法半导体","TDK"],
+      "companies": ["韦尔股份","思特威","格科微","敏芯股份","芯动联科","和林微纳","三星电子","索尼","安森美","博世","意法半导体","TDK",
+    "芯视半导体"],
       "capital": {
         "primary": 72,
         "secondary": 82,
@@ -1774,7 +1787,8 @@ export const TREE: Record<string, TreeValue> = {
         "芯驰科技",
         "紫光同芯",
             "芯砺智能"
-      ],
+      ,
+    "欧冶半导体"],
       "capital": {
         "primary": 84,
         "secondary": 66,
@@ -1820,7 +1834,8 @@ export const TREE: Record<string, TreeValue> = {
       "罗姆",
       "威世",
             "巨风半导体"
-      ],
+      ,
+    "兆芯能"],
       "capital": {
         "primary": 58,
         "secondary": 65,
@@ -1858,7 +1873,8 @@ export const TREE: Record<string, TreeValue> = {
       "local": "中",
       "desc": "内存接口全球领先，以太网交换国产突破。",
       "detail": "内存接口芯片插在 DDR 通道上保障信号完整性，澜起科技全球两强之一，DDR5 渗透与服务器回暖直接受益。PCIe Retimer、以太网交换芯片（盛科通信）随智算集群网络升级放量。客户集中、认证壁垒高，格局清晰。",
-      "companies": ["澜起科技","汇顶科技","盛科通信","裕太微","博通","美满","瑞昱","首传微","晟联科"],
+      "companies": ["澜起科技","汇顶科技","盛科通信","裕太微","博通","美满","瑞昱","首传微","晟联科",
+    "云脉芯联"],
       "capital": {
         "primary": 76,
         "secondary": 90,
@@ -2469,7 +2485,8 @@ export const TREE: Record<string, TreeValue> = {
         "百川智能",
         "百度",
         "科大讯飞"
-      ]
+      ,
+    "面壁智能"]
     },
     {
       "name": "多模态大模型",
@@ -2544,7 +2561,8 @@ export const TREE: Record<string, TreeValue> = {
       "companies": [
         "星环科技",
         "记忆张量"
-      ]
+      ,
+    "OceanBase"]
     }
   ],
   "ai-app": [
@@ -2847,7 +2865,10 @@ export const TREE: Record<string, TreeValue> = {
       "companies": [
             "长盈精密",
         "汇川技术"
-      ]
+      ,
+    "曦诺未来",
+    "新奇机器人",
+    "意优智控"]
     },
     {
       "name": "无框力矩电机",
@@ -2884,7 +2905,8 @@ export const TREE: Record<string, TreeValue> = {
       "companies": [
             "奥普特",
         "奥比中光"
-      ]
+      ,
+    "眸深智能"]
     },
     {
       "name": "六维力传感器",
@@ -2914,7 +2936,12 @@ export const TREE: Record<string, TreeValue> = {
         "千觉机器人",
         "视塔机器人",
         "灵枢智肤"
-      ]
+      ,
+    "模感科技",
+    "一目科技",
+    "戴盟机器人",
+    "觅蜂科技",
+    "纬钛机器人"]
     },
     {
       "name": "MEMS 惯性传感",
@@ -2982,7 +3009,23 @@ export const TREE: Record<string, TreeValue> = {
         "理想汽车",
         "华为",
         "小米"
-      ]
+      ,
+    "它石智航",
+    "星海图",
+    "星动纪元",
+    "加速进化",
+    "银河通用",
+    "智平方",
+    "破壳机器人",
+    "简智机器人",
+    "中科第五纪",
+    "原力无限",
+    "求之科技",
+    "小鹏鹏行",
+    "逐际动力",
+    "数字华夏",
+    "千寻智能",
+    "RoboParty"]
     },
     {
       "name": "具身大脑（VLA）",
@@ -2995,7 +3038,15 @@ export const TREE: Record<string, TreeValue> = {
         "千寻智能",
         "逐际动力",
         "中亿具身"
-      ]
+      ,
+    "极佳视界",
+    "自变量机器人",
+    "地瓜机器人",
+    "灵初智能",
+    "诺因智能",
+    "语用科技",
+    "光象科技",
+    "章鱼动力"]
     },
     {
       "name": "小脑与运动控制",
@@ -3018,7 +3069,8 @@ export const TREE: Record<string, TreeValue> = {
         "因时机器人",
         "镜识科技",
         "曦诺未来"
-      ]
+      ,
+    "灵巧智能"]
     }
   ],
   "data": [
@@ -3137,7 +3189,10 @@ export const TREE: Record<string, TreeValue> = {
         "帝尔博格",
         "拓斯达",
         "博实股份"
-      ]
+      ,
+    "云幕智造",
+    "蜂巢互联",
+    "灵猴机器人"]
     }
   ],
   "aircraft-oem": [
@@ -3204,7 +3259,8 @@ export const TREE: Record<string, TreeValue> = {
       "local": "中",
       "desc": "涡桨、活塞发动机与轻型燃机。",
       "detail": "通航动力覆盖涡桨、活塞与涡轴小推力发动机，用于无人机、通航飞机与特种装备；燃气轮机则由航空发动机改型衍生，用于舰船与分布式发电。该环节民品属性强、客户分散，国产替代受益于低空经济与舰船动力国产化。",
-      "companies": ["宗申动力", "应流股份"]
+      "companies": ["宗申动力", "应流股份",
+    "华天航空动力"]
     }
   ],
   "airframe": [
@@ -3308,7 +3364,8 @@ export const TREE: Record<string, TreeValue> = {
       "local": "中",
       "desc": "民营火箭、卫星与配套制造。",
       "detail": "商业航天以民营火箭公司（蓝箭、星际荣耀、天兵、星河动力）与卫星制造公司为主体，多数尚未上市，A 股主要通过供应链与参股方式参与。上海沪工覆盖火箭结构件与焊接装备。该环节融资依赖一级市场，估值对发射成败高度敏感。",
-      "companies": ["上海沪工", "垣信卫星", "国星宇航"]
+      "companies": ["上海沪工", "垣信卫星", "国星宇航",
+    "紫微科技"]
     },
     {
       "name": "导弹武器",
@@ -3338,7 +3395,8 @@ export const TREE: Record<string, TreeValue> = {
       "local": "高",
       "desc": "地面测控、卫星通信与数据链。",
       "detail": "测控通信保障星地链路，包括地面站设备、星载应答机与数据链终端。上海瀚讯覆盖宽带移动通信与星地通信，天奥电子提供时间频率与北斗终端，雷科防务覆盖雷达与卫星导航。低轨星座需要全球地面站布局，地面段投资滞后于卫星发射。",
-      "companies": ["上海瀚讯", "天奥电子", "雷科防务", "氦星光联", "蓝星光域", "星移联信", "京济通信"]
+      "companies": ["上海瀚讯", "天奥电子", "雷科防务", "氦星光联", "蓝星光域", "星移联信", "京济通信",
+    "中科天塔"]
     },
     {
       "name": "星敏感器与姿控",
@@ -3442,7 +3500,8 @@ export const TREE: Record<string, TreeValue> = {
       "local": "中",
       "desc": "电磁场囚禁离子，保真度最高但门速度慢。",
       "detail": "离子阱用射频电场囚禁离子链，用激光或微波操控能级，优势是相干时间长、单/双比特门保真度长期居各路线之首，且离子可全同复制；劣势是门速度比超导慢两到三个数量级、规模化受限于离子链的模态密度。国内华翊博奥、启科量子走这条路线，海外以 Quantinuum、IonQ 为代表。适合做对精度要求高、对速度不敏感的量子化学与优化问题。",
-      "companies": ["华翊博奥", "启科量子", "Quantinuum", "IonQ"]
+      "companies": ["华翊博奥", "启科量子", "Quantinuum", "IonQ",
+    "幺正量子"]
     },
     {
       "name": "光量子计算",
@@ -3456,7 +3515,8 @@ export const TREE: Record<string, TreeValue> = {
       "local": "中",
       "desc": "光镊阵列囚禁中性原子，可重构拓扑。",
       "detail": "中性原子路线用光镊阵列排布原子，靠里德堡阻塞实现纠缠，优势是原子阵列可动态重构、天然支持大规模并行，且原子无制造差异；难点是装载率、原子丢失与激光系统复杂度。金刚石 NV 色心则走固态自旋路线，室温可操作、适合做量子传感与小型化量子寄存器。国内两仪万象孵化自清华原子量子计算团队，2026-06 实现 11000 个原子捕获的世界纪录；海外 Pasqal、QuEra 是该路线的代表。",
-      "companies": ["两仪万象", "Pasqal", "QuEra"]
+      "companies": ["两仪万象", "Pasqal", "QuEra",
+    "太一量生"]
     },
     {
       "name": "量子云与量超融合",
@@ -3652,7 +3712,9 @@ export const TREE: Record<string, TreeValue> = {
      "local": "高",
      "desc": "国家队主攻的大型磁约束装置，BEST / CFETR 是当前工程主线。",
      "detail": "托卡马克仍是全球最接近点火的路线：用一个环形磁场把上亿度的氘氚等离子体悬在真空中，靠磁约束而非惯性维持反应。国内形成「院所出物理、企业出工程」的分工——中科院合肥物质院（EAST）与等离子体所负责物理验证，聚变新能承接 BEST 紧凑型燃烧等离子体装置，中国聚变能源公司（2025-07 获 114.92 亿元战略注资）统筹后续工程堆。BEST 计划 2028 年基本建成、2030 年前后演示聚变发电，是目前国内离「第一度聚变电」最近的工程节点。",
-     "companies": ["聚变新能", "中国聚变能源", "东方电气", "上海电气"]
+     "companies": ["聚变新能", "中国聚变能源", "东方电气", "上海电气",
+    "星环聚能",
+    "东曦聚变"]
     },
     {
      "name": "球形托卡马克",
@@ -3717,7 +3779,8 @@ export const TREE: Record<string, TreeValue> = {
      "local": "高",
      "desc": "把带材绕成磁体，是聚变最卡脖子的一段。",
      "detail": "带材只是原料，真正难的是把它绕成大孔径、非平面、能长期稳态运行的磁体。核心工艺在 CICC（管内电缆导体）——多根带材绞合成缆、穿入不锈钢护套、强制流动超临界氦冷却，要同时解决极端电磁-热-机械耦合下的应力分布。翌曦科技源自上海交大金之俭团队，自研内封光纤 CICC 连续制备（110 米以上）并配套分布式光纤失超检测（响应 50 毫秒）；超磁新能同样在聚变磁体环节完成数亿元融资。",
-     "companies": ["翌曦科技", "超磁新能"]
+     "companies": ["翌曦科技", "超磁新能",
+    "岩超聚能"]
     },
     {
      "name": "电磁线与绝缘",
@@ -4079,7 +4142,8 @@ export const TREE: Record<string, TreeValue> = {
       "东富龙",
       "楚天科技",
       "森松国际"
-     ],
+     ,
+    "华睿博视"],
      "capital": {
       "primary": 42,
       "secondary": 50,
@@ -4173,7 +4237,12 @@ export const TREE: Record<string, TreeValue> = {
       "晶泰控股",
       "英矽智能",
       "泓博医药"
-     ],
+     ,
+    "百奥几何",
+    "寻明生科",
+    "耀速科技",
+    "分子之心",
+    "科理新序"],
      "capital": {
       "primary": 70,
       "secondary": 65,
@@ -4391,7 +4460,8 @@ export const TREE: Record<string, TreeValue> = {
       "金斯瑞",
       "和元生物",
       "博腾股份"
-     ],
+     ,
+    "宜诺生物"],
      "capital": {
       "primary": 28,
       "secondary": 35,
@@ -4510,7 +4580,12 @@ export const TREE: Record<string, TreeValue> = {
     "艾力斯",
     "迪哲医药",
     "益方生物"
-   ],
+   ,
+    "亦立医药",
+    "福沃药业",
+    "达歌生物",
+    "晶核生物",
+    "清普生物"],
    "capital": {
     "primary": 48,
     "secondary": 55,
@@ -4533,7 +4608,9 @@ export const TREE: Record<string, TreeValue> = {
     "泽璟制药",
     "亚盛医药",
     "先声药业"
-   ],
+   ,
+    "奕拓医药",
+    "迈英诺医药"],
    "capital": {
     "primary": 42,
     "secondary": 45,
@@ -4576,7 +4653,10 @@ export const TREE: Record<string, TreeValue> = {
     "恩华药业",
     "京新药业",
     "人福医药"
-   ],
+   ,
+    "瑞初医药",
+    "砺博生物",
+    "纽欧申医药"],
    "capital": {
     "primary": 30,
     "secondary": 40,
@@ -4597,7 +4677,8 @@ export const TREE: Record<string, TreeValue> = {
     "前沿生物",
     "歌礼制药",
     "腾盛博药"
-   ],
+   ,
+    "柯君医药"],
    "capital": {
     "primary": 25,
     "secondary": 30,
@@ -4669,7 +4750,15 @@ export const TREE: Record<string, TreeValue> = {
     "映恩生物",
     "翰森制药",
     "恒瑞医药"
-   ],
+   ,
+    "济煜医药",
+    "安领科生物",
+    "拓济医药",
+    "金领生物",
+    "联进生物",
+    "耐维思生物",
+    "弼领生物",
+    "翎泰天润"],
    "capital": {
     "primary": 92,
     "secondary": 88,
@@ -4693,7 +4782,12 @@ export const TREE: Record<string, TreeValue> = {
     "智翔金泰",
     "荃信生物",
     "三生国健"
-   ],
+   ,
+    "华奥泰生物",
+    "达加医药",
+    "泽安生物",
+    "伊米诺康",
+    "复融生物"],
    "capital": {
     "primary": 60,
     "secondary": 58,
@@ -4740,7 +4834,13 @@ export const TREE: Record<string, TreeValue> = {
     "科济药业",
     "驯鹿生物",
     "合源生物"
-   ],
+   ,
+    "锋寻生物",
+    "天宜康医药",
+    "易慕峰生物",
+    "莱芒生物",
+    "西湖生物",
+    "复星凯瑞"],
    "capital": {
     "primary": 55,
     "secondary": 60,
@@ -4762,7 +4862,8 @@ export const TREE: Record<string, TreeValue> = {
     "君赛生物",
     "沙砾生物",
     "香雪制药"
-   ],
+   ,
+    "清辉联诺"],
    "capital": {
     "primary": 48,
     "secondary": 40,
@@ -4783,7 +4884,12 @@ export const TREE: Record<string, TreeValue> = {
     "中源协和",
     "铂生卓越",
     "九芝堂"
-   ],
+   ,
+    "士泽生物",
+    "睿健医药",
+    "血霁生物",
+    "吉美瑞生",
+    "赛隽生物"],
    "capital": {
     "primary": 32,
     "secondary": 35,
@@ -4805,7 +4911,8 @@ export const TREE: Record<string, TreeValue> = {
     "信念医药",
     "纽福斯",
     "锦篮基因"
-   ],
+   ,
+    "微光基因"],
    "capital": {
     "primary": 45,
     "secondary": 38,
@@ -4827,7 +4934,8 @@ export const TREE: Record<string, TreeValue> = {
     "邦耀生物",
     "博雅辑因",
     "正序生物"
-   ],
+   ,
+    "尧唐生物"],
    "capital": {
     "primary": 52,
     "secondary": 30,
@@ -4851,7 +4959,12 @@ export const TREE: Record<string, TreeValue> = {
     "舶望制药",
     "圣诺医药",
     "前沿生物"
-   ],
+   ,
+    "昂拓生物",
+    "时安生物",
+    "炫景生物",
+    "先衍生物",
+    "浥眸生物"],
    "capital": {
     "primary": 78,
     "secondary": 65,
@@ -4872,7 +4985,8 @@ export const TREE: Record<string, TreeValue> = {
    "companies": [
     "瑞博生物",
     "艾码生物"
-   ],
+   ,
+    "浩博医药"],
    "capital": {
     "primary": 38,
     "secondary": 30,
@@ -4894,7 +5008,9 @@ export const TREE: Record<string, TreeValue> = {
     "石药集团",
     "康希诺",
     "斯微生物"
-   ],
+   ,
+    "环码生物",
+    "星锐医药"],
    "capital": {
     "primary": 30,
     "secondary": 45,
@@ -4917,7 +5033,10 @@ export const TREE: Record<string, TreeValue> = {
     "银诺医药",
     "翰宇药业",
     "诺泰生物"
-   ],
+   ,
+    "质肽生物",
+    "中晟全肽",
+    "元思生肽"],
    "capital": {
     "primary": 80,
     "secondary": 72,
@@ -4939,7 +5058,8 @@ export const TREE: Record<string, TreeValue> = {
     "剂泰科技",
     "艾博生物",
     "瑞博生物"
-   ],
+   ,
+    "茵诺医药"],
    "capital": {
     "primary": 70,
     "secondary": 55,
@@ -38463,6 +38583,6032 @@ export const COMPANIES: ResearchCompany[] = [
     }
   ],
   "note": "口径提示：融资额「数千万」为媒体口径，未披露具体金额与估值；哈勃通过深圳哈勃科技投资合伙企业入股，属工商变更披露。"
+},
+{
+  "rd": null,
+  "rev": null,
+  "seg": "fusion-device",
+  "code": "—",
+  "desc": "上海，仿星器聚变路线，2026-03 完成亿元级天使+ 轮融资。",
+  "name": "岩超聚能",
+  "tech": [],
+  "gross": null,
+  "round": "天使+ 轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "岩山科技；鸿元投资；万联广生",
+      "date": "2026-09",
+      "round": "Pre-A轮",
+      "amount": "数亿元"
+    },
+    {
+      "inv": "—",
+      "date": "2026-03",
+      "round": "天使+ 轮",
+      "amount": "亿元级"
+    }
+  ],
+  "industry": "fusion",
+  "revGrowth": null,
+  "valuation": null,
+  "latestTech": "",
+  "lastFunding": "2026-03",
+  "investorsStructured": [
+    {
+      "date": "2026-09",
+      "name": "岩山科技",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "鸿元投资",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "万联广生",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ]
+},
+{
+  "seg": "design",
+  "code": "—",
+  "desc": "SRAM 存算一体 + HBF 双线 AI 芯片公司，ADA100 语音芯片已大规模量产（20μW），主攻端云一体的低功耗推理。",
+  "name": "九天睿芯",
+  "tech": [
+    {
+      "date": "2018-06",
+      "kind": "公司",
+      "title": "深圳市九天睿芯科技成立，总部深圳福田"
+    },
+    {
+      "date": "2025-09",
+      "kind": "产品动态",
+      "title": "ADA100 超低功耗语音芯片（20μW / 1 GOPS）实现大规模量产出货"
+    },
+    {
+      "date": "2026",
+      "kind": "产品动态",
+      "title": "第二代存算芯片支持 13B 轻量大模型，流片成功"
+    },
+    {
+      "date": "2026-10",
+      "kind": "产品动态",
+      "title": "ADA400 推理板卡发布：单卡容量超 2TB、带宽超 4TB/s，面向万亿参数推理"
+    },
+    {
+      "date": "2026",
+      "kind": "技术",
+      "title": "SRAM+HBF 三维融合验证平台：DeepSeek-V4 单卡 + 4 SSD 解码约 20 TPS"
+    }
+  ],
+  "round": "B 轮",
+  "detail": "【定位】深圳市九天睿芯科技有限公司（Reexen Technology），2018-06 成立，总部深圳福田。以 SRAM 存算一体芯片为核心，业务覆盖边缘推理、端云协同、云端大模型推理与 AI 存储系统，定位「多层级存算融合」的 AI 计算公司。\\n【团队】创始人、董事长兼 CEO 刘洪杰：吉林大学电子科学与技术本科 → 新加坡南洋理工集成电路设计硕士 → 瑞士苏黎世联邦理工（ETH）神经仿生工程博士，师从神经形态感知计算领域开拓者 Tobi Delbrück。团队近 60 人，核心成员来自 TI、ADI、海思、IMEC、Qualcomm、意法半导体、瑞昱，覆盖 NPU 架构、ESL 建模与技术型市场。\\n【技术：两条主线】① SRAM 存算一体（模数混合 CIM）——在存储阵列内部完成高频乘加，减少权重搬运的能耗与时延，主攻超低功耗端侧；② HBF（高带宽闪存）与 SRAM 三维垂直堆叠——把模型权重、专家参数与温热 KV Cache 组织到靠近计算的位置，填补 HBM（容量小、贵）与 SSD（带宽低、延迟高）之间的层级空缺。方法论为 MPM（Memory-Processor-Model）联合设计，把模型、处理器、存储与系统软件放在同一框架内优化。\\n【产品矩阵】ADA100 语音处理芯片（等效算力 1 GOPS、最低功耗 20μW）已实现大规模量产出货，用于始终在线的语音唤醒/VAD/关键词识别，并进入多家头部终端供应链；ADA300 系列 SRAM 存算芯片；ADA400 推理板卡采用「左右脑」异构架构与晶圆级 Chiplet 集成，单卡容量超 2TB、带宽超 4TB/s，面向万亿参数模型推理；另有 HBF SSD 与 AI 推理服务器。第二代存算芯片支持 13B 级轻量大模型、已流片成功；第三代规划支持 100B 参数，成本约为当前方案的 1/10。\\n【验证进展】三维融合存算工程验证平台：DeepSeek-V4 在「单卡 + 4 块 SSD」配置下实现约 20 TPS 解码；下一代 HBF 芯片方案的设计目标是把单卡带宽与 TPS 提升 10 倍以上、单机提升 100 倍以上。\\n【客户】已成为某头部厂商 HBF AI 芯片体系的 Alpha 合作企业；云端算力与多家互联网厂商对接；端侧与 vivo、荣耀、联想达成合作；芯片产品已获多个国际一线智能眼镜、智能耳机及助听器品牌订单。\\n【资本】半年内累计融资 10 亿元。投资方覆盖存储（长江存储产业基金）、CIS（豪威集团）、整车（小鹏旗下星航资本）、内容（米哈游）、声学（共达电声）、本地生活（美团战投）及元禾璞华、智微资本、英豪资本、韦豪创芯、海望资本、奇绩创坛等。注意：媒体对同一批融资的轮次命名不统一（B / B+ / B++ / C 混用），本档案按时间线记录，不按字母推断先后。\\n【风险】① 除 ADA100 外缺乏量产证据——ADA400 的 2TB/4TB/s 与 20 TPS 均为公司披露口径，无第三方实测；② HBF 路线建立在 MoE 架构持续主流的前提上，若模型架构或推理需求演进，该存储层级的价值需重估；③ HBF 产业化刚起步，2026 年 SK 海力士与闪迪才发布首份 HBF OCP 规范，存储巨头的推进节奏直接决定窗口期；④ 高阶 CIM 从流片到量产链条极长（回片、良率、客户认证、大批量），任一环节延宕都会推迟收入；⑤ 营收与估值均未披露，叠加轮次口径混乱，外部难以建立估值锚。\\n【观察指标】ADA300/ADA400 的第三方实测与首批客户、HBF 芯片流片与量产时点、云端互联网客户是否转为正式订单、第二代 13B 芯片的终端导入情况、HBF OCP 规范的生态落地进度。",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "智微资本、米哈游、英豪资本、韦豪创芯（老股东超额追加）",
+      "date": "2026-10",
+      "round": "B 轮",
+      "amount": "未披露（半年累计 10 亿元）"
+    },
+    {
+      "inv": "豪威集团；招商致远；共达电声；英豪资本",
+      "date": "2026-10",
+      "round": "B++轮",
+      "amount": "近2亿元"
+    },
+    {
+      "inv": "星航资本（小鹏）领投、海望资本跟投",
+      "date": "2026-05",
+      "round": "未披露（媒体称 C 轮口径）",
+      "amount": "超亿元"
+    },
+    {
+      "inv": "韦尔股份/豪威、招商致远资本、共达电声",
+      "date": "2026-04",
+      "round": "B++ 轮",
+      "amount": "近2亿元"
+    },
+    {
+      "inv": "深圳福田引导基金等",
+      "date": "2026-01",
+      "round": "B+ 轮",
+      "amount": "未披露"
+    },
+    {
+      "inv": "元禾璞华领投，哇牛资本、宁波镇海瀚鋆、高山新域；韦豪创芯、奇绩创坛跟投",
+      "date": "2025-09",
+      "round": "B 轮",
+      "amount": "超亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "latestTech": "ADA100 大规模量产；13B 第二代存算芯片流片成功；SRAM+HBF 三维融合平台验证 DeepSeek-V4 单卡约 20 TPS",
+  "lastFunding": "2026-10",
+  "latestFunding": "2026-10 · B 轮（半年累计 10 亿元）",
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "豪威集团",
+      "role": "follow",
+      "round": "B++轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "招商致远",
+      "role": "follow",
+      "round": "B++轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "共达电声",
+      "role": "follow",
+      "round": "B++轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "英豪资本",
+      "role": "follow",
+      "round": "B++轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "弼领生物 完成C轮，金额4亿元，投资方包括君实创投。",
+  "name": "弼领生物",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "君实创投（领投）",
+      "date": "2026-05",
+      "round": "C轮",
+      "amount": "4亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-05",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-05",
+      "name": "君实创投",
+      "role": "lead",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "加速进化 完成股权融资，金额近10亿元，投资方包括北京高精尖产业基金、京国盛基金、华控基金。",
+  "name": "加速进化",
+  "tech": [],
+  "round": "股权融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "北京高精尖产业基金（领投）；京国盛基金（领投）；华控基金（领投）",
+      "date": "2026-04",
+      "round": "股权融资",
+      "amount": "近10亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-04",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-04",
+      "name": "北京高精尖产业基金",
+      "role": "lead",
+      "round": "股权融资"
+    },
+    {
+      "date": "2026-04",
+      "name": "京国盛基金",
+      "role": "lead",
+      "round": "股权融资"
+    },
+    {
+      "date": "2026-04",
+      "name": "华控基金",
+      "role": "lead",
+      "round": "股权融资"
+    }
+  ]
+},
+{
+  "seg": "integrator",
+  "desc": "云幕智造 完成Pre-A轮，金额数千万元，投资方包括华强创投、柯力传感、太仓市天使投资基金。",
+  "name": "云幕智造",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "华强创投；柯力传感；太仓市天使投资基金",
+      "date": "2026-11",
+      "round": "Pre-A轮",
+      "amount": "数千万元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "华强创投",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "柯力传感",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "太仓市天使投资基金",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ]
+},
+{
+  "seg": "reducer",
+  "desc": "新奇机器人 完成A+轮，金额未披露，投资方包括经纬创投、沃赋创投、云晖资本、建发新兴投资。",
+  "name": "新奇机器人",
+  "tech": [],
+  "round": "A+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "经纬创投（领投）；沃赋创投；云晖资本；建发新兴投资",
+      "date": "2026-11",
+      "round": "A+轮",
+      "amount": "未披露"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "经纬创投",
+      "role": "lead",
+      "round": "A+轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "沃赋创投",
+      "role": "follow",
+      "round": "A+轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "云晖资本",
+      "role": "follow",
+      "round": "A+轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "建发新兴投资",
+      "role": "follow",
+      "round": "A+轮"
+    }
+  ]
+},
+{
+  "seg": "sensor",
+  "desc": "一目科技 完成E轮，金额超10亿元，投资方包括高瓴创投。",
+  "name": "一目科技",
+  "tech": [],
+  "round": "E轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "高瓴创投",
+      "date": "2026-11",
+      "round": "E轮",
+      "amount": "超10亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "高瓴创投",
+      "role": "follow",
+      "round": "E轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "华奥泰生物 完成战略融资，金额3.5亿元，投资方包括国投创合、浦东创投。",
+  "name": "华奥泰生物",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "国投创合（领投）；浦东创投",
+      "date": "2026-12",
+      "round": "战略融资",
+      "amount": "3.5亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-12",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-12",
+      "name": "国投创合",
+      "role": "lead",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-12",
+      "name": "浦东创投",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "pharma-nucleic",
+  "desc": "昂拓生物 完成B轮，金额5500万美元，投资方包括弘晖基金、龙磐投资。",
+  "name": "昂拓生物",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "弘晖基金（领投）；龙磐投资（领投）",
+      "date": "2026-11",
+      "round": "B轮",
+      "amount": "5500万美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "弘晖基金",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "龙磐投资",
+      "role": "lead",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-nucleic",
+  "desc": "星锐医药 完成B+轮，金额近4000万美元，投资方包括高瓴创投、LYFE Capital、礼来亚洲基金、夏尔巴投资、源码资本。",
+  "name": "星锐医药",
+  "tech": [],
+  "round": "B+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "高瓴创投；LYFE Capital；礼来亚洲基金；夏尔巴投资；源码资本；春华资本",
+      "date": "2026-05",
+      "round": "B+轮",
+      "amount": "近4000万美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-05",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-05",
+      "name": "高瓴创投",
+      "role": "follow",
+      "round": "B+轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "LYFE Capital",
+      "role": "follow",
+      "round": "B+轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "礼来亚洲基金",
+      "role": "follow",
+      "round": "B+轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "夏尔巴投资",
+      "role": "follow",
+      "round": "B+轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "源码资本",
+      "role": "follow",
+      "round": "B+轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "春华资本",
+      "role": "follow",
+      "round": "B+轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-small",
+  "desc": "亦立医药 完成A轮，金额近4亿元，投资方包括华盖资本、康君资本、博裕创投、德联资本、信成基金。",
+  "name": "亦立医药",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "华盖资本（领投）；康君资本（领投）；博裕创投；德联资本；信成基金；海邦投资；柏睿资本；深天使；远翼投资；石药国方先导基金；怀格资本；弘盛资本；贝壳基金；弘厚投资",
+      "date": "2026-11",
+      "round": "A轮",
+      "amount": "近4亿元"
+    },
+    {
+      "inv": "隆峰创投；亦成投资；弘盛资本；贝壳基金",
+      "date": "2026-03",
+      "round": "战略融资",
+      "amount": "近亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "华盖资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "康君资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "博裕创投",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "德联资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "信成基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "海邦投资",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "柏睿资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "深天使",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "远翼投资",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "石药国方先导基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "怀格资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "弘盛资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "贝壳基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "弘厚投资",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "隆峰创投",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-03",
+      "name": "亦成投资",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-03",
+      "name": "弘盛资本",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-03",
+      "name": "贝壳基金",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "伊米诺康 完成A轮，金额2.5亿元，投资方包括维梧资本、高脉元航、熙诚金睿、泰煜投资。",
+  "name": "伊米诺康",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "维梧资本（领投）；高脉元航；熙诚金睿；泰煜投资",
+      "date": "2026-05",
+      "round": "A轮",
+      "amount": "2.5亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-05",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-05",
+      "name": "维梧资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "高脉元航",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "熙诚金睿",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "泰煜投资",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "rd": null,
+  "rev": null,
+  "seg": "fusion-device",
+  "code": "—",
+  "desc": "北京，国内首家激光惯性约束聚变商业化企业，2026-05 完成数亿元天使轮。",
+  "name": "东曦聚变",
+  "tech": [],
+  "gross": null,
+  "round": "天使轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "中科创星领投；华控基金、联想之星、苏创投、飞图创投参投",
+      "date": "2026-05",
+      "round": "天使轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "fusion",
+  "revGrowth": null,
+  "valuation": null,
+  "latestTech": "围绕高能量激光驱动、靶丸工程、实验诊断、仿真计算与 AI 辅助研发推进",
+  "milestones": [
+    "国内首家激光惯性约束聚变商业化公司"
+  ],
+  "lastFunding": "2026-05"
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "安领科生物 完成B轮，金额超7000万美元，投资方包括国投创合、华盖资本、天津泰达、合肥产投、领航新界。",
+  "name": "安领科生物",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "国投创合（领投）；华盖资本；天津泰达；合肥产投；领航新界；闵金投；达风投资；高榕创投；美团龙珠；蓝驰创投；幂方健康基金；君联资本",
+      "date": "2026-11",
+      "round": "B轮",
+      "amount": "超7000万美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "国投创合",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "华盖资本",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "天津泰达",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "合肥产投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "领航新界",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "闵金投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "达风投资",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "高榕创投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "美团龙珠",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "蓝驰创投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "幂方健康基金",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "君联资本",
+      "role": "follow",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "拓济医药 完成A轮，金额近4000万美元，投资方包括元禾原点、德诚资本、龙磐投资、济峰资本、幂方健康基金。",
+  "name": "拓济医药",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "元禾原点（领投）；德诚资本（领投）；龙磐投资；济峰资本；幂方健康基金；松青资本；建发新兴投资",
+      "date": "2026-11",
+      "round": "A轮",
+      "amount": "近4000万美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "元禾原点",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "德诚资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "龙磐投资",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "济峰资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "幂方健康基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "松青资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "建发新兴投资",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-upstream",
+  "desc": "华睿博视 完成B轮，金额数千万元，投资方包括倚锋资本。",
+  "name": "华睿博视",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "倚锋资本（领投）",
+      "date": "2026-11",
+      "round": "B轮",
+      "amount": "数千万元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "倚锋资本",
+      "role": "lead",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cdmo",
+  "desc": "宜诺生物 完成天使轮，金额超亿元，投资方包括洲嶺资本。",
+  "name": "宜诺生物",
+  "tech": [],
+  "round": "天使轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "洲嶺资本",
+      "date": "2026-10",
+      "round": "天使轮",
+      "amount": "超亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-10",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "洲嶺资本",
+      "role": "follow",
+      "round": "天使轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "寻明生科 完成B轮，金额1亿美元，投资方包括淡马锡、启明创投。",
+  "name": "寻明生科",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "淡马锡（领投）；启明创投",
+      "date": "2026-08",
+      "round": "B轮",
+      "amount": "1亿美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "淡马锡",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "启明创投",
+      "role": "follow",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-nucleic",
+  "desc": "时安生物 完成A轮，金额近4亿元，投资方包括礼来亚洲基金、元禾控股。",
+  "name": "时安生物",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "礼来亚洲基金；元禾控股",
+      "date": "2026-08",
+      "round": "A轮",
+      "amount": "近4亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "礼来亚洲基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "元禾控股",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "天宜康医药 完成种子轮，金额逾亿元，投资方包括弘毅投资、幂方健康基金、苏创投、承树投资、英贤投资。",
+  "name": "天宜康医药",
+  "tech": [],
+  "round": "种子轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "弘毅投资（领投）；幂方健康基金（领投）；苏创投；承树投资；英贤投资；毅达资本",
+      "date": "2026-03",
+      "round": "种子轮",
+      "amount": "逾亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-03",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-03",
+      "name": "弘毅投资",
+      "role": "lead",
+      "round": "种子轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "幂方健康基金",
+      "role": "lead",
+      "round": "种子轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "苏创投",
+      "role": "follow",
+      "round": "种子轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "承树投资",
+      "role": "follow",
+      "round": "种子轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "英贤投资",
+      "role": "follow",
+      "round": "种子轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "毅达资本",
+      "role": "follow",
+      "round": "种子轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "易慕峰生物 完成Pre-IPO，金额近2亿元，投资方包括高榕创投、济峰资本。",
+  "name": "易慕峰生物",
+  "tech": [],
+  "round": "Pre-IPO",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "高榕创投（领投）；济峰资本（领投）",
+      "date": "2026-03",
+      "round": "Pre-IPO",
+      "amount": "近2亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-03",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-03",
+      "name": "高榕创投",
+      "role": "lead",
+      "round": "Pre-IPO"
+    },
+    {
+      "date": "2026-03",
+      "name": "济峰资本",
+      "role": "lead",
+      "round": "Pre-IPO"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "士泽生物 完成C轮，金额5亿元，投资方包括中国国风投基金、苏产投社保基金、余姚工投、中银资本、上海闵金投。",
+  "name": "士泽生物",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "中国国风投基金（领投）；苏产投社保基金（领投）；余姚工投；中银资本；上海闵金投；海通开元；华金投资；峰瑞资本；苏州天使母基金；信熹资本",
+      "date": "2026-03",
+      "round": "C轮",
+      "amount": "5亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-03",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-03",
+      "name": "中国国风投基金",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "苏产投社保基金",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "余姚工投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "中银资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "上海闵金投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "海通开元",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "华金投资",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "峰瑞资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "苏州天使母基金",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "信熹资本",
+      "role": "follow",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-nucleic",
+  "desc": "先衍生物 完成A轮，金额1.5亿元，投资方包括道远资本、启申创投、嘉乐资本、成都科创投、厦门高新投。",
+  "name": "先衍生物",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "道远资本（领投）；启申创投（领投）；嘉乐资本；成都科创投；厦门高新投；成都先导；银满基金；怀格资本；钧天创投",
+      "date": "2026-03",
+      "round": "A轮",
+      "amount": "1.5亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-03",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-03",
+      "name": "道远资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "启申创投",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "嘉乐资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "成都科创投",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "厦门高新投",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "成都先导",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "银满基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "怀格资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "钧天创投",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "分子之心 完成A轮，金额逾1亿美元，投资方包括蓝桥资本、浦东创投、中粮新兴产业基金、东方富海、复星创富。",
+  "name": "分子之心",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "蓝桥资本；浦东创投；中粮新兴产业基金；东方富海；复星创富；国方创投；英飞尼迪；凯赛生物",
+      "date": "2026-06",
+      "round": "A轮",
+      "amount": "逾1亿美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "蓝桥资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "浦东创投",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "中粮新兴产业基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "东方富海",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "复星创富",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "国方创投",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "英飞尼迪",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "凯赛生物",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-small",
+  "desc": "奕拓医药 完成B2轮，金额未披露，投资方包括广州健康产投。",
+  "name": "奕拓医药",
+  "tech": [],
+  "round": "B2轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "广州健康产投（领投）",
+      "date": "2026-06",
+      "round": "B2轮",
+      "amount": "未披露"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "广州健康产投",
+      "role": "lead",
+      "round": "B2轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "复星凯瑞 完成战略融资，金额未披露，投资方包括深业资本、复健资本、坪山引导基金、鲲鹏资本。",
+  "name": "复星凯瑞",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "深业资本（领投）；复健资本；坪山引导基金；鲲鹏资本",
+      "date": "2026-06",
+      "round": "战略融资",
+      "amount": "未披露"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "深业资本",
+      "role": "lead",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-06",
+      "name": "复健资本",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-06",
+      "name": "坪山引导基金",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-06",
+      "name": "鲲鹏资本",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "中晟全肽 完成C轮，金额超3亿元，投资方包括礼来亚洲基金、鼎晖资本、高榕创投。",
+  "name": "中晟全肽",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "礼来亚洲基金（领投）；鼎晖资本（领投）；高榕创投",
+      "date": "2026-05",
+      "round": "C轮",
+      "amount": "超3亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-05",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-05",
+      "name": "礼来亚洲基金",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "鼎晖资本",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "高榕创投",
+      "role": "follow",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "尧唐生物 完成C轮，金额近5亿元，投资方包括正心谷资本、上海国投先导、闵金投、德岳投资、险峰淇云。",
+  "name": "尧唐生物",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "正心谷资本（领投）；上海国投先导；闵金投；德岳投资；险峰淇云；远翼投资；天创资本",
+      "date": "2026-05",
+      "round": "C轮",
+      "amount": "近5亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-05",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-05",
+      "name": "正心谷资本",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "上海国投先导",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "闵金投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "德岳投资",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "险峰淇云",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "远翼投资",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "天创资本",
+      "role": "follow",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "吉美瑞生 完成C轮，金额3.5亿元，投资方包括禹泽资本、合肥高投、洪泰基金、合肥产投、共青城富汇。",
+  "name": "吉美瑞生",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "禹泽资本；合肥高投；洪泰基金；合肥产投；共青城富汇；冷杉溪资本；天士力资本",
+      "date": "2026-02",
+      "round": "C轮",
+      "amount": "3.5亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-02",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-02",
+      "name": "禹泽资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-02",
+      "name": "合肥高投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-02",
+      "name": "洪泰基金",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-02",
+      "name": "合肥产投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-02",
+      "name": "共青城富汇",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-02",
+      "name": "冷杉溪资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-02",
+      "name": "天士力资本",
+      "role": "follow",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "元思生肽 完成B轮，金额1.5亿美元，投资方包括德诚资本、鼎晖VGC、阿布扎比投资局、淡明资本、启明创投。",
+  "name": "元思生肽",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "德诚资本（领投）；鼎晖VGC（领投）；阿布扎比投资局；淡明资本；启明创投；阿斯利康；礼来亚洲基金；创新工场；五源资本；高瓴创投",
+      "date": "2026-03",
+      "round": "B轮",
+      "amount": "1.5亿美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-03",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-03",
+      "name": "德诚资本",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "鼎晖VGC",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "阿布扎比投资局",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "淡明资本",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "启明创投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "阿斯利康",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "礼来亚洲基金",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "创新工场",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "五源资本",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "高瓴创投",
+      "role": "follow",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "它石智航 完成Pre-A轮，金额30亿元，投资方包括高瓴创投、红杉中国、美团龙珠、中金资本。",
+  "name": "它石智航",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "高瓴创投（领投）；红杉中国（领投）；美团龙珠；中金资本",
+      "date": "2026-04",
+      "round": "Pre-A轮",
+      "amount": "30亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-04",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-04",
+      "name": "高瓴创投",
+      "role": "lead",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "红杉中国",
+      "role": "lead",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "美团龙珠",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "中金资本",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "星海图 完成B+轮，金额20亿元，投资方包括华登科技、蓝思科技、金融街资本、中金资本。",
+  "name": "星海图",
+  "tech": [],
+  "round": "B+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "华登科技（领投）；蓝思科技；金融街资本；中金资本",
+      "date": "2026-04",
+      "round": "B+轮",
+      "amount": "20亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-04",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-04",
+      "name": "华登科技",
+      "role": "lead",
+      "round": "B+轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "蓝思科技",
+      "role": "follow",
+      "round": "B+轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "金融街资本",
+      "role": "follow",
+      "round": "B+轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "中金资本",
+      "role": "follow",
+      "round": "B+轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "中科第五纪 完成A+轮，金额超10亿元，投资方包括中山创投、中银资产、博彦科技、锡高投。",
+  "name": "中科第五纪",
+  "tech": [],
+  "round": "A+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "中山创投；中银资产；博彦科技；锡高投",
+      "date": "2026-08",
+      "round": "A+轮",
+      "amount": "超10亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "中山创投",
+      "role": "follow",
+      "round": "A+轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "中银资产",
+      "role": "follow",
+      "round": "A+轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "博彦科技",
+      "role": "follow",
+      "round": "A+轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "锡高投",
+      "role": "follow",
+      "round": "A+轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "原力无限 完成A轮，金额近10亿元，投资方包括敦鸿资产、浙大科创集团、盐都国控、创世伙伴创投。",
+  "name": "原力无限",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "敦鸿资产（领投）；浙大科创集团；盐都国控；创世伙伴创投",
+      "date": "2026-08",
+      "round": "A轮",
+      "amount": "近10亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "敦鸿资产",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "浙大科创集团",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "盐都国控",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "创世伙伴创投",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "小鹏鹏行 完成战略融资，金额超9亿美元，投资方包括IDG资本、高榕创投、腾讯、阿里巴巴。",
+  "name": "小鹏鹏行",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "IDG资本（领投）；高榕创投；腾讯；阿里巴巴",
+      "date": "2026-08",
+      "round": "战略融资",
+      "amount": "超9亿美元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "IDG资本",
+      "role": "lead",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "高榕创投",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "腾讯",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "阿里巴巴",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "sensor",
+  "desc": "戴盟机器人 完成A+轮，金额数亿元，投资方包括蚂蚁集团。",
+  "name": "戴盟机器人",
+  "tech": [],
+  "round": "A+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "蚂蚁集团（领投）",
+      "date": "2026-08",
+      "round": "A+轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "蚂蚁集团",
+      "role": "lead",
+      "round": "A+轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "数字华夏 完成Pre-A轮，金额亿元级，投资方包括同创伟业。",
+  "name": "数字华夏",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "同创伟业",
+      "date": "2026-08",
+      "round": "Pre-A轮",
+      "amount": "亿元级"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "同创伟业",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ]
+},
+{
+  "seg": "servo",
+  "desc": "意优智控 完成B轮，金额超2亿元，投资方包括中德创投、国投资本、架桥资本。",
+  "name": "意优智控",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "中德创投；国投资本；架桥资本",
+      "date": "2026-08",
+      "round": "B轮",
+      "amount": "超2亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "中德创投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "国投资本",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "架桥资本",
+      "role": "follow",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "光象科技 完成Pre-A轮，金额数亿元，投资方包括春华资本、松禾资本、亿宸资本。",
+  "name": "光象科技",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "春华资本（领投）；松禾资本；亿宸资本",
+      "date": "2026-11",
+      "round": "Pre-A轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "春华资本",
+      "role": "lead",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "松禾资本",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "亿宸资本",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ]
+},
+{
+  "seg": "design",
+  "desc": "容芯致远 完成天使轮，金额数亿元，投资方包括北京绿色能源低碳基金、赛富投资基金、顺禧基金、富华资本、梅花创投。",
+  "name": "容芯致远",
+  "tech": [],
+  "round": "天使轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "北京绿色能源低碳基金（领投）；赛富投资基金（领投）；顺禧基金；富华资本；梅花创投；水木清华校友基金",
+      "date": "2026-09",
+      "round": "天使轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-09",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-09",
+      "name": "北京绿色能源低碳基金",
+      "role": "lead",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "赛富投资基金",
+      "role": "lead",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "顺禧基金",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "富华资本",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "梅花创投",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "水木清华校友基金",
+      "role": "follow",
+      "round": "天使轮"
+    }
+  ]
+},
+{
+  "seg": "design",
+  "desc": "云脉芯联 完成B轮，金额数亿元，投资方包括国家人工智能产业投资基金、上海集成电路产业基金三期。",
+  "name": "云脉芯联",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "国家人工智能产业投资基金（领投）；上海集成电路产业基金三期（领投）",
+      "date": "2026-08",
+      "round": "B轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "国家人工智能产业投资基金",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "上海集成电路产业基金三期",
+      "role": "lead",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "material",
+  "desc": "新美光 完成战略融资，金额未披露，投资方包括合肥国投。",
+  "name": "新美光",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "合肥国投（领投）",
+      "date": "2026-09",
+      "round": "战略融资",
+      "amount": "未披露"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-09",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-09",
+      "name": "合肥国投",
+      "role": "lead",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "equipment",
+  "desc": "德玛克精工 完成C+轮，金额超亿元，投资方包括杭州资本、浙商资本。",
+  "name": "德玛克精工",
+  "tech": [],
+  "round": "C+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "杭州资本（领投）；浙商资本",
+      "date": "2026-12",
+      "round": "C+轮",
+      "amount": "超亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-12",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-12",
+      "name": "杭州资本",
+      "role": "lead",
+      "round": "C+轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "浙商资本",
+      "role": "follow",
+      "round": "C+轮"
+    }
+  ]
+},
+{
+  "seg": "space-payload",
+  "desc": "中科天塔 完成A++轮，金额3亿元，投资方包括建信投资、中银资产、西安财金、长安汇通、中信建投资本。",
+  "name": "中科天塔",
+  "tech": [],
+  "round": "A++轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "建信投资（领投）；中银资产；西安财金；长安汇通；中信建投资本",
+      "date": "2026-12",
+      "round": "A++轮",
+      "amount": "3亿元"
+    }
+  ],
+  "industry": "aerospace",
+  "descDetail": "",
+  "lastFunding": "2026-12",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-12",
+      "name": "建信投资",
+      "role": "lead",
+      "round": "A++轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "中银资产",
+      "role": "follow",
+      "round": "A++轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "西安财金",
+      "role": "follow",
+      "round": "A++轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "长安汇通",
+      "role": "follow",
+      "round": "A++轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "中信建投资本",
+      "role": "follow",
+      "round": "A++轮"
+    }
+  ]
+},
+{
+  "seg": "aero-engine",
+  "desc": "华天航空动力 完成A轮，金额未披露，投资方包括宁德时代。",
+  "name": "华天航空动力",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "宁德时代（领投）",
+      "date": "2026-12",
+      "round": "A轮",
+      "amount": "未披露"
+    }
+  ],
+  "industry": "aerospace",
+  "descDetail": "",
+  "lastFunding": "2026-12",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-12",
+      "name": "宁德时代",
+      "role": "lead",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "maas",
+  "desc": "OceanBase 完成A轮，金额超40亿元，投资方包括君联资本、鼎晖投资、深创投、恒生电子、北京信息产业发展基金。",
+  "name": "OceanBase",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "君联资本（领投）；鼎晖投资（领投）；深创投（领投）；恒生电子；北京信息产业发展基金；北京市人工智能产业投资基金；联想创投；中信证券；蚂蚁集团",
+      "date": "2026-12",
+      "round": "A轮",
+      "amount": "超40亿元"
+    }
+  ],
+  "industry": "ai",
+  "descDetail": "",
+  "lastFunding": "2026-12",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-12",
+      "name": "君联资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "鼎晖投资",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "深创投",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "恒生电子",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "北京信息产业发展基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "北京市人工智能产业投资基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "联想创投",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "中信证券",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "蚂蚁集团",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "rev": null,
+  "seg": "humanoid",
+  "code": "—",
+  "desc": "人形机器人本体厂商，主打高动态运动能力与低成本整机，是国内人形本体第二梯队代表之一。",
+  "name": "众擎机器人",
+  "tech": [],
+  "round": "B 轮",
+  "spark": [],
+  "listed": false,
+  "market": "CN",
+  "funding": [
+    {
+      "date": "2026-04",
+      "round": "B 轮"
+    },
+    {
+      "inv": "河南投资集团汇融基金（领投）；立讯精密（领投）",
+      "date": "2026-04",
+      "round": "B轮",
+      "amount": "2亿美元"
+    }
+  ],
+  "industry": "robotics",
+  "revGrowth": null,
+  "valuation": 100,
+  "lastFunding": "2026-04",
+  "latestFunding": "2026-04 · B 轮 2 亿美元（约 14 亿元），估值突破 100 亿元；成立两年完成 8 轮融资，累计超 20 亿元。全栈自研一体化关节模组，T800 全尺寸人形。",
+  "investorsStructured": [
+    {
+      "date": "2026-04",
+      "name": "河南投资集团汇融基金",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "立讯精密",
+      "role": "lead",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "cap": null,
+  "seg": "design",
+  "code": "—",
+  "desc": "端侧物理 AI 算力芯片，车规 SoC X7 面向 L2++ 城区智驾与 L3/L4。第一大股东为苏州好望角新芯（Momenta 创始人曹旭东间接持股）。",
+  "name": "新芯航途",
+  "tech": [
+    {
+      "date": "2026-03",
+      "desc": "专用 NPU + 软硬件协同架构，针对端到端大模型算法优化；公司未官方披露算力，业内有 200+ TOPS 说法",
+      "kind": "产品发布",
+      "title": "X7 车规 SoC 发布"
+    },
+    {
+      "date": "2026-10",
+      "desc": "Momenta 提供全栈算法，X7 提供车规 SoC，QNX 提供 SDP 8.0 安全操作系统",
+      "kind": "生态合作",
+      "title": "与 Momenta、QNX 共建全球安全标准自动驾驶平台"
+    }
+  ],
+  "round": "战略轮",
+  "spark": [],
+  "listed": false,
+  "funding": [
+    {
+      "inv": "长鑫科技、雷诺集团（首次投资）、奇瑞汽车（追加）",
+      "date": "2026-10",
+      "round": "战略轮",
+      "amount": "未披露（历史累计融资约 50 亿元）"
+    },
+    {
+      "inv": "国家人工智能产业投资基金（领投）；国开科创基金；社保基金；广州工控产投；IDG资本；顺为资本；真格基金；尚颀资本；蔚来资本；长鑫科技",
+      "date": "2026-10",
+      "round": "累计融资",
+      "amount": "约50亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "valuation": null,
+  "latestTech": "X7 首搭上汽大众 ID.ERA 9X，后续进入上汽 MG/荣威、通用凯迪拉克、奇瑞部分车型",
+  "execChanges": [],
+  "lastFunding": "2026-10",
+  "latestFunding": "2026 年 10 月战略轮：长鑫科技、雷诺集团、奇瑞汽车参投，历史累计融资约 50 亿元",
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "kind": "cvc",
+      "name": "长鑫科技",
+      "note": "国产 DRAM 龙头入股算力芯片，指向端侧「算力+存力」协同",
+      "role": "strategic",
+      "round": "战略轮"
+    },
+    {
+      "date": "2026-10",
+      "kind": "cvc",
+      "name": "雷诺集团",
+      "note": "首次投资，绑定出海",
+      "role": "strategic",
+      "round": "战略轮"
+    },
+    {
+      "date": "2026-10",
+      "kind": "cvc",
+      "name": "奇瑞汽车",
+      "note": "老股东追加",
+      "role": "strategic",
+      "round": "战略轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "国家人工智能产业投资基金",
+      "role": "lead",
+      "round": "累计融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "国开科创基金",
+      "role": "follow",
+      "round": "累计融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "社保基金",
+      "role": "follow",
+      "round": "累计融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "广州工控产投",
+      "role": "follow",
+      "round": "累计融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "IDG资本",
+      "role": "follow",
+      "round": "累计融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "顺为资本",
+      "role": "follow",
+      "round": "累计融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "真格基金",
+      "role": "follow",
+      "round": "累计融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "尚颀资本",
+      "role": "follow",
+      "round": "累计融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "蔚来资本",
+      "role": "follow",
+      "round": "累计融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "长鑫科技",
+      "role": "follow",
+      "round": "累计融资"
+    }
+  ]
+},
+{
+  "rd": null,
+  "rev": null,
+  "seg": "fusion-device",
+  "code": "—",
+  "desc": "上海/陕西，高温超导强磁场球形托卡马克 + 重复重联加热，2026 年融资节奏最快的民营聚变企业。",
+  "name": "星环聚能",
+  "team": "创始人兼 CEO 陈锐，清华工程物理系二十余年科研积累转化",
+  "tech": [],
+  "gross": null,
+  "round": "A++ 轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "深投控资本、深担创投、农银资本、交银投资、纪源资本等",
+      "date": "2026-08",
+      "round": "A++ 轮",
+      "amount": "8.8 亿元"
+    },
+    {
+      "inv": "达晨财智、金浦投资、申能诚毅、阳光融汇、兴证资本等",
+      "date": "2026-05",
+      "round": "A+ 轮",
+      "amount": "5 亿元"
+    },
+    {
+      "inv": "上海科创集团、上海未来产业基金领投；中金资本、上海嘉定科投联合领投",
+      "date": "2026-01",
+      "round": "A 轮",
+      "amount": "10 亿元"
+    },
+    {
+      "inv": "上海科创集团（领投）；上海未来产业基金（领投）；中金资本（领投）；上海嘉定科投（领投）；中银资产；曦晨资本",
+      "date": "2026-01",
+      "round": "A轮",
+      "amount": "10亿元"
+    }
+  ],
+  "industry": "fusion",
+  "revGrowth": null,
+  "valuation": 71,
+  "executives": [
+    {
+      "bio": "创始人兼 CEO 陈锐，清华工程物理系二十余年科研积累转化",
+      "name": "陈锐",
+      "role": "management",
+      "title": "创始人"
+    }
+  ],
+  "latestTech": "自研全球首台适配球形托卡马克的全尺寸聚变堆级高温超导环向场磁体完成 20K 低温励磁测试，稳定励磁至 4.5kA；上海嘉定实验基地 2026-04 开工",
+  "milestones": [
+    "2021-10 成立",
+    "2026 年三轮累计融资 23.8 亿元，估值突破 10 亿美元",
+    "2026 年底 NTST 装置进场安装",
+    "2029—2030 年目标等效 Q>1"
+  ],
+  "lastFunding": "2026-08",
+  "investorsStructured": [
+    {
+      "date": "2026-01",
+      "name": "上海科创集团",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "上海未来产业基金",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "中金资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "上海嘉定科投",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "中银资产",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "曦晨资本",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "rd": null,
+  "rev": null,
+  "seg": "fusion-device",
+  "code": "—",
+  "desc": "合肥，2025-11 成立，高温超导 + 准等动力（QI）仿星器路线，8.3 亿元首轮刷新国内民营聚变首轮融资纪录。",
+  "name": "星核聚变",
+  "tech": [],
+  "gross": null,
+  "round": "天使轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "上汽金控（领投）；恒旭资本（领投）；深创投（领投）；中科创星（领投）；混沌投资；普华资本；达晨财智；联想之星；华控基金；钟鼎资本；飞图创投；华登高科；紫金矿业；合肥创新投；合肥高投；科大硅谷引导基金",
+      "date": "2026-07",
+      "round": "天使轮",
+      "amount": "8.3亿元"
+    },
+    {
+      "inv": "上汽金控、恒旭资本、深创投、中科创星联合领投；21 家机构跟投",
+      "date": "2026-06",
+      "round": "天使轮",
+      "amount": "8.3 亿元"
+    }
+  ],
+  "industry": "fusion",
+  "revGrowth": null,
+  "valuation": 30,
+  "latestTech": "「星核 0 号」进入核心部件制造装配阶段，计划 2026 年底首次等离子体放电并追求小时级乃至 24 小时稳态运行",
+  "milestones": [
+    "2025-11 成立",
+    "2026-06 首轮 8.3 亿元，投后估值近 30 亿元",
+    "2026 年底星核 0 号首次放电",
+    "2030 年底前建成中型超导实验装置"
+  ],
+  "lastFunding": "2026-06",
+  "investorsStructured": [
+    {
+      "date": "2026-07",
+      "name": "上汽金控",
+      "role": "lead",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "恒旭资本",
+      "role": "lead",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "深创投",
+      "role": "lead",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "中科创星",
+      "role": "lead",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "混沌投资",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "普华资本",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "达晨财智",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "联想之星",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "华控基金",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "钟鼎资本",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "飞图创投",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "华登高科",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "紫金矿业",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "合肥创新投",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "合肥高投",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "科大硅谷引导基金",
+      "role": "follow",
+      "round": "天使轮"
+    }
+  ]
+},
+{
+  "rd": null,
+  "rev": null,
+  "seg": "fusion-device",
+  "code": "—",
+  "desc": "合肥，中科大赋权成立，高性能 FRC 聚变装置原型研制。",
+  "name": "星能玄光",
+  "tech": [],
+  "gross": null,
+  "round": "A 轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "金浦投资、达晨财智、基石资本、弘晖基金、上海科创集团；蚂蚁集团等老股东追投",
+      "date": "2026-06",
+      "round": "A 轮",
+      "amount": "5 亿元"
+    },
+    {
+      "inv": "中科创星；合肥产投",
+      "date": "2026-06",
+      "round": "A轮",
+      "amount": "5亿元"
+    },
+    {
+      "inv": "蚂蚁集团领投",
+      "date": "2025-11",
+      "round": "Pre-A 轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "fusion",
+  "revGrowth": null,
+  "valuation": null,
+  "latestTech": "",
+  "lastFunding": "2026-06",
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "中科创星",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "合肥产投",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-small",
+  "desc": "达歌生物 完成A+轮，金额4000万美元，投资方包括龙磐投资、高特佳、达晨财智、石药国方先导基金。",
+  "name": "达歌生物",
+  "tech": [],
+  "round": "A+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "龙磐投资（领投）；高特佳；达晨财智；石药国方先导基金",
+      "date": "2026-05",
+      "round": "A+轮",
+      "amount": "4000万美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-05",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-05",
+      "name": "龙磐投资",
+      "role": "lead",
+      "round": "A+轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "高特佳",
+      "role": "follow",
+      "round": "A+轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "达晨财智",
+      "role": "follow",
+      "round": "A+轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "石药国方先导基金",
+      "role": "follow",
+      "round": "A+轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-small",
+  "desc": "晶核生物 完成B轮，金额近4亿元，投资方包括浦东创投、张江科投、IDG资本、高榕创投。",
+  "name": "晶核生物",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "浦东创投（领投）；张江科投（领投）；IDG资本（领投）；高榕创投",
+      "date": "2026-05",
+      "round": "B轮",
+      "amount": "近4亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-05",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-05",
+      "name": "浦东创投",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "张江科投",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "IDG资本",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "高榕创投",
+      "role": "follow",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "西湖生物 完成战略融资，金额超亿元，投资方包括倚锋资本。",
+  "name": "西湖生物",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "倚锋资本",
+      "date": "2026-06",
+      "round": "战略融资",
+      "amount": "超亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "倚锋资本",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "pharma-cro",
+  "desc": "耀速科技 完成A+轮，金额近2亿元，投资方包括高瓴创投。",
+  "name": "耀速科技",
+  "tech": [],
+  "round": "A+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "高瓴创投",
+      "date": "2026-06",
+      "round": "A+轮",
+      "amount": "近2亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "高瓴创投",
+      "role": "follow",
+      "round": "A+轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "智平方 完成战略融资，金额近50亿元，投资方包括国家中小企业发展基金、广东省人工智能基金、深创投、南山战新投。",
+  "name": "智平方",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "国家中小企业发展基金；广东省人工智能基金；深创投；南山战新投",
+      "date": "2026-06",
+      "round": "战略融资",
+      "amount": "近50亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "国家中小企业发展基金",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-06",
+      "name": "广东省人工智能基金",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-06",
+      "name": "深创投",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-06",
+      "name": "南山战新投",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "application",
+  "desc": "灵巧智能 完成A轮，金额数亿元，投资方包括上海电气。",
+  "name": "灵巧智能",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "上海电气（领投）",
+      "date": "2026-11",
+      "round": "A轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "上海电气",
+      "role": "lead",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "sensor",
+  "desc": "模感科技 完成天使轮，金额数千万元，投资方包括红杉中国、高瓴创投、智元机器人。",
+  "name": "模感科技",
+  "tech": [],
+  "round": "天使轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "红杉中国（领投）；高瓴创投；智元机器人",
+      "date": "2026-11",
+      "round": "天使轮",
+      "amount": "数千万元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "红杉中国",
+      "role": "lead",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "高瓴创投",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "智元机器人",
+      "role": "follow",
+      "round": "天使轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "破壳机器人 完成Pre-A轮，金额数亿美元，投资方包括顺为资本、经纬创投。",
+  "name": "破壳机器人",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "顺为资本（领投）；经纬创投（领投）",
+      "date": "2026-08",
+      "round": "Pre-A轮",
+      "amount": "数亿美元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "顺为资本",
+      "role": "lead",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "经纬创投",
+      "role": "lead",
+      "round": "Pre-A轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "简智机器人 完成A轮，金额超2亿美元，投资方包括Momenta。",
+  "name": "简智机器人",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "Momenta（领投）",
+      "date": "2026-08",
+      "round": "A轮",
+      "amount": "超2亿美元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "Momenta",
+      "role": "lead",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "济煜医药 完成B轮，金额17亿元，投资方包括Vivo Capital、国寿股权、国泰海通、锡创投、瑞力资本。",
+  "name": "济煜医药",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "Vivo Capital（领投）；国寿股权；国泰海通；锡创投；瑞力资本；上海国投先导；无锡投控；广发信德；GT Capital",
+      "date": "2026-12",
+      "round": "B轮",
+      "amount": "17亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-12",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-12",
+      "name": "Vivo Capital",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "国寿股权",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "国泰海通",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "锡创投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "瑞力资本",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "上海国投先导",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "无锡投控",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "广发信德",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "GT Capital",
+      "role": "follow",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "金领生物 完成天使轮，金额约1.5亿元，投资方包括信成基金、纽尔利资本。",
+  "name": "金领生物",
+  "tech": [],
+  "round": "天使轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "信成基金（领投）；纽尔利资本（领投）",
+      "date": "2026-11",
+      "round": "天使轮",
+      "amount": "约1.5亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "信成基金",
+      "role": "lead",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "纽尔利资本",
+      "role": "lead",
+      "round": "天使轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "联进生物 完成A轮，金额超3亿元，投资方包括夏尔巴投资、北京市医药健康产业投资基金、启明创投、珠海科技产业集团、华盖资本。",
+  "name": "联进生物",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "夏尔巴投资（领投）；北京市医药健康产业投资基金；启明创投；珠海科技产业集团；华盖资本；泰煜投资；W Capital",
+      "date": "2026-10",
+      "round": "A轮",
+      "amount": "超3亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-10",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "夏尔巴投资",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "北京市医药健康产业投资基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "启明创投",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "珠海科技产业集团",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "华盖资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "泰煜投资",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "W Capital",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-small",
+  "desc": "瑞初医药 完成A轮，金额数亿元，投资方包括凯辉基金、复健资本、倚锋资本、华泰金斯瑞基金。",
+  "name": "瑞初医药",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "凯辉基金（领投）；复健资本（领投）；倚锋资本；华泰金斯瑞基金",
+      "date": "2026-10",
+      "round": "A轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-10",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "凯辉基金",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "复健资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "倚锋资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "华泰金斯瑞基金",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "耐维思生物 完成A轮，金额数亿元，投资方包括君联资本、康君资本、元生创投。",
+  "name": "耐维思生物",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "君联资本（领投）；康君资本（领投）；元生创投",
+      "date": "2026-08",
+      "round": "A轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "君联资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "康君资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "元生创投",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-nucleic",
+  "desc": "浩博医药 完成C轮，金额1.2亿美元，投资方包括高瓴创投、礼来亚洲基金。",
+  "name": "浩博医药",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "高瓴创投；礼来亚洲基金",
+      "date": "2026-08",
+      "round": "C轮",
+      "amount": "1.2亿美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "高瓴创投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "礼来亚洲基金",
+      "role": "follow",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "泽安生物 完成B轮，金额3800万美元，投资方包括高瓴创投、博裕创投、五源资本、蓝驰创投、独秀资本。",
+  "name": "泽安生物",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "高瓴创投（领投）；博裕创投；五源资本；蓝驰创投；独秀资本；顺为资本",
+      "date": "2026-05",
+      "round": "B轮",
+      "amount": "3800万美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-05",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-05",
+      "name": "高瓴创投",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "博裕创投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "五源资本",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "蓝驰创投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "独秀资本",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-05",
+      "name": "顺为资本",
+      "role": "follow",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "rd": null,
+  "rev": null,
+  "seg": "fusion-device",
+  "code": "—",
+  "desc": "合肥，FRC 脉冲磁约束路线，2026-06 完成数亿元天使轮，高瓴创投与红杉中国联合下注。",
+  "name": "聚合聚变",
+  "tech": [],
+  "gross": null,
+  "round": "天使轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "高瓴创投、红杉中国、同创伟业、合肥创新投、BV百度风投、国元股权",
+      "date": "2026-06",
+      "round": "天使轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "fusion",
+  "revGrowth": null,
+  "valuation": null,
+  "latestTech": "",
+  "milestones": [
+    "规划三代 FRC 脉冲磁约束装置",
+    "2027 年初首次等离子体放电",
+    "2030 年冲击聚变点火条件"
+  ],
+  "lastFunding": "2026-06"
+},
+{
+  "seg": "pharma-small",
+  "desc": "柯君医药 完成C+轮，金额数亿元，投资方包括国投创合、翠亨创投、倚锋资本、沃森生物、前海方舟。",
+  "name": "柯君医药",
+  "tech": [],
+  "round": "C+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "国投创合（领投）；翠亨创投；倚锋资本；沃森生物；前海方舟；深担创投",
+      "date": "2026-11",
+      "round": "C+轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "国投创合",
+      "role": "lead",
+      "round": "C+轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "翠亨创投",
+      "role": "follow",
+      "round": "C+轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "倚锋资本",
+      "role": "follow",
+      "round": "C+轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "沃森生物",
+      "role": "follow",
+      "round": "C+轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "前海方舟",
+      "role": "follow",
+      "round": "C+轮"
+    },
+    {
+      "date": "2026-11",
+      "name": "深担创投",
+      "role": "follow",
+      "round": "C+轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-nucleic",
+  "desc": "环码生物 完成A+轮，金额数千万美元，投资方包括倚锋资本。",
+  "name": "环码生物",
+  "tech": [],
+  "round": "A+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "倚锋资本",
+      "date": "2026-11",
+      "round": "A+轮",
+      "amount": "数千万美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-11",
+      "name": "倚锋资本",
+      "role": "follow",
+      "round": "A+轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-small",
+  "desc": "高维医药 完成Pre-A轮，金额数亿元，投资方包括华泰金斯瑞基金、东方嘉富、国方创投、瑞力投资、楚昌基金。",
+  "name": "高维医药",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "华泰金斯瑞基金（领投）；东方嘉富（领投）；国方创投；瑞力投资；楚昌基金；兴华鼎立；西湖创新；广发信德",
+      "date": "2026-10",
+      "round": "Pre-A轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-10",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "华泰金斯瑞基金",
+      "role": "lead",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "东方嘉富",
+      "role": "lead",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "国方创投",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "瑞力投资",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "楚昌基金",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "兴华鼎立",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "西湖创新",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "广发信德",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-small",
+  "desc": "福沃药业 完成战略融资，金额未披露，投资方包括武汉高科、武汉创新投、泰格医药。",
+  "name": "福沃药业",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "武汉高科；武汉创新投；泰格医药",
+      "date": "2026-10",
+      "round": "战略融资",
+      "amount": "未披露"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-10",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "武汉高科",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "武汉创新投",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-10",
+      "name": "泰格医药",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "pharma-small",
+  "desc": "砺博生物 完成A轮，金额近亿元，投资方包括正心谷资本、创新工场、元生创投。",
+  "name": "砺博生物",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "正心谷资本（领投）；创新工场（领投）；元生创投",
+      "date": "2026-10",
+      "round": "A轮",
+      "amount": "近亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-10",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "正心谷资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "创新工场",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "元生创投",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-small",
+  "desc": "百奥几何 完成A+轮，金额未披露，投资方包括高瓴创投。",
+  "name": "百奥几何",
+  "tech": [],
+  "round": "A+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "高瓴创投",
+      "date": "2026-10",
+      "round": "A+轮",
+      "amount": "未披露"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-10",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "高瓴创投",
+      "role": "follow",
+      "round": "A+轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "锋寻生物 完成Pre-A轮，金额约1亿元，投资方包括幂方健康基金。",
+  "name": "锋寻生物",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "幂方健康基金",
+      "date": "2026-10",
+      "round": "Pre-A轮",
+      "amount": "约1亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-10",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "幂方健康基金",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "达加医药 完成种子轮，金额数千万元，投资方包括礼博士大健康、南山战新投、飞镖创新种子基金。",
+  "name": "达加医药",
+  "tech": [],
+  "round": "种子轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "礼博士大健康（领投）；南山战新投；飞镖创新种子基金",
+      "date": "2026-08",
+      "round": "种子轮",
+      "amount": "数千万元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "礼博士大健康",
+      "role": "lead",
+      "round": "种子轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "南山战新投",
+      "role": "follow",
+      "round": "种子轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "飞镖创新种子基金",
+      "role": "follow",
+      "round": "种子轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "质肽生物 完成C轮，金额超5亿元，投资方包括奥博资本、启明创投、五源资本、杏泽资本、华盖资本。",
+  "name": "质肽生物",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "奥博资本（领投）；启明创投；五源资本；杏泽资本；华盖资本；泰福资本；蓝驰创投；泰煜投资",
+      "date": "2026-03",
+      "round": "C轮",
+      "amount": "超5亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-03",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-03",
+      "name": "奥博资本",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "启明创投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "五源资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "杏泽资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "华盖资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "泰福资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "蓝驰创投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "泰煜投资",
+      "role": "follow",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "莱芒生物 完成A轮，金额近2亿元，投资方包括粤财中垠、晶泰科技、矿世之星、泰珑投资、中山创投。",
+  "name": "莱芒生物",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "粤财中垠（领投）；晶泰科技（领投）；矿世之星；泰珑投资；中山创投；富汇创投",
+      "date": "2026-03",
+      "round": "A轮",
+      "amount": "近2亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-03",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-03",
+      "name": "粤财中垠",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "晶泰科技",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "矿世之星",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "泰珑投资",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "中山创投",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "富汇创投",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-nucleic",
+  "desc": "炫景生物 完成Pre-A轮，金额超2亿元，投资方包括康君资本、德联资本、华泰金斯瑞基金、金易赋新、国海创新资本。",
+  "name": "炫景生物",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "康君资本（领投）；德联资本；华泰金斯瑞基金；金易赋新；国海创新资本；联想创投；元希海河",
+      "date": "2026-03",
+      "round": "Pre-A轮",
+      "amount": "超2亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-03",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-03",
+      "name": "康君资本",
+      "role": "lead",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "德联资本",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "华泰金斯瑞基金",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "金易赋新",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "国海创新资本",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "联想创投",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-03",
+      "name": "元希海河",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "睿健医药 完成C1轮，金额2.1亿元，投资方包括光合创投、杏泽资本。",
+  "name": "睿健医药",
+  "tech": [],
+  "round": "C1轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "光合创投（领投）；杏泽资本（领投）",
+      "date": "2026-06",
+      "round": "C1轮",
+      "amount": "2.1亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "光合创投",
+      "role": "lead",
+      "round": "C1轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "杏泽资本",
+      "role": "lead",
+      "round": "C1轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "血霁生物 完成B轮，金额超亿元，投资方包括深创投、河北产投、鼎晖投资、苇渡创投。",
+  "name": "血霁生物",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "深创投；河北产投；鼎晖投资；苇渡创投",
+      "date": "2026-06",
+      "round": "B轮",
+      "amount": "超亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "深创投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "河北产投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "鼎晖投资",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "苇渡创投",
+      "role": "follow",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-nucleic",
+  "desc": "浥眸生物 完成天使+轮，金额数千万元，投资方包括本草资本、上海未来产业基金、交大菡源资产、复旦科创、元希海河。",
+  "name": "浥眸生物",
+  "tech": [],
+  "round": "天使+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "本草资本（领投）；上海未来产业基金（领投）；交大菡源资产；复旦科创；元希海河；清华校友种子基金",
+      "date": "2026-06",
+      "round": "天使+轮",
+      "amount": "数千万元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "本草资本",
+      "role": "lead",
+      "round": "天使+轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "上海未来产业基金",
+      "role": "lead",
+      "round": "天使+轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "交大菡源资产",
+      "role": "follow",
+      "round": "天使+轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "复旦科创",
+      "role": "follow",
+      "round": "天使+轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "元希海河",
+      "role": "follow",
+      "round": "天使+轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "清华校友种子基金",
+      "role": "follow",
+      "round": "天使+轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "清辉联诺 完成A轮，金额近2亿元，投资方包括中关村资本、龙磐投资、北京市医药健康产业投资基金、飞图鸿元、深创投。",
+  "name": "清辉联诺",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "中关村资本（领投）；龙磐投资；北京市医药健康产业投资基金；飞图鸿元；深创投",
+      "date": "2026-06",
+      "round": "A轮",
+      "amount": "近2亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "中关村资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "龙磐投资",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "北京市医药健康产业投资基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "飞图鸿元",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "深创投",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "翎泰天润 完成Pre-A+轮，金额近亿元，投资方包括博远资本、杏泽资本。",
+  "name": "翎泰天润",
+  "tech": [],
+  "round": "Pre-A+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "博远资本（领投）；杏泽资本",
+      "date": "2026-06",
+      "round": "Pre-A+轮",
+      "amount": "近亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "博远资本",
+      "role": "lead",
+      "round": "Pre-A+轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "杏泽资本",
+      "role": "follow",
+      "round": "Pre-A+轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-small",
+  "desc": "清普生物 完成C轮，金额约6亿元，投资方包括江苏高投、倚锋资本、阳光融汇资本、元禾控股、广药资本。",
+  "name": "清普生物",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "江苏高投（领投）；倚锋资本（领投）；阳光融汇资本（领投）；元禾控股（领投）；广药资本；中信建投资本；中银资本；广州产投资本；国聚创投；南京创新投；盛景嘉成",
+      "date": "2026-07",
+      "round": "C轮",
+      "amount": "约6亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-07",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-07",
+      "name": "江苏高投",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "倚锋资本",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "阳光融汇资本",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "元禾控股",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "广药资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "中信建投资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "中银资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "广州产投资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "国聚创投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "南京创新投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-07",
+      "name": "盛景嘉成",
+      "role": "follow",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "赛隽生物 完成战略融资，金额未披露，投资方包括太平医疗健康基金、粤财中垠、松禾资本。",
+  "name": "赛隽生物",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "太平医疗健康基金（领投）；粤财中垠（领投）；松禾资本",
+      "date": "2026-03",
+      "round": "战略融资",
+      "amount": "未披露"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-03",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-03",
+      "name": "太平医疗健康基金",
+      "role": "lead",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-03",
+      "name": "粤财中垠",
+      "role": "lead",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-03",
+      "name": "松禾资本",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "极佳视界 完成B2轮，金额10亿元，投资方包括狮城资本、中比基金、建投投资、复星锐正。",
+  "name": "极佳视界",
+  "tech": [],
+  "round": "B2轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "狮城资本（领投）；中比基金；建投投资；复星锐正",
+      "date": "2026-06",
+      "round": "B2轮",
+      "amount": "10亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "狮城资本",
+      "role": "lead",
+      "round": "B2轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "中比基金",
+      "role": "follow",
+      "round": "B2轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "建投投资",
+      "role": "follow",
+      "round": "B2轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "复星锐正",
+      "role": "follow",
+      "round": "B2轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "灵初智能 完成战略融资，金额超1亿美元，投资方包括拓普集团、瑞丞基金、蓝思科技、三七互娱、芜湖市投控集团。",
+  "name": "灵初智能",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "拓普集团；瑞丞基金；蓝思科技；三七互娱；芜湖市投控集团；复星创富；珠海科技产业集团",
+      "date": "2026-08",
+      "round": "战略融资",
+      "amount": "超1亿美元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "拓普集团",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "瑞丞基金",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "蓝思科技",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "三七互娱",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "芜湖市投控集团",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "复星创富",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "珠海科技产业集团",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "integrator",
+  "desc": "蜂巢互联 完成C轮，金额12亿元，投资方包括鼎晖投资、东方富海、丰厚资本、南山战新投。",
+  "name": "蜂巢互联",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "鼎晖投资（领投）；东方富海；丰厚资本；南山战新投",
+      "date": "2026-08",
+      "round": "C轮",
+      "amount": "12亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "鼎晖投资",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "东方富海",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "丰厚资本",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "南山战新投",
+      "role": "follow",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "求之科技 完成天使+轮，金额1亿美元，投资方包括IDG资本、武岳峰科创、达晨财智、华映资本。",
+  "name": "求之科技",
+  "tech": [],
+  "round": "天使+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "IDG资本；武岳峰科创；达晨财智；华映资本",
+      "date": "2026-08",
+      "round": "天使+轮",
+      "amount": "1亿美元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "IDG资本",
+      "role": "follow",
+      "round": "天使+轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "武岳峰科创",
+      "role": "follow",
+      "round": "天使+轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "达晨财智",
+      "role": "follow",
+      "round": "天使+轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "华映资本",
+      "role": "follow",
+      "round": "天使+轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "诺因智能 完成天使++轮，金额5亿元，投资方包括经纬创投、红点创投、商汤国香资本、华登科技。",
+  "name": "诺因智能",
+  "tech": [],
+  "round": "天使++轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "经纬创投（领投）；红点创投；商汤国香资本；华登科技",
+      "date": "2026-08",
+      "round": "天使++轮",
+      "amount": "5亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "经纬创投",
+      "role": "lead",
+      "round": "天使++轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "红点创投",
+      "role": "follow",
+      "round": "天使++轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "商汤国香资本",
+      "role": "follow",
+      "round": "天使++轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "华登科技",
+      "role": "follow",
+      "round": "天使++轮"
+    }
+  ]
+},
+{
+  "seg": "sensor",
+  "desc": "眸深智能 完成Pre-A+轮，金额近5亿元，投资方包括东方证券、陕西省高新技术产业投资、安宇基金。",
+  "name": "眸深智能",
+  "tech": [],
+  "round": "Pre-A+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "东方证券；陕西省高新技术产业投资；安宇基金",
+      "date": "2026-08",
+      "round": "Pre-A+轮",
+      "amount": "近5亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "东方证券",
+      "role": "follow",
+      "round": "Pre-A+轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "陕西省高新技术产业投资",
+      "role": "follow",
+      "round": "Pre-A+轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "安宇基金",
+      "role": "follow",
+      "round": "Pre-A+轮"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "语用科技 完成天使轮，金额2.2亿美元，投资方包括高榕创投、红杉中国、腾讯、上海未来产业基金。",
+  "name": "语用科技",
+  "tech": [],
+  "round": "天使轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "高榕创投（领投）；红杉中国（领投）；腾讯；上海未来产业基金",
+      "date": "2026-08",
+      "round": "天使轮",
+      "amount": "2.2亿美元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "高榕创投",
+      "role": "lead",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "红杉中国",
+      "role": "lead",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "腾讯",
+      "role": "follow",
+      "round": "天使轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "上海未来产业基金",
+      "role": "follow",
+      "round": "天使轮"
+    }
+  ]
+},
+{
+  "seg": "application",
+  "desc": "灵猴机器人 完成C轮，金额超亿元，投资方包括宁德时代、苏创投。",
+  "name": "灵猴机器人",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "宁德时代（领投）；苏创投",
+      "date": "2026-08",
+      "round": "C轮",
+      "amount": "超亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "宁德时代",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "苏创投",
+      "role": "follow",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "sensor",
+  "desc": "觅蜂科技 完成战略融资，金额数亿元，投资方包括中国电信、张江集团、红杉中国。",
+  "name": "觅蜂科技",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "中国电信（领投）；张江集团；红杉中国",
+      "date": "2026-08",
+      "round": "战略融资",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "中国电信",
+      "role": "lead",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "张江集团",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "红杉中国",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "design",
+  "desc": "欧冶半导体 完成C轮，金额数亿元，投资方包括国投招商、深圳投控基石新能源汽车基金、南山战新投、彬复资本。",
+  "name": "欧冶半导体",
+  "tech": [],
+  "round": "C轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "国投招商（领投）；深圳投控基石新能源汽车基金；南山战新投；彬复资本",
+      "date": "2026-10",
+      "round": "C轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-10",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "国投招商",
+      "role": "lead",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "深圳投控基石新能源汽车基金",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "南山战新投",
+      "role": "follow",
+      "round": "C轮"
+    },
+    {
+      "date": "2026-10",
+      "name": "彬复资本",
+      "role": "follow",
+      "round": "C轮"
+    }
+  ]
+},
+{
+  "seg": "material",
+  "desc": "立琻半导体 完成A2轮，金额亿元级，投资方包括谢诺投资、重庆铝开投。",
+  "name": "立琻半导体",
+  "tech": [],
+  "round": "A2轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "谢诺投资；重庆铝开投",
+      "date": "2026-09",
+      "round": "A2轮",
+      "amount": "亿元级"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-09",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-09",
+      "name": "谢诺投资",
+      "role": "follow",
+      "round": "A2轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "重庆铝开投",
+      "role": "follow",
+      "round": "A2轮"
+    }
+  ]
+},
+{
+  "seg": "equipment",
+  "desc": "苏科思科技 完成A轮，金额数亿元，投资方包括中芯聚源。",
+  "name": "苏科思科技",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "中芯聚源（领投）",
+      "date": "2026-08",
+      "round": "A轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "中芯聚源",
+      "role": "lead",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "seg": "design",
+  "desc": "芯视半导体 完成B+轮，金额1.5亿元，投资方包括国投创业。",
+  "name": "芯视半导体",
+  "tech": [],
+  "round": "B+轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "国投创业",
+      "date": "2026-09",
+      "round": "B+轮",
+      "amount": "1.5亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-09",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-09",
+      "name": "国投创业",
+      "role": "follow",
+      "round": "B+轮"
+    }
+  ]
+},
+{
+  "seg": "design",
+  "desc": "曦望 完成战略融资，金额超10亿元，投资方包括杭州资本。",
+  "name": "曦望",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "杭州资本（领投）",
+      "date": "2026-04",
+      "round": "战略融资",
+      "amount": "超10亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-04",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-04",
+      "name": "杭州资本",
+      "role": "lead",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "design",
+  "desc": "谦合益邦 完成B轮，金额超20亿元，投资方包括国调基金、中国移动链长基金。",
+  "name": "谦合益邦",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "国调基金（领投）；中国移动链长基金（领投）",
+      "date": "2026-08",
+      "round": "B轮",
+      "amount": "超20亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "国调基金",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "中国移动链长基金",
+      "role": "lead",
+      "round": "B轮"
+    }
+  ]
+},
+{
+  "seg": "space-system",
+  "desc": "紫微科技 完成B3轮，金额数亿元，投资方包括长江资本、中信建投资本、穗开资本、光谷科创投、毅达资本。",
+  "name": "紫微科技",
+  "tech": [],
+  "round": "B3轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "长江资本（领投）；中信建投资本；穗开资本；光谷科创投；毅达资本",
+      "date": "2026-12",
+      "round": "B3轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "aerospace",
+  "descDetail": "",
+  "lastFunding": "2026-12",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-12",
+      "name": "长江资本",
+      "role": "lead",
+      "round": "B3轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "中信建投资本",
+      "role": "follow",
+      "round": "B3轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "穗开资本",
+      "role": "follow",
+      "round": "B3轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "光谷科创投",
+      "role": "follow",
+      "round": "B3轮"
+    },
+    {
+      "date": "2026-12",
+      "name": "毅达资本",
+      "role": "follow",
+      "round": "B3轮"
+    }
+  ]
+},
+{
+  "seg": "llm",
+  "desc": "面壁智能 完成战略融资，金额未披露，投资方包括京国瑞基金、中国移动。",
+  "name": "面壁智能",
+  "tech": [],
+  "round": "战略融资",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "京国瑞基金；中国移动",
+      "date": "2026-08",
+      "round": "战略融资",
+      "amount": "未披露"
+    }
+  ],
+  "industry": "ai",
+  "descDetail": "",
+  "lastFunding": "2026-08",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "京国瑞基金",
+      "role": "follow",
+      "round": "战略融资"
+    },
+    {
+      "date": "2026-08",
+      "name": "中国移动",
+      "role": "follow",
+      "round": "战略融资"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "自变量机器人 完成A++轮，金额10亿元，投资方包括字节跳动、红杉中国、北京信息产业发展基金、深创投、南山战新投。",
+  "name": "自变量机器人",
+  "tech": [],
+  "round": "A++轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "小米战投（领投）；红杉中国（领投）；国投创新；深投控资本",
+      "date": "2026-04",
+      "round": "B轮",
+      "amount": "20亿元"
+    },
+    {
+      "inv": "字节跳动（领投）；红杉中国；北京信息产业发展基金；深创投；南山战新投；锡创投",
+      "date": "2026-01",
+      "round": "A++轮",
+      "amount": "10亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-01",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-04",
+      "name": "小米战投",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "红杉中国",
+      "role": "lead",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "国投创新",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "深投控资本",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "字节跳动",
+      "role": "lead",
+      "round": "A++轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "红杉中国",
+      "role": "follow",
+      "round": "A++轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "北京信息产业发展基金",
+      "role": "follow",
+      "round": "A++轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "深创投",
+      "role": "follow",
+      "round": "A++轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "南山战新投",
+      "role": "follow",
+      "round": "A++轮"
+    },
+    {
+      "date": "2026-01",
+      "name": "锡创投",
+      "role": "follow",
+      "round": "A++轮"
+    }
+  ]
+},
+{
+  "rd": null,
+  "rev": null,
+  "seg": "space-system",
+  "code": "—",
+  "desc": "固液并举、逐步复用，引力一号为全球最大固体运载火箭，引力二号可回收液体火箭在研。",
+  "name": "东方空间",
+  "tech": [],
+  "gross": null,
+  "round": "C++ 轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "2026 年初至今完成 Pre-C 轮、C 轮，融资总额超数十亿元；已开启 C++ 轮融资，资金投向引力二号大型液体可回",
+      "date": "2026-08",
+      "round": "C++ 轮"
+    },
+    {
+      "inv": "同创伟业；上海科创集团；中航弘华；元佑瑞泽",
+      "date": "2026-08",
+      "round": "Pre-C轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "aerospace",
+  "customers": "2026-09-16 引力一号遥三首次执行大型低轨星座组网海上发射；液体火箭零部件本地配套率 65%、整机 80% 可在无锡及周边采购",
+  "revGrowth": null,
+  "valuation": null,
+  "latestTech": "原力-110 液氧煤油发动机（海平面推力 110 吨、40%-110% 深度变推、设计复用 20 次以上）完成长程整机热试车；引力二号预计 2026Q4 具备首飞条件",
+  "milestones": [
+    "2026-06 入选胡润全球独角兽榜（烟台首家商业航天独角兽）",
+    "2026-09 山东鲁航基金 20 亿规模首笔出资投向东方空间",
+    "已启动 C++ 轮，近期推进股改"
+  ],
+  "lastFunding": "2026-08",
+  "latestFunding": "2026 年初至今完成 Pre-C 轮、C 轮，融资总额超数十亿元；已开启 C++ 轮融资，资金投向引力二号大型液体可回收火箭。",
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "同创伟业",
+      "role": "follow",
+      "round": "Pre-C轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "上海科创集团",
+      "role": "follow",
+      "round": "Pre-C轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "中航弘华",
+      "role": "follow",
+      "round": "Pre-C轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "元佑瑞泽",
+      "role": "follow",
+      "round": "Pre-C轮"
+    }
+  ]
+},
+{
+  "rd": null,
+  "rev": null,
+  "seg": "q-computing",
+  "code": "—",
+  "desc": "量子科技企业，2026 上半年融资额进入国内前十。",
+  "name": "太一量生",
+  "tech": [],
+  "gross": null,
+  "round": "Pre-A",
+  "listed": false,
+  "funding": [
+    {
+      "date": "2026-06",
+      "round": "Pre-A"
+    },
+    {
+      "inv": "上海未来产业基金；讯飞创投；高榕创投；IDG资本；上汽金控；电科基金",
+      "date": "2026-06",
+      "round": "Pre-A轮",
+      "amount": "3亿元"
+    }
+  ],
+  "industry": "quantum",
+  "revGrowth": null,
+  "valuation": null,
+  "latestTech": "",
+  "milestones": [
+    "2026-06 完成 3 亿元 Pre-A 轮，半年累计超 4 亿元",
+    "投资方含上海未来产业基金、讯飞创投、高榕创投、IDG 资本、上汽金控、电科基金"
+  ],
+  "lastFunding": "2026-06",
+  "latestFunding": "2026-06 · Pre-A 轮 3 亿元超募收官，8 天内收到超 20 亿元投资意向，半年累计超 4 亿元；中性原子路线，2026 年 1 月成立。",
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "上海未来产业基金",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "讯飞创投",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "高榕创投",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "IDG资本",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "上汽金控",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "电科基金",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ]
+},
+{
+  "rd": null,
+  "rev": null,
+  "seg": "q-computing",
+  "code": "—",
+  "desc": "离子阱 QCCD 路线，孵化自中科大郭光灿院士团队，正式运营 4 年。",
+  "name": "幺正量子",
+  "tech": [],
+  "gross": null,
+  "round": "A 轮",
+  "listed": false,
+  "funding": [
+    {
+      "date": "2026-08",
+      "round": "A 轮"
+    },
+    {
+      "inv": "深创投（领投）；社保基金湾区科技创新基金；深圳市创新资本投资；广发信德；京铭资本；普华资本",
+      "date": "2026-08",
+      "round": "A轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "quantum",
+  "revGrowth": null,
+  "valuation": null,
+  "latestTech": "2026 年初通过量子体积 QV32 基准测试，整机性能进入国际先进行列；国内首家实现低温离子囚禁与离子输运",
+  "milestones": [
+    "2026-08 数亿元 A 轮（深创投领投，社保基金湾区基金、深圳创新资本联合出资，兴泰资本 3000 万元）",
+    "距离 Pre-A 轮不足 4 个月再融一轮"
+  ],
+  "lastFunding": "2026-08",
+  "latestFunding": "2026-08 · A 轮数亿元（深创投领投，社保基金湾区科创基金、深圳创新资本联合出资）；2026-03 曾完成数亿元 Pre-A 轮。离子阱路线。",
+  "investorsStructured": [
+    {
+      "date": "2026-08",
+      "name": "深创投",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "社保基金湾区科技创新基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "深圳市创新资本投资",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "广发信德",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "京铭资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-08",
+      "name": "普华资本",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ]
+},
+{
+  "ipo": {
+    "date": "2026-07-06",
+    "board": "科创板",
+    "stage": "辅导备案",
+    "broker": [
+      "国泰海通"
+    ]
+  },
+  "seg": "q-computing",
+  "code": "—",
+  "desc": "相干光量子计算（CIM 相干伊辛机）路线，国内唯一实现专用光量子计算机规模化商用交付的企业，2020-11 成立，清华/斯坦福系团队。",
+  "name": "玻色量子",
+  "team": "四人核心：创始人兼 CEO 文凯（清华基科班 → 斯坦福，师从 CIM 提出者山本喜久，该方向全球首位博士）、创始人兼 COO 马寅（天大精仪 → 中科院空间中心 → 北师大博士，航天型号背景）、CTO 魏海（清华电子 → 斯坦福，首台碳纳米管计算机 Nature 封面作者，前百度外卖 CEO / 阿里高管）、首席科学家王川（北师大教授、北京量子院研究员，外聘）。团队 200+ 人、硕博占比约 65%；四位均无中科院或院士体系直接持股，属市场化海归团队，与本源量子（郭光灿系）、国仪量子形成对照。",
+  "tech": [
+    {
+      "date": "2026-05",
+      "kind": "产品",
+      "title": "发布「驭量·山海1000」：标准 1,000 比特 / 精准 550 比特 / 超频 3,000 比特，支持多机并联"
+    },
+    {
+      "date": "2026-05",
+      "kind": "产品",
+      "title": "发布首款通用光量子芯片，薄膜铌酸锂电光调制，单比特门保真度 >98%"
+    },
+    {
+      "date": "2026-01",
+      "kind": "论文",
+      "title": "CIM 成果登上《Light: Science & Applications》：100 顶点基准最优解成功率 55%，求解 464 微秒"
+    },
+    {
+      "date": "2025-12",
+      "kind": "量产",
+      "title": "深圳南山建成国内首个规模化专用量子计算机制造工厂，具备整机批量交付能力"
+    },
+    {
+      "date": "2025-04",
+      "kind": "产品",
+      "title": "1,000 比特专用量子计算机上线云服务，DOPO + PPLN 非线性晶体，室温运行"
+    }
+  ],
+  "round": "IPO 辅导",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "—",
+      "date": "2020-11",
+      "round": "天使轮",
+      "amount": "数千万元"
+    },
+    {
+      "inv": "—",
+      "date": "2024-06",
+      "round": "A轮",
+      "amount": "约1.1亿元"
+    },
+    {
+      "inv": "—",
+      "date": "2025-05",
+      "round": "A+轮",
+      "amount": "2300万元"
+    },
+    {
+      "inv": "华德科创、南山战新投（联合领投）；纬德信息(688171)参股",
+      "date": "2025-10",
+      "round": "A++轮",
+      "amount": "数亿元"
+    },
+    {
+      "inv": "北京金控、工银资本、朝阳顺禧、招银国际、深投控、毅达资本（联合领投）；图灵资管、鼎兴量子、泊富基金、粤科投、广州金控跟投",
+      "date": "2026-03",
+      "round": "B轮",
+      "amount": "10亿元"
+    },
+    {
+      "inv": "杭州产投、九智资本、元禾璞华、全新世、洪泰基金、君礼资本、招银国际、中银资本投控、元和资本、福州国资集团榕投资本",
+      "date": "2026-07",
+      "round": "Pre-IPO轮",
+      "amount": "数亿元"
+    }
+  ],
+  "industry": "quantum",
+  "customers": "国家超级计算成都中心、中国移动、电子城、北方工业大学等，累计交付真机超 10 台（国内其他厂商合计不到 10 台）",
+  "valuation": null,
+  "descDetail": "核心技术是相干伊辛机（CIM）：用泵浦光打入 PPLN 非线性晶体产生 DOPO 脉冲，光子在谐振腔内稳定于 0 或 π 两个相位，对应自旋向上/向下，成千上万个 DOPO 通过光纤延迟线耦合即构成伊辛模型物理求解器，天然适配组合优化问题。优点是室温运行、比特数扩展快（100→3000 比特仅用三年）、可复用 CMOS 工艺；局限是应用面窄、无法演进为通用量子计算，因此公司采取「专用先行、通用并行」双轨战略。",
+  "executives": [
+    {
+      "bio": "清华大学基础科学班（数理基础科学）本硕 → 斯坦福大学电子工程博士，师从清华大学龙桂鲁教授与相干伊辛机（CIM）提出者、量子光学泰斗山本喜久（Yoshihisa Yamamoto），为该方向全球首位博士。现任董事长兼 CEO、法定代表人、实际控制人，兼任粤港澳大湾区（广东）量子科学中心 PI 研究员，主导技术路线、战略与融资。辅导备案口径持股 21.51%（工商登记 22.94%，差异源于统计时点与是否穿透持股平台）。",
+      "name": "文凯",
+      "role": "management",
+      "title": "创始人、董事长兼 CEO",
+      "shares": "21.51%（辅导备案口径）"
+    },
+    {
+      "bio": "天津大学精密仪器学院本科 → 中国科学院国家空间科学中心硕士，现于北京师范大学人工智能学院攻读博士。曾长期任职航天系统，参与并负责多艘载人飞船与中国空间站精密仪器分系统的总体软硬件设计。现任副董事长兼 COO，负责商业化落地、政企与客户关系、产业生态及知识产权，带领团队获授权发明专利 40 余项；兼任信通院量子计算产业知识产权联盟副理事长，北航、天津大学、东南大学校外导师，中国移动、中电科量子计算外部专家。",
+      "name": "马寅",
+      "role": "management",
+      "title": "创始人、副董事长兼 COO",
+      "shares": "14.95%（辅导备案口径）"
+    },
+    {
+      "bio": "清华大学电子工程系本科 → 斯坦福大学电子工程博士，研究方向为高性能计算与新型计算范式，博士期间参与研发世界首台碳纳米管计算机，成果登上《Nature》封面。曾任麦肯锡咨询顾问、饿了么商业分析副总裁、百度外卖 CEO、阿里巴巴集团高管。2020 年应文凯之邀联合创办玻色量子，负责光路系统、整机工程化与量产交付，是《Light: Science & Applications》CIM 论文共同第一作者兼共同通讯作者。其价值不在光学出身，而在把原型机做成可交付整机的工程与组织能力。",
+      "name": "魏海",
+      "role": "management",
+      "title": "联合创始人、CTO、董事",
+      "tenure": "2020.11 至今（董事 2023.02 起）"
+    },
+    {
+      "bio": "清华大学博士，北京师范大学人工智能学院教授、北京量子信息科学研究院研究员，从事量子计算、量子机器学习与微纳光学研究，发表 SCI 论文 150 余篇、被引 5,000 余次，连续五年入选 Elsevier 中国高被引学者与斯坦福全球 Top 2% 科学家榜单；主持国家自然科学基金优青及重点项目，获国家自然科学二等奖，任中国通信学会量子通信专委会副主任。以首席科学家身份与公司联合研究，为 CIM 论文共同通讯作者，非全职雇员。",
+      "name": "王川",
+      "role": "management",
+      "title": "首席科学家（外聘）"
+    }
+  ],
+  "latestTech": "2026-05 发布「驭量·山海1000」，国内首个突破千比特规模的可扩展专用量子计算机，同步发布首款通用光量子芯片与 QLI 并联架构",
+  "milestones": [
+    "2023-05 天工量子大脑100（100 比特）",
+    "2024-04 天工量子大脑550W（550 比特）",
+    "2025-04 1000 比特专用量子计算机",
+    "2025 年底 深圳南山建成国内首个规模化专用量子计算机制造工厂",
+    "2026-05 驭量·山海1000 + 首款通用光量子芯片"
+  ],
+  "execChanges": [
+    {
+      "date": "2026-07",
+      "event": "A 股 IPO 辅导备案获北京证监局受理（国泰海通），国内第二家启动上市的量子计算公司"
+    },
+    {
+      "date": "2023-02",
+      "event": "魏海出任公司董事，负责整机工程化与量产"
+    },
+    {
+      "date": "2020-11",
+      "event": "文凯、马寅、魏海联合创立，文凯任董事长兼 CEO、马寅任 COO、魏海任 CTO"
+    }
+  ],
+  "lastFunding": "2026-07",
+  "latestFunding": "2026-07 · Pre-IPO 数亿元（累计融资约 18.4 亿元、共 10 轮）"
+},
+{
+  "seg": "q-computing",
+  "code": "—",
+  "desc": "深圳量子计算企业（SpinQ），以核磁共振桌面型量子计算机切入教育科研市场，并向超导路线延伸。",
+  "name": "量旋科技",
+  "tech": [
+    "核磁共振（NMR）量子计算",
+    "桌面型量子计算机",
+    "超导量子计算"
+  ],
+  "round": "C+ 轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "中金资本（领投）",
+      "date": "2026-10",
+      "round": "D轮",
+      "amount": "未披露"
+    },
+    {
+      "inv": "国泰君安创新投资；四川振兴集团；成都天创投",
+      "date": "2026-04",
+      "round": "C+轮",
+      "amount": "6亿元"
+    },
+    {
+      "inv": "—",
+      "date": "2026",
+      "round": "C+轮",
+      "amount": "6亿元"
+    }
+  ],
+  "industry": "quantum",
+  "valuation": null,
+  "latestTech": "桌面型核磁量子计算机批量交付高校，同步推进超导整机研发",
+  "lastFunding": "2026",
+  "latestFunding": "2026 · C+ 轮 6 亿元",
+  "investorsStructured": [
+    {
+      "date": "2026-10",
+      "name": "中金资本",
+      "role": "lead",
+      "round": "D轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "国泰君安创新投资",
+      "role": "follow",
+      "round": "C+轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "四川振兴集团",
+      "role": "follow",
+      "round": "C+轮"
+    },
+    {
+      "date": "2026-04",
+      "name": "成都天创投",
+      "role": "follow",
+      "round": "C+轮"
+    }
+  ]
+},
+{
+  "rd": null,
+  "ipo": {
+    "date": "2026",
+    "note": "2022-12 曾获科创板受理（保荐海通证券）、拟募 26.83 亿元，2024-12 主动撤回；2026 年初重启，改聘中金公司，2026-07 完成近 50 亿元融资、投后估值约 230 亿元。",
+    "board": "科创板",
+    "stage": "辅导筹备",
+    "broker": [
+      "中金公司"
+    ]
+  },
+  "rev": null,
+  "seg": "space-system",
+  "code": "—",
+  "desc": "全球最大亚米级商业遥感星座「吉林一号」运营方。",
+  "name": "长光卫星",
+  "tech": [],
+  "gross": null,
+  "round": "Pre-IPO",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "近 50 亿元股权融资（长发集团、陆石投资、诚通基金、东方资产、深创投等），同步重启 IPO。",
+      "date": "2026-07",
+      "round": "Pre-IPO"
+    },
+    {
+      "inv": "长发集团（领投）；陆石投资（领投）；诚通基金；东方资产；海通创新；深创投",
+      "date": "2026-07",
+      "round": "股权融资",
+      "amount": "近50亿元"
+    }
+  ],
+  "industry": "aerospace",
+  "customers": "累计 161 颗吉林一号入轨；具备年产 200 颗通信卫星的规模化制造能力",
+  "revGrowth": null,
+  "valuation": 135,
+  "latestTech": "2026-09 建成 19 颗卫星组成的立体测绘星群，发布高精度三维数据产品",
+  "milestones": [
+    "2026-07 完成近 50 亿元股权融资（长发集团、陆石投资、诚通基金、东方资产、深创投等）",
+    "2026-02 长春国资星耀科创基金 5 亿元战略投资",
+    "科创板 IPO 撤回后重启"
+  ],
+  "lastFunding": "2026-07",
+  "latestFunding": "2026-07 · 近 50 亿元股权融资（长发集团、陆石投资、诚通基金、东方资产、深创投等），同步重启 IPO。",
+  "investorsStructured": [
+    {
+      "date": "2026-07",
+      "name": "长发集团",
+      "role": "lead",
+      "round": "股权融资"
+    },
+    {
+      "date": "2026-07",
+      "name": "陆石投资",
+      "role": "lead",
+      "round": "股权融资"
+    },
+    {
+      "date": "2026-07",
+      "name": "诚通基金",
+      "role": "follow",
+      "round": "股权融资"
+    },
+    {
+      "date": "2026-07",
+      "name": "东方资产",
+      "role": "follow",
+      "round": "股权融资"
+    },
+    {
+      "date": "2026-07",
+      "name": "海通创新",
+      "role": "follow",
+      "round": "股权融资"
+    },
+    {
+      "date": "2026-07",
+      "name": "深创投",
+      "role": "follow",
+      "round": "股权融资"
+    }
+  ]
+},
+{
+  "seg": "humanoid",
+  "desc": "RoboParty 完成Pre-A轮，金额近5亿元，投资方包括小米战投。",
+  "name": "RoboParty",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "小米战投",
+      "date": "2026-07",
+      "round": "Pre-A轮",
+      "amount": "近5亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-07",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-07",
+      "name": "小米战投",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ],
+  "code": "—"
+},
+{
+  "seg": "design",
+  "desc": "兆芯能 完成Pre-A轮，金额数千万元，投资方包括红什资本、临芯投资、力芯微。",
+  "name": "兆芯能",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "红什资本（领投）；临芯投资；力芯微",
+      "date": "2026-06",
+      "round": "Pre-A轮",
+      "amount": "数千万元"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2026-06",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-06",
+      "name": "红什资本",
+      "role": "lead",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "临芯投资",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-06",
+      "name": "力芯微",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ],
+  "code": "—"
+},
+{
+  "seg": "design",
+  "desc": "时创意 完成B轮，金额超3.4亿元，投资方包括小米产投。",
+  "name": "时创意",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "小米产投（领投）",
+      "date": "2025-11",
+      "round": "B轮",
+      "amount": "超3.4亿元"
+    }
+  ],
+  "industry": "semiconductor",
+  "descDetail": "",
+  "lastFunding": "2025-11",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2025-11",
+      "name": "小米产投",
+      "role": "lead",
+      "round": "B轮"
+    }
+  ],
+  "code": "—"
+},
+{
+  "seg": "sensor",
+  "desc": "纬钛机器人 完成天使轮，金额近亿元，投资方包括小米战投。",
+  "name": "纬钛机器人",
+  "tech": [],
+  "round": "天使轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "小米战投（领投）",
+      "date": "2025-12",
+      "round": "天使轮",
+      "amount": "近亿元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2025-12",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2025-12",
+      "name": "小米战投",
+      "role": "lead",
+      "round": "天使轮"
+    }
+  ],
+  "code": "—"
+},
+{
+  "seg": "humanoid",
+  "desc": "章鱼动力 完成天使轮，金额近5000万美元，投资方包括小米战投。",
+  "name": "章鱼动力",
+  "tech": [],
+  "round": "天使轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "小米战投",
+      "date": "2026-03",
+      "round": "天使轮",
+      "amount": "近5000万美元"
+    }
+  ],
+  "industry": "robotics",
+  "descDetail": "",
+  "lastFunding": "2026-03",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-03",
+      "name": "小米战投",
+      "role": "follow",
+      "round": "天使轮"
+    }
+  ],
+  "code": "—"
+},
+{
+  "seg": "pharma-biologic",
+  "desc": "复融生物 完成Pre-B轮，金额近2亿元，投资方包括复健资本、复旦科创基金、广发信德、德同资本、常熟开晟。",
+  "name": "复融生物",
+  "tech": [],
+  "round": "Pre-B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "复健资本（领投）；复旦科创基金（领投）；广发信德；德同资本；常熟开晟；苏州宸枫；苏州寒武纪",
+      "date": "2026-09",
+      "round": "Pre-B轮",
+      "amount": "近2亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-09",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-09",
+      "name": "复健资本",
+      "role": "lead",
+      "round": "Pre-B轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "复旦科创基金",
+      "role": "lead",
+      "round": "Pre-B轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "广发信德",
+      "role": "follow",
+      "round": "Pre-B轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "德同资本",
+      "role": "follow",
+      "round": "Pre-B轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "常熟开晟",
+      "role": "follow",
+      "round": "Pre-B轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "苏州宸枫",
+      "role": "follow",
+      "round": "Pre-B轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "苏州寒武纪",
+      "role": "follow",
+      "round": "Pre-B轮"
+    }
+  ],
+  "code": "—"
+},
+{
+  "seg": "pharma-cellgene",
+  "desc": "微光基因 完成Pre-A轮，金额超亿元，投资方包括元航资本、华方资本、倚锋灼华基金、君领投资、广州颠覆性技术创新基金。",
+  "name": "微光基因",
+  "tech": [],
+  "round": "Pre-A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "元航资本（领投）；华方资本（领投）；倚锋灼华基金；君领投资；广州颠覆性技术创新基金",
+      "date": "2026-09",
+      "round": "Pre-A轮",
+      "amount": "超亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-09",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-09",
+      "name": "元航资本",
+      "role": "lead",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "华方资本",
+      "role": "lead",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "倚锋灼华基金",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "君领投资",
+      "role": "follow",
+      "round": "Pre-A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "广州颠覆性技术创新基金",
+      "role": "follow",
+      "round": "Pre-A轮"
+    }
+  ],
+  "code": "—"
+},
+{
+  "seg": "pharma-small",
+  "desc": "纽欧申医药 完成B轮，金额逾8000万美元，投资方包括B Capital、君联资本、经纬创投、礼来亚洲基金。",
+  "name": "纽欧申医药",
+  "tech": [],
+  "round": "B轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "B Capital；君联资本；经纬创投；礼来亚洲基金",
+      "date": "2026-09",
+      "round": "B轮",
+      "amount": "逾8000万美元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-09",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-09",
+      "name": "B Capital",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "君联资本",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "经纬创投",
+      "role": "follow",
+      "round": "B轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "礼来亚洲基金",
+      "role": "follow",
+      "round": "B轮"
+    }
+  ],
+  "code": "—"
+},
+{
+  "seg": "pharma-nucleic",
+  "desc": "茵诺医药 完成D轮，金额近8亿元，投资方包括元生创投、北京市医药健康产业投资基金、君和投资、高榕创投、人合资本。",
+  "name": "茵诺医药",
+  "tech": [],
+  "round": "D轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "元生创投（领投）；北京市医药健康产业投资基金；君和投资；高榕创投；人合资本；春珈资本",
+      "date": "2026-09",
+      "round": "D轮",
+      "amount": "近8亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-09",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-09",
+      "name": "元生创投",
+      "role": "lead",
+      "round": "D轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "北京市医药健康产业投资基金",
+      "role": "follow",
+      "round": "D轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "君和投资",
+      "role": "follow",
+      "round": "D轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "高榕创投",
+      "role": "follow",
+      "round": "D轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "人合资本",
+      "role": "follow",
+      "round": "D轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "春珈资本",
+      "role": "follow",
+      "round": "D轮"
+    }
+  ],
+  "code": "—"
+},
+{
+  "seg": "pharma-small",
+  "desc": "迈英诺医药 完成A轮，金额超2亿元，投资方包括阳光融汇资本、厦门金圆产业链基金、厦门市心血管产业基金、博行资本、建发新兴投资。",
+  "name": "迈英诺医药",
+  "tech": [],
+  "round": "A轮",
+  "listed": false,
+  "funding": [
+    {
+      "inv": "阳光融汇资本（领投）；厦门金圆产业链基金；厦门市心血管产业基金；博行资本；建发新兴投资；厦门高新投",
+      "date": "2026-09",
+      "round": "A轮",
+      "amount": "超2亿元"
+    }
+  ],
+  "industry": "pharma",
+  "descDetail": "",
+  "lastFunding": "2026-09",
+  "productLine": [],
+  "investorsStructured": [
+    {
+      "date": "2026-09",
+      "name": "阳光融汇资本",
+      "role": "lead",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "厦门金圆产业链基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "厦门市心血管产业基金",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "博行资本",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "建发新兴投资",
+      "role": "follow",
+      "round": "A轮"
+    },
+    {
+      "date": "2026-09",
+      "name": "厦门高新投",
+      "role": "follow",
+      "round": "A轮"
+    }
+  ],
+  "code": "—"
 }
 ]
 
