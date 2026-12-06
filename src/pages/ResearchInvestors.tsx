@@ -223,6 +223,7 @@ export const InvestorBoard: React.FC<{
 /** 榜单一行：机构名 + 规模 + 最近出手时间；近期有出手的用红点/红标签提示 */
 const InvestorRow: React.FC<{ agg: InvestorAggregate; rank: number; showSegs: boolean; onClick: () => void }> = ({ agg, rank, showSegs, onClick }) => {
   const hot = agg.recent12 > 0
+  const segLabels = [...new Set(agg.segs.map(segName))]
   const fresh = (agg.lastDate ?? '') >= monthsAgoKey(3)
   return (
     <button onClick={onClick} className="w-full px-4 sm:px-5 py-2.5 text-left hover:bg-gray-50/70 transition-colors flex items-center gap-3">
@@ -259,10 +260,11 @@ const InvestorRow: React.FC<{ agg: InvestorAggregate; rank: number; showSegs: bo
       </span>
       {showSegs && (
         <span className="hidden lg:flex flex-wrap gap-1 shrink-0 max-w-[260px] justify-end">
-          {agg.segs.slice(0, 3).map(s => (
-            <span key={s} className="text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-700">{segName(s)}</span>
+          {/* 按中文名去重：细分 id 与父环节可能指向同一名字（ai-app 与 ai-coding 都显示「AI 应用」） */}
+          {segLabels.slice(0, 3).map(s => (
+            <span key={s} className="text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-700">{s}</span>
           ))}
-          {agg.segs.length > 3 && <span className="text-[10px] text-gray-400 self-center">+{agg.segs.length - 3}</span>}
+          {segLabels.length > 3 && <span className="text-[10px] text-gray-400 self-center">+{segLabels.length - 3}</span>}
         </span>
       )}
       <ChevronRight className="h-4 w-4 text-gray-300 shrink-0" />

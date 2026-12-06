@@ -71,11 +71,25 @@ const ALIAS: Record<string, string> = {
   '深圳哈勃科技投资合伙企业': '哈勃投资',
   '深圳哈勃科技投资合伙企业（有限合伙）': '哈勃投资',
   '深圳哈勃科技投资合伙企业(有限合伙)': '哈勃投资',
+  // 同一家外资机构在中英文写法上分裂成了多条
+  '未来资产集团': '未来资产',
+  'Mirae Asset': '未来资产',
+  'Mirae Asset(未来资产)': '未来资产',
+  'Mirae Asset（未来资产）': '未来资产',
 }
 
-/** 机构名归一（去尾部「（有限合伙）」后再查别名表） */
+/** 机构名归一（去尾部「（有限合伙）」、剥角色尾巴与「X旗下…基金」前缀后再查别名表） */
 export function normInvestor(name: string): string {
-  const t = name.replace(/[（(]\s*有限合伙\s*[）)]$/, '').trim()
+  let t = name.replace(/[（(]\s*有限合伙\s*[）)]$/, '').trim()
+  // 「老股东中科创星持续加注」这类前缀，剥掉后是真机构名
+  t = t.replace(/^(老股东|老股东追投|老股东加注|老股东持续|原有股东)/, '').trim() || t
+  // 「杉杉资本跟投」「上海人工智能基金等老股东追加」：剥掉角色尾巴，留下机构本身
+  t = t.replace(/\s*等\s*[\d一二三四五六七八九十百]*\s*家?\s*(战略投资者|战略投资方|投资者|投资方|投资机构|机构|投资平台|企业|公司|股东|老股东)?$/, '').trim() || t
+  t = t.replace(/\s*(跟投|领投|联合领投|参投|参与|追加|加注|加码|追投|出资)$/, '').trim() || t
+  // 「中金资本旗下基金」「小米旗下基金」「首程控股旗下北京机器人基金」这类只披露了母公司，
+  // 归到母公司，避免同一家机构在榜单里裂成「X」和「X旗下基金」两条。
+  const m = t.match(/^(.{2,14}?)(?:旗下|所管理的?)(?:的)?[^，,；;]{0,24}$/)
+  if (m && !/^(未|某|多家|数家|若干|其他|有关|相关)/.test(m[1])) t = m[1].trim()
   return ALIAS[t] ?? ALIAS[t.replace(/有限公司$/, '')] ?? t
 }
 
@@ -160,6 +174,9 @@ const GENERIC_NAMES = new Set([
   '市场化机构', '老股东', '管理层', '员工持股平台', '核心团队', '其他股东', '社会资本',
   '未披露', '—', '-', '不详', '战略投资方', '跟投方', '领投方', '投资方', '地方政府基金',
   '政府引导基金', '国家大基金', '大基金', '国家基金', '产业基金', '投资机构', '外部机构',
+  '未完整披露', '未具名', '未披露具体投资方', '战略投资人', '知名财务投资人',
+  '国有资本及国际投资人', '多家产业资本及一线创投机构跟投', '多家老股东追加',
+  '某产业投资机构', '某世界500强科技巨头', '员工持股计划',
 ])
 
 /** 判断是否为可统计的具体机构名 */
@@ -175,10 +192,33 @@ function isRealInstitution(name: string): boolean {
   // 至少 2 个字符，且不含「亿元/万元」这类金额
   if (name.length < 2) return false
   if (/亿元|万元|投资规模|突破亿元/.test(name)) return false
-  // 排除估值/金额类尾注
-  if (/投后估值|投前估值|估值约?[\d.]|本轮|股权|对应/.test(name)) return false
+  // 排除估值/金额类尾注（「股权投资合伙企业」是正经机构名，只有股权转让/持股比例才是尾注）
+  if (/投后估值|投前估值|估值约?[\d.]|本轮|股权投资款|股权转让|对应股权|投后股权|持股比例/.test(name)) return false
   // 过长的多半是整段说明文字而非机构名
   if (name.length > 40) return false
+  // 占位 / 泛称：未完整披露、未具名、某机构、多家机构、其他 N 方……
+  if (/^(未完整披露|未完全披露|未披露|未具名|未公开|不详|保密)/.test(name)) return false
+  if (/^(某|多家|数家|若干|其他|其他股东|有关|相关|上述|境内|境外|部分|其余|老股东|上下游|能源领域|\d+\s*[家方])/.test(name)) return false
+  if (/^[与及]/.test(name)) return false
+  if (/持股\s*\d/.test(name)) return false
+  if (/其他\s*\d+\s*[方家]|等\s*\d+\s*[家方]/.test(name)) return false
+  // 只说「投资人 / 投资方」而没给名字
+  if (/(投资方|投资人|跟投方|领投方|跟投人)$/.test(name)) return false
+  // 轮次占位（B-2 轮投资人）
+  if (/^[A-Za-z]?[-+]?\d*\s*轮/.test(name) && name.length <= 12) return false
+  // 内部人 / 团队持股，不是机构
+  if (/(员工持股|持股平台|核心管理层|管理团队|创始人团队|创始团队|技术团队)/.test(name)) return false
+  if (/亿元|万美元|亿美元/.test(name)) return false
+  // 只说「追加 / 加注 / 参投」的动词尾巴，说明前文被截断
+  if (/(追加|加注|加码|参投|跟投|参与|团队)$/.test(name)) return false
+  // 说明性句子被切断后残留的动词/名词（「筹划发行股份购买控股权」「已开启 C」「不锈钢箭体+液氧甲烷路线」）
+  if (/(筹划|发行股份|购买控股|购买控股权|划入|对应\s*\d|路线|箭体|模式$|」$|^已)/.test(name)) return false
+  // 集体泛称（「工农中建交五大行」「三大运营商」）
+  if (/(五大行|六大行|三大运营商|头部机构|一线机构|知名机构)/.test(name)) return false
+  // 日期 + 轮次（「2026-02 D++ 轮 50.37」）
+  if (/^\d{4}[-年]\d{1,2}\s*[A-Za-z]/.test(name)) return false
+  // 剥掉前缀后的形容词残片（「大额」「持续」「具体」），不是机构名
+  if (/^(大额|持续|具体|部分|其余|多家|数家|若干|相关|有关|上述|不具名|匿名|合计)/.test(name)) return false
   return true
 }
 
@@ -271,7 +311,7 @@ function splitTopLevel(s: string): { text: string; isBoundary: boolean }[] {
     if (depth === 0 && (ch === '，' || ch === ',' || ch === '；' || ch === ';')) {
       push()
       boundary = true          // 逗号：下一块属于新的角色段
-    } else if (depth === 0 && (ch === '/' || ch === '、')) {
+    } else if (depth === 0 && (ch === '/' || ch === '、' || ch === '+')) {
       push()
       boundary = false         // 斜杠/顿号：下一块与当前同角色
     } else {
@@ -322,9 +362,12 @@ export function companyInvestors(c: ResearchCompany): InvestorRef[] {
     for (const f of c.funding ?? []) pushFunding(f)
   }
 
+  // 人工结构化数据也可能写着「未完整披露」「某巨头」这类占位名，和自由文本走同一道过滤
+  const clean = refs.filter(r => isRealInstitution(r.name))
+
   // 去重：同名同轮只保留角色权重最高的一条
   const dedup = new Map<string, InvestorRef>()
-  for (const r of refs) {
+  for (const r of clean) {
     const k = `${r.name}|${roundKey(r.round, r.date)}`
     const prev = dedup.get(k)
     if (!prev || ROLE_RANK[r.role] > ROLE_RANK[prev.role]) dedup.set(k, r)
