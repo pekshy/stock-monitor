@@ -1,4 +1,4 @@
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
+import { HashRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { StockProvider } from './context/StockContext'
 import { EtfProvider } from './context/EtfContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
@@ -13,8 +13,6 @@ import Macro from './pages/Macro'
 import PaperTrading from './pages/PaperTrading'
 import ResearchHome from './pages/ResearchHome'
 import ResearchCompanies from './pages/ResearchCompanies'
-// 企业/股票详情已合并为统一页面 CompanyDetail；旧文件暂留作研究池版本回滚参考
-import ResearchInvestors from './pages/ResearchInvestors'
 
 function AppContent() {
   const { isAuthenticated, ready } = useAuth()
@@ -56,7 +54,8 @@ function AppContent() {
           {/* 行业研究模块（独立新增，不影响既有路由） */}
           <Route path="/research" element={<ResearchHome />} />
           <Route path="/research/companies" element={<ResearchCompanies />} />
-          <Route path="/research/investors" element={<ResearchInvestors />} />
+          {/* 投资机构已并入行业研究第四 tab，旧链接重定向并保留产业链范围参数 */}
+          <Route path="/research/investors" element={<Navigate to="/research?mt=investors" replace />} />
           <Route path="/research/company/:name" element={<CompanyDetail />} />
           {/* 宏观板块：市场指标独立成页，与交易板块解耦 */}
           <Route path="/macro" element={<Macro />} />

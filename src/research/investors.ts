@@ -54,6 +54,33 @@ export const KIND_LABEL: Record<InvestorKind, string> = {
 
 const ROLE_RANK: Record<InvestorRole, number> = { lead: 3, strategic: 2, follow: 1, other: 0 }
 
+/**
+ * 把融资日期归一成可比较的 `YYYY-MM`（缺月份记 `-00`，只保证同年排在月份之前）。
+ * 存量数据里日期写法并不统一：2026-03 / 2026.3 / 2026年3月 / 2026 / 2026-03-18 都有。
+ * 返回 null 表示无日期，排序与「近期」判断时统一沉底。
+ */
+export function monthKey(date?: string | null): string | null {
+  if (!date) return null
+  const m = String(date).match(/(\d{4})\D{0,2}(\d{1,2})?/)
+  if (!m) return null
+  const y = m[1]
+  if (!m[2]) return `${y}-00`
+  const mo = Math.min(12, Math.max(1, Number(m[2])))
+  return `${y}-${String(mo).padStart(2, '0')}`
+}
+
+/** 距今 months 个月所在月份（含当月），用于「近 12 个月有出手」的判断 */
+export function monthsAgoKey(months: number, from: Date = new Date()): string {
+  const d = new Date(from.getFullYear(), from.getMonth() - months, 1)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+}
+
+/** 展示用：YYYY-MM；只披露到年份的（YYYY-00）省掉月份，避免出现「2019-00」 */
+export function fmtMonth(key?: string | null): string {
+  if (!key) return '—'
+  return key.endsWith('-00') ? key.slice(0, 4) : key
+}
+
 /** 从文本推断角色 */
 export function roleOf(word: string): InvestorRole {
   if (/领投/.test(word)) return 'lead'
@@ -245,6 +272,8 @@ export interface InvestorCompanyHit {
   rounds: { round?: string; date?: string; role: InvestorRole }[]
   /** 最高角色权重（决定列表里显示领投还是跟投） */
   topRole: InvestorRole
+  /** 该企业内最近一次出手的月份（YYYY-MM），无日期为 null */
+  lastDate: string | null
 }
 
 /** 机构维度的聚合结果 */
@@ -262,7 +291,15 @@ export interface InvestorAggregate {
   unlistedCount: number
   /** 覆盖的细分环节（去重） */
   segs: string[]
-  /** 具体企业明细（企业数倒序无所谓，按名称排序稳定） */
+  /** 最近一次出手的月份（YYYY-MM）；决定「近期是否活跃」 */
+  lastDate: string | null
+  /** 首次出手的月份（YYYY-MM） */
+  firstDate: string | null
+  /** 近 12 个月参与的轮次数 */
+  recent12: number
+  /** 近 12 个月出手过的企业数 */
+  recentCompanies12: number
+  /** 具体企业明细 */
   hits: InvestorCompanyHit[]
 }
 
@@ -272,24 +309,45 @@ export interface InvestorAggregate {
  */
 export function aggregateInvestors(companies: ResearchCompany[]): InvestorAggregate[] {
   const map = new Map<string, InvestorAggregate>()
+  const cutoff12 = monthsAgoKey(12)
+  /**
+   * 机构类型的来源优先级：结构化数据里人工校正的 kind > 命名规则推断。
+   * ref.kind 与 kindOf(name) 不同，说明这条是 investorsStructured 显式声明的
+   * （funding 文本解析出来的 kind 恒等于 kindOf），据此区分两者。
+   */
+  const explicitKind = new Map<string, InvestorKind>()
+  const heuristicKind = new Map<string, InvestorKind>()
   for (const c of companies) {
     // 同一企业内同一机构只算一次企业数，但轮次要都记上
     const byName = new Map<string, InvestorCompanyHit>()
     for (const ref of companyInvestors(c)) {
+      const base = kindOf(ref.name)
+      if (ref.kind && ref.kind !== base) {
+        if (!explicitKind.has(ref.name)) explicitKind.set(ref.name, ref.kind)
+      } else if (!heuristicKind.has(ref.name)) {
+        heuristicKind.set(ref.name, base)
+      }
       let hit = byName.get(ref.name)
       if (!hit) {
-        hit = { company: c.name, seg: c.seg, industry: c.industry, listed: c.listed, rounds: [], topRole: 'other' }
+        hit = {
+          company: c.name, seg: c.seg, industry: c.industry, listed: c.listed,
+          rounds: [], topRole: 'other', lastDate: null,
+        }
         byName.set(ref.name, hit)
       }
       hit.rounds.push({ round: ref.round, date: ref.date, role: ref.role })
       if (ROLE_RANK[ref.role] > ROLE_RANK[hit.topRole]) hit.topRole = ref.role
+      const k = monthKey(ref.date)
+      if (k && (!hit.lastDate || k > hit.lastDate)) hit.lastDate = k
     }
     for (const [name, hit] of byName) {
       let agg = map.get(name)
       if (!agg) {
         agg = {
-          name, kind: kindOf(name), companyCount: 0, dealCount: 0, leadCount: 0,
-          listedCount: 0, unlistedCount: 0, segs: [], hits: [],
+          name, kind: explicitKind.get(name) ?? heuristicKind.get(name) ?? kindOf(name),
+          companyCount: 0, dealCount: 0, leadCount: 0,
+          listedCount: 0, unlistedCount: 0, segs: [], lastDate: null, firstDate: null,
+          recent12: 0, recentCompanies12: 0, hits: [],
         }
         map.set(name, agg)
       }
@@ -299,6 +357,19 @@ export function aggregateInvestors(companies: ResearchCompany[]): InvestorAggreg
       if (hit.listed) agg.listedCount++
       else agg.unlistedCount++
       if (hit.seg && !agg.segs.includes(hit.seg)) agg.segs.push(hit.seg)
+
+      // 近期活跃度：按轮次统计（一家企业今年投两轮记 2 笔），企业数另记一份
+      let recent = 0
+      for (const r of hit.rounds) {
+        const k = monthKey(r.date)
+        if (!k) continue
+        if (k >= cutoff12) recent++
+        if (!agg.firstDate || k < agg.firstDate) agg.firstDate = k
+        if (!agg.lastDate || k > agg.lastDate) agg.lastDate = k
+      }
+      agg.recent12 += recent
+      if (recent > 0) agg.recentCompanies12++
+
       agg.hits.push(hit)
     }
   }
@@ -308,6 +379,58 @@ export function aggregateInvestors(companies: ResearchCompany[]): InvestorAggreg
   list.sort((a, b) => b.companyCount - a.companyCount || b.leadCount - a.leadCount || a.name.localeCompare(b.name, 'zh'))
   return list
 }
+
+/** 机构榜的排序维度 */
+export type InvestorSort = 'companyCount' | 'dealCount' | 'leadCount' | 'recent'
+
+const cmpDateDesc = (a: string | null, b: string | null): number =>
+  (b ?? '').localeCompare(a ?? '')
+
+/** 按指定维度排序（返回新数组，不改原顺序） */
+export function sortInvestors(list: InvestorAggregate[], key: InvestorSort): InvestorAggregate[] {
+  const out = [...list]
+  if (key === 'recent') {
+    // 近期出手优先：近 12 个月笔数 → 最近出手月份 → 累计企业数
+    out.sort((a, b) =>
+      b.recent12 - a.recent12 || cmpDateDesc(a.lastDate, b.lastDate) || b.companyCount - a.companyCount
+      || a.name.localeCompare(b.name, 'zh'))
+  } else {
+    out.sort((a, b) =>
+      b[key] - a[key] || b.companyCount - a.companyCount || a.name.localeCompare(b.name, 'zh'))
+  }
+  return out
+}
+
+/** 机构的单笔出手（详情页时间线用，已按日期倒序） */
+export interface InvestorDeal {
+  company: string
+  seg?: string
+  industry: string
+  listed?: boolean
+  round?: string
+  /** 原始日期串，保留 2026-03 这种精度 */
+  date?: string
+  /** 归一后的月份，用于排序 */
+  month: string | null
+  role: InvestorRole
+}
+
+/** 把机构的企业明细摊平成「一笔一笔」的出手记录，最近的在最前 */
+export function investorDeals(agg: InvestorAggregate): InvestorDeal[] {
+  const out: InvestorDeal[] = []
+  for (const h of agg.hits) {
+    for (const r of h.rounds) {
+      out.push({
+        company: h.company, seg: h.seg, industry: h.industry, listed: h.listed,
+        round: r.round, date: r.date, month: monthKey(r.date), role: r.role,
+      })
+    }
+  }
+  out.sort((a, b) =>
+    (b.month ?? '').localeCompare(a.month ?? '') || a.company.localeCompare(b.company, 'zh'))
+  return out
+}
+
 
 /** 机构在单个细分环节的投资集中度（可用于「哪些机构押注了设备」这类问题） */
 export function investorsBySeg(companies: ResearchCompany[], seg: string): InvestorAggregate[] {

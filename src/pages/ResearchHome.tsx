@@ -1,17 +1,20 @@
-import React, { useMemo, useState, useEffect, useCallback } from 'react'
-import { useSearchParams, Link } from 'react-router-dom'
+import React, { useMemo, useState, useEffect, useCallback, useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { FileText, Zap, StickyNote, RefreshCw, CloudOff, ChevronRight, ChevronDown, TrendingUp, Flame, Building2, Layers, X } from 'lucide-react'
 import { INDUSTRY_DATA, TREE, isStage, treeLeaves, type TreeItem, type TreeStage } from '../research/data'
 import { useIntel, useCloudCompanies, parseList, INTEL_RETENTION_DAYS, type CloudNote, type CompanyRecord } from '../research/api'
 import { fmtDate } from '../research/format'
 import { CompanyTable } from './ResearchCompanies'
+import { InvestorBoard } from './ResearchInvestors'
+import { aggregateInvestors } from '../research/investors'
 import { useWatchlist } from '../research/watchlist'
 import { useStockContext } from '../context/StockContext'
 import NotesPanel from '../components/NotesPanel'
 import { useAuth } from '../context/AuthContext'
 
 type TabType = 'reports' | 'events'
-type MainTab = 'intel' | 'notes' | 'companies'
+/** 顶层 tab 顺序即展示顺序：行业情报 → 研究笔记 → 企业名单 → 投资机构 */
+type MainTab = 'intel' | 'notes' | 'companies' | 'investors'
 
 const REPORT_TAB: Record<TabType, string> = {
   reports: '研究报告', events: '重大事件',
@@ -99,6 +102,7 @@ const ResearchHome: React.FC = () => {
   const mainTab: MainTab =
     searchParams.get('mt') === 'companies' ? 'companies'
     : searchParams.get('mt') === 'notes' ? 'notes'
+    : searchParams.get('mt') === 'investors' ? 'investors'
     : 'intel'
   const tab: TabType = (['reports', 'events'] as TabType[]).includes(searchParams.get('tab') as TabType)
     ? (searchParams.get('tab') as TabType) : 'reports'
@@ -190,7 +194,8 @@ const ResearchHome: React.FC = () => {
     patchParams({ stage: id, sub: null })
     setExpandedStage(e => (stage === id ? (e === id ? null : id) : id))
   }
-  const pickSub = (name: string) => { setTreeOpen(false); patchParams({ sub: name, mt: 'companies' }) }
+  // 细分点击：默认跳到企业名单；已在投资机构 tab 时留在机构视图，看该细分的机构榜
+  const pickSub = (name: string) => { setTreeOpen(false); patchParams({ sub: name, mt: mainTab === 'investors' ? 'investors' : 'companies' }) }
 
   useEffect(() => { document.title = '行业研究 · 涛哥投研工作室' }, [])
 
@@ -290,6 +295,17 @@ const ResearchHome: React.FC = () => {
     events: filteredEvents.length,
     notes: filteredNotes.length,
   }), [filteredReports, filteredEvents, filteredNotes])
+
+  /** 顶部 tab 的 DOM 引用：窄屏横向滚动时把选中项滚进可视区 */
+  const tabRefs = useRef<Record<MainTab, HTMLButtonElement | null>>({ intel: null, notes: null, companies: null, investors: null })
+  useEffect(() => {
+    tabRefs.current[mainTab]?.scrollIntoView({ block: 'nearest', inline: 'center' })
+  }, [mainTab])
+
+  /** 当前产业链范围内的机构家数（tab 角标）。范围没变时只算一次 */
+  const investorCount = useMemo(
+    () => aggregateInvestors(scopePool).length,
+    [scopePool])
 
   const listData = [
     { key: 'reports' as const, list: filteredReports },
@@ -467,33 +483,26 @@ const ResearchHome: React.FC = () => {
           </div>
         )}
 
-        {/* 顶层 tab：行业情报 / 研究笔记 / 企业名单（投资机构在桌面端保留） */}
+        {/* 顶层 tab：行业情报 → 研究笔记 → 企业名单 → 投资机构（后两者与左侧产业链范围联动） */}
         <div className="flex items-center gap-1 mb-3 overflow-x-auto md:overflow-visible">
-          <button
-            onClick={() => patchParams({ mt: 'intel' })}
-            className={`shrink-0 px-4 py-2 text-sm rounded-lg transition-colors ${
-              mainTab === 'intel' ? 'bg-blue-600 text-white font-medium shadow-sm' : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-100 shadow-sm'}`}
-          >行业情报</button>
-          <button
-            onClick={() => patchParams({ mt: 'companies' })}
-            className={`px-4 py-2 text-sm rounded-lg transition-colors ${
-              mainTab === 'companies' ? 'bg-blue-600 text-white font-medium shadow-sm' : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-100 shadow-sm'}`}
-          >企业名单<span className="hidden md:inline text-xs opacity-70"> · {scopeLabel} {scopePool.length} 家</span></button>
-          <button
-            onClick={() => patchParams({ mt: 'notes' })}
-            className={`px-4 py-2 text-sm rounded-lg transition-colors flex items-center gap-1.5 ${
-              mainTab === 'notes' ? 'bg-blue-600 text-white font-medium shadow-sm' : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-100 shadow-sm'}`}
-          >
-            <StickyNote className="h-3.5 w-3.5" />研究笔记
-            <span className="text-xs opacity-70">· {counts.notes} 条</span>
-          </button>
-          <Link
-            to="/research/investors"
-            className="hidden md:flex ml-auto px-4 py-2 text-sm rounded-lg transition-colors items-center gap-1.5 bg-white text-gray-600 hover:bg-gray-50 border border-gray-100 shadow-sm"
-            title="按机构维度统计半导体领域的投资版图"
-          >
-            <Building2 className="h-3.5 w-3.5" />投资机构
-          </Link>
+          {([
+            { key: 'intel', label: '行业情报', count: null, icon: null },
+            { key: 'notes', label: '研究笔记', count: `${counts.notes} 条`, icon: <StickyNote className="h-3.5 w-3.5" /> },
+            { key: 'companies', label: '企业名单', count: `${scopeLabel} ${scopePool.length} 家`, icon: null },
+            { key: 'investors', label: '投资机构', count: `${investorCount} 家`, icon: <Building2 className="h-3.5 w-3.5" /> },
+          ] as { key: MainTab; label: string; count: string | null; icon: React.ReactNode }[]).map(t => (
+            <button
+              key={t.key}
+              ref={el => { tabRefs.current[t.key] = el }}
+              onClick={() => patchParams({ mt: t.key, inv: null })}
+              title={t.key === 'investors' ? '按机构维度统计当前产业链范围内的投资版图' : undefined}
+              className={`shrink-0 flex items-center gap-1.5 px-2.5 sm:px-4 py-2 text-[13px] sm:text-sm rounded-lg transition-colors ${
+                mainTab === t.key ? 'bg-blue-600 text-white font-medium shadow-sm' : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-100 shadow-sm'}`}
+            >
+              {t.icon}{t.label}
+              {t.count && <span className="hidden sm:inline text-xs opacity-70">· {t.count}</span>}
+            </button>
+          ))}
         </div>
 
         {mainTab === 'companies' && (
@@ -523,6 +532,17 @@ const ResearchHome: React.FC = () => {
               loading={loading}
             />
           </div>
+        )}
+
+        {mainTab === 'investors' && (
+          <InvestorBoard
+            pool={scopePool}
+            allCompanies={cloudCompanies}
+            loading={coLoading}
+            scopeName={scopeChainLabel || '全部'}
+            showSegs={!seg}
+            scopeIndustry={industry}
+          />
         )}
 
         {mainTab === 'intel' && (
