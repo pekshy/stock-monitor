@@ -223,6 +223,8 @@ function isRealInstitution(name: string): boolean {
   if (/(五大行|六大行|三大运营商|头部机构|一线机构|知名机构)/.test(name)) return false
   // 日期 + 轮次（「2026-02 D++ 轮 50.37」）
   if (/^\d{4}[-年]\d{1,2}\s*[A-Za-z]/.test(name)) return false
+  // 发行方式不是投资机构（「公开发行」「上交所科创板公开发行」「公开发行 2488.29 万股」）
+  if (/(公开发行|网上发行|网下配售|IPO\s*发行)/.test(name)) return false
   // 剥掉前缀后的形容词残片（「大额」「持续」「具体」），不是机构名
   if (/^(大额|持续|具体|部分|其余|多家|数家|若干|相关|有关|上述|不具名|匿名|合计)/.test(name)) return false
   return true
@@ -351,7 +353,7 @@ function roundKey(round?: string | null, date?: string | null): string {
 function roundTags(round?: string | null): Set<string> {
   const s = (round ?? '').toLowerCase().replace(/\s+/g, '')
   const tags = new Set<string>()
-  for (const m of s.matchAll(/pre-[a-e]|[a-e]\++|天使|种子|战略|股权|政府|ipo|基石|并购|定增/g)) {
+  for (const m of s.matchAll(/pre-[a-e]|[a-e]\++|天使|种子|战略|股权|政府|ipo|基石|并购|定增|新一轮/g)) {
     tags.add(m[0])
     // pre-A 同时记下 a，避免「Pre-A 轮」与「A 轮」因写法差异被当成两轮
     if (m[0].startsWith('pre-')) tags.add(m[0].slice(4))
