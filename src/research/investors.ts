@@ -227,6 +227,12 @@ function isRealInstitution(name: string): boolean {
   if (/(公开发行|网上发行|网下配售|IPO\s*发行)/.test(name)) return false
   // 剥掉前缀后的形容词残片（「大额」「持续」「具体」），不是机构名
   if (/^(大额|持续|具体|部分|其余|多家|数家|若干|相关|有关|上述|不具名|匿名|合计)/.test(name)) return false
+  // 整句叙事被切开后的残片：句号结尾、IPO 进程、日期开头、订单/估值描述（航天一级市场常见）
+  if (/[。.]$/.test(name)) return false
+  if (/(获受理|已受理|已问询|递表|过会|注册生效|辅导备案)/.test(name)) return false
+  if (/^\d{4}\s*年?/.test(name)) return false
+  if (/^\d+\s*星$/.test(name)) return false
+  if (/(控制权|军采|资格暂停|经营风险|订单超|已获三证|已开启|已发射卫星|投后估值)/.test(name)) return false
   return true
 }
 
