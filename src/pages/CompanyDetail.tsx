@@ -368,7 +368,8 @@ const CompanyDetail: React.FC = () => {
           </div>
         </Card>
       )}
-      {!listed && !!(company.tech?.length) && (
+      {/* 技术/产品动态：上市与非上市都展示（有数据才渲染），研究档案的核心内容 */}
+      {!!(company.tech?.length) && (
         <Card title="技术突破 / 产品动态">
           <div className="space-y-2">
             {company.tech!.map((t, i) => {
@@ -387,8 +388,8 @@ const CompanyDetail: React.FC = () => {
         </Card>
       )}
 
-      {/* 产品线 / 客户 / 订单：未上市企业最需要看清「卖什么、卖给谁」 */}
-      {!listed && !!(company.productLine?.length || company.customers || company.orders) && (
+      {/* 产品线 / 客户 / 订单：看清「卖什么、卖给谁」，上市与非上市都展示 */}
+      {!!(company.productLine?.length || company.customers || company.orders) && (
         <Card
           title="产品与客户"
           icon={<Box className="h-4 w-4" />}
