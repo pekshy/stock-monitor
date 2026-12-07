@@ -28,6 +28,8 @@ export interface InvestorRef {
   kind?: InvestorKind
   /** 备注 */
   note?: string
+  /** 来源：manual=人工结构化数据，text=funding 自由文本（合并同月重复时人工优先） */
+  src?: 'manual' | 'text'
 }
 
 export const ROLE_LABEL: Record<InvestorRole, string> = {
@@ -341,12 +343,53 @@ function roundKey(round?: string | null, date?: string | null): string {
   return `${r}|${y}`
 }
 
+/**
+ * 轮次标签：把「A轮/战略融资」「战略融资（增资）」「B+/B2 轮」拆成可比对的档位标签。
+ * 同一机构同一个月出现两条记录、标签有交集时，基本可判定是同一笔交易的不同写法
+ * （不同媒体/公告的表述差异），而不是同月连投两轮。
+ */
+function roundTags(round?: string | null): Set<string> {
+  const s = (round ?? '').toLowerCase().replace(/\s+/g, '')
+  const tags = new Set<string>()
+  for (const m of s.matchAll(/pre-[a-e]|[a-e]\++|天使|种子|战略|股权|政府|ipo|基石|并购|定增/g)) {
+    tags.add(m[0])
+    // pre-A 同时记下 a，避免「Pre-A 轮」与「A 轮」因写法差异被当成两轮
+    if (m[0].startsWith('pre-')) tags.add(m[0].slice(4))
+  }
+  return tags
+}
+
+/** 同一笔记录里挑「信息更全」的一条：角色权重 > 人工结构化 > 有备注 > 轮次写得更具体 */
+function richerRef(a: InvestorRef, b: InvestorRef): boolean {
+  if (ROLE_RANK[a.role] !== ROLE_RANK[b.role]) return ROLE_RANK[a.role] > ROLE_RANK[b.role]
+  if ((a.src === 'manual') !== (b.src === 'manual')) return a.src === 'manual'
+  const na = a.note?.length ?? 0, nb = b.note?.length ?? 0
+  if (na !== nb) return na > nb
+  return (a.round?.length ?? 0) > (b.round?.length ?? 0)
+}
+
+/** 同月同机构的记录里，把标签有交集的合并成一条 */
+function mergeSameMonth(list: InvestorRef[]): InvestorRef[] {
+  const sorted = [...list].sort((a, b) => (richerRef(a, b) ? -1 : richerRef(b, a) ? 1 : 0))
+  const groups: { ref: InvestorRef; tags: Set<string> }[] = []
+  for (const r of sorted) {
+    const tags = roundTags(r.round)
+    const g = groups.find(x => x.tags.size > 0 && tags.size > 0 && [...tags].some(t => x.tags.has(t)))
+    if (g) for (const t of tags) g.tags.add(t)
+    else groups.push({ ref: r, tags })
+  }
+  return groups.map(g => g.ref)
+}
+
 export function companyInvestors(c: ResearchCompany): InvestorRef[] {
   const refs: InvestorRef[] = []
   const covered = new Set<string>()
   const pushFunding = (f: { round?: string; date?: string; inv?: string | string[]; investors?: string }) => {
     for (const it of splitInvestors(f.inv ?? f.investors)) {
-      refs.push({ name: normInvestor(it.name), role: it.role, round: f.round, date: f.date, kind: kindOf(it.name) })
+      refs.push({
+        name: normInvestor(it.name), role: it.role, round: f.round, date: f.date,
+        kind: kindOf(it.name), src: 'text',
+      })
     }
   }
 
@@ -355,7 +398,7 @@ export function companyInvestors(c: ResearchCompany): InvestorRef[] {
       const name = normInvestor(i.name)
       refs.push({
         name, role: i.role, round: i.round, date: i.date,
-        kind: normKind(i.kind) ?? kindOf(name), note: i.note,
+        kind: normKind(i.kind) ?? kindOf(name), note: i.note, src: 'manual',
       })
       covered.add(roundKey(i.round, i.date))
     }
@@ -369,14 +412,61 @@ export function companyInvestors(c: ResearchCompany): InvestorRef[] {
   // 人工结构化数据也可能写着「未完整披露」「某巨头」这类占位名，和自由文本走同一道过滤
   const clean = refs.filter(r => isRealInstitution(r.name))
 
-  // 去重：同名同轮只保留角色权重最高的一条
+  // 去重第一层：同名同轮只保留角色权重最高的一条
   const dedup = new Map<string, InvestorRef>()
   for (const r of clean) {
     const k = `${r.name}|${roundKey(r.round, r.date)}`
     const prev = dedup.get(k)
-    if (!prev || ROLE_RANK[r.role] > ROLE_RANK[prev.role]) dedup.set(k, r)
+    if (!prev || richerRef(r, prev)) dedup.set(k, r)
   }
-  return [...dedup.values()]
+
+  // 去重第二层：同一机构、同一个月、轮次标签有交集 —— 同一笔交易的三种写法
+  // （杰冯测试 2021-10 的「战略融资」「A轮/战略融资」「战略融资（增资）」曾显示成三条）。
+  const byMonth = new Map<string, InvestorRef[]>()
+  const out: InvestorRef[] = []
+  for (const r of dedup.values()) {
+    const m = monthKey(r.date)
+    if (!m) { out.push(r); continue }
+    const k = `${r.name}|${m}`
+    const bucket = byMonth.get(k)
+    if (bucket) bucket.push(r)
+    else byMonth.set(k, [r])
+  }
+  for (const bucket of byMonth.values()) {
+    if (bucket.length === 1) out.push(bucket[0])
+    else out.push(...mergeSameMonth(bucket))
+  }
+
+  // 去重第三层：同一年里「只写了年份」的记录（2021）并到同年有月份的同轮记录（2021-02）。
+  // 老数据里同一笔交易常有两种精度，只按月份做 key 会并排显示成两条（如哈勃的本诺电子、博康信息）。
+  const byYear = new Map<string, InvestorRef[]>()
+  for (const r of out) {
+    const m = monthKey(r.date)
+    if (!m) continue
+    const k = `${r.name}|${m.slice(0, 4)}`
+    const bucket = byYear.get(k)
+    if (bucket) bucket.push(r)
+    else byYear.set(k, [r])
+  }
+  const drop = new Set<InvestorRef>()
+  for (const bucket of byYear.values()) {
+    if (bucket.length < 2) continue
+    const monthPrecise = bucket.filter(r => !(monthKey(r.date) ?? '').endsWith('-00'))
+    const yearOnly = bucket.filter(r => (monthKey(r.date) ?? '').endsWith('-00'))
+    if (!monthPrecise.length) continue
+    for (const y of yearOnly) {
+      const tags = roundTags(y.round)
+      if (!tags.size) continue
+      const hit = monthPrecise.find(m => [...tags].some(t => roundTags(m.round).has(t)))
+      if (!hit) continue
+      drop.add(y)
+      // 结构化记录常只写年份、但角色标注更准（如「华控基金 follow」vs 文本解析出的 other），
+      // 丢弃前把更强的角色带过去，避免合并后从跟投降级成投资方。
+      if (ROLE_RANK[y.role] > ROLE_RANK[hit.role]) hit.role = y.role
+      if (!hit.note && y.note) hit.note = y.note
+    }
+  }
+  return drop.size ? out.filter(r => !drop.has(r)) : out
 }
 
 /** 单家机构在某企业里的投资足迹 */
