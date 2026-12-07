@@ -217,7 +217,7 @@ const CompanyDetail: React.FC = () => {
             <summary className="text-[11px] text-blue-600 cursor-pointer select-none hover:text-blue-700 w-fit">
               技术路线说明
             </summary>
-            <p className="text-[12.5px] text-gray-500 leading-relaxed mt-2 pl-3 border-l-2 border-gray-100">
+            <p className="text-[12.5px] text-gray-500 leading-relaxed mt-2 pl-3 border-l-2 border-gray-100 whitespace-pre-line">
               {company.descDetail}
             </p>
           </details>
