@@ -76,6 +76,10 @@ const ALIAS: Record<string, string> = {
   'Mirae Asset': '未来资产',
   'Mirae Asset(未来资产)': '未来资产',
   'Mirae Asset（未来资产）': '未来资产',
+  // 淡马锡在存量数据里有多种写法，统一到同一主体
+  '淡马锡Temasek': '淡马锡',
+  'Temasek': '淡马锡',
+  '淡马锡（Palace Investments）': '淡马锡',
 }
 
 /** 机构名归一（去尾部「（有限合伙）」、剥角色尾巴与「X旗下…基金」前缀后再查别名表） */
