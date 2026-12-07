@@ -214,6 +214,10 @@ export function useCloudCompanies() {
           if (q) hit += 1
           return {
             ...r.data,
+            // data JSON 里的 name/code 可能为 null（历史批量补录脚本写空），
+            // 以表列为准，否则详情页标题空白、列表搜索会因 name.includes 直接崩
+            name: r.name || r.data?.name,
+            code: r.code || r.data?.code,
             // data JSON 里偶尔缺 industry（老行 / 手工补的），用表上的 industry 列兜底，
             // 否则这家企业会从所有「按行业筛选」的视图里消失，只在「全部」里出现
             industry: r.data?.industry || r.industry,

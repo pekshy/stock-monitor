@@ -83,7 +83,7 @@ export const InvestorBoard: React.FC<{
     if (kind !== 'all') list = list.filter(a => a.kind === kind)
     if (recentOnly) list = list.filter(a => a.recent12 > 0)
     const kw = q.trim()
-    if (kw) list = list.filter(a => a.name.includes(kw) || a.hits.some(h => h.company.includes(kw)))
+    if (kw) list = list.filter(a => (a.name ?? '').includes(kw) || a.hits.some(h => (h.company ?? '').includes(kw)))
     return sortInvestors(list, sort)
   }, [scoped, kind, recentOnly, q, sort])
 

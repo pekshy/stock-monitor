@@ -53,7 +53,7 @@ export const CompanyTable: React.FC<{
     else if (view === 'unlisted') list = list.filter(c => !c.listed)
     else if (view !== 'all') list = list.filter(c => c.listed && marketOfCode(c.code) === view)
     const kw = q.trim()
-    if (kw) list = list.filter(c => c.name.includes(kw) || (c.code ?? '').includes(kw) || (c.desc ?? '').includes(kw))
+    if (kw) list = list.filter(c => (c.name ?? '').includes(kw) || (c.code ?? '').includes(kw) || (c.desc ?? '').includes(kw))
     return coSort(list)
   }, [pool, view, q])
 
