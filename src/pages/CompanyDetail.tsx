@@ -400,7 +400,8 @@ const CompanyDetail: React.FC = () => {
               {company.productLine.map((p, i) => (
                 <div key={i} className="flex items-baseline gap-2 text-[13px] text-gray-800">
                   <span className="w-1 h-1 rounded-full bg-gray-300 shrink-0 mt-[7px]" />
-                  <span className="leading-relaxed">{p}</span>
+                  {/* 历史数据里可能有对象格式（{name,spec,status}），直接渲染会触发 React #31 整页白屏 */}
+                  <span className="leading-relaxed">{typeof p === 'string' ? p : String((p as unknown as { name?: string })?.name ?? '')}</span>
                 </div>
               ))}
             </div>
