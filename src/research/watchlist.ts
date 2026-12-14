@@ -48,6 +48,7 @@ const SEG_LABEL: Record<string, string> = {
   industrial: '整机本体',
   humanoid: '整机本体',
   integrator: '柔性生产线',
+  medbot: '医疗机器人',
 }
 
 function segLabel(seg?: string | null): string {
