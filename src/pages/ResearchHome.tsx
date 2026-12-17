@@ -241,7 +241,9 @@ const ResearchHome: React.FC = () => {
       // 但可能被挂到别的行业节点下（光迅科技归量子、东山精密归 PCB、芯速联归半导体设计），
       // 先按行业卡会把它们从名单里误杀，导致左侧显示 13 家、右侧只剩 9 家。
       const names = subInfo?.companies ?? []
-      list = list.filter(c => names.includes(c.name))
+      // 细分名单以本地 TREE 为准；同时兼容云端 data.sub 精确匹配，
+      // 让「公司细分归属」可只写库（如空间推进的专业推进供应商），无需改本地代码。
+      list = list.filter(c => names.includes(c.name) || (!!c.sub && c.sub === sub))
     } else if (seg && stageInfo) {
       // 中间层级：该阶段下全部子细分企业并集去重（同一家公司可出现在多个子细分里，如新凯来）
       const names = new Set(stageInfo.leaves.flatMap(l => l.companies ?? []))
