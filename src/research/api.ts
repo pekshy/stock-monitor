@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useMemo } from 'react'
 import { supabase } from '../utils/supabase'
-import { COMPANIES, INTEL_FALLBACK, ANN_FALLBACK, type ResearchCompany } from './data'
+import type { ResearchCompany } from './data'
 import type { ResearchQuote } from './quotes'
 import { bareCode } from './format'
 import { noteHash } from './notes'
@@ -136,11 +136,11 @@ export function useIntel(): IntelData {
       if (!alive) return
       const ok = r !== null || e !== null
       setCloudOk(ok)
-      // 云端可用用云端（云端为空表也尊重空表）；不可达才用兜底。
-      // 兜底是打包时的静态快照，同样要过 7 天窗口——过期数据宁可空着也不展示。
+      // 纯云端读取：研报/事件都来自 research_reports / research_events，无本地兜底。
+      // 同样过 7 天窗口——过期数据宁可空着也不展示。
       const inWindow = <T extends { date: string }>(rows: T[]): T[] => rows.filter(x => x.date >= cutoff)
-      setReports(inWindow(ok ? (r ?? []) : INTEL_FALLBACK.reports as CloudReport[]))
-      setEvents(inWindow(ok ? (e ?? []) : INTEL_FALLBACK.events as CloudEvent[]))
+      setReports(inWindow(r ?? []))
+      setEvents(inWindow(e ?? []))
       setNotes(n ?? [])
       setLoading(false)
     })()
@@ -170,7 +170,7 @@ export interface CompanyRecord extends ResearchCompany {
 }
 
 export function useCloudCompanies() {
-  const [companies, setCompanies] = useState<CompanyRecord[]>(COMPANIES)
+  const [companies, setCompanies] = useState<CompanyRecord[]>([])
   const [cloudOk, setCloudOk] = useState(false)
   const [quoteDate, setQuoteDate] = useState<string | null>(null)
   const [quoted, setQuoted] = useState(0)
@@ -235,6 +235,12 @@ export function useCloudCompanies() {
         setQuoted(hit)
         setQuoteDate(mainDate)
         setCloudOk(true)
+      } else {
+        // 纯云端：无本地兜底，云端空/不可达时清空并标记未连通
+        setCompanies([])
+        setQuoted(0)
+        setQuoteDate(null)
+        setCloudOk(false)
       }
       setLoading(false)
     })()
@@ -281,14 +287,8 @@ export function useCompanyAnnouncements(code?: string | null) {
         if (error) throw error
         if (alive) setAnns((data ?? []) as CloudAnnouncement[])
       } catch {
-        // 云端不可达：用注入的公告兜底（key 为裸代码）
-        if (alive) {
-          const fb = ANN_FALLBACK[bare]
-          setAnns(fb ? fb.announcements.map((a, i) => ({
-            id: i, code: bare, date: a.date, tag: a.tag, title: a.title,
-            attach_url: a.attachUrl ?? null, detail_url: a.detailUrl ?? null,
-          })) : [])
-        }
+        // 纯云端：无本地兜底，不可达时留空
+        if (alive) setAnns([])
       } finally {
         if (alive) setLoading(false)
       }
