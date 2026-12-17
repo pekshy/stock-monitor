@@ -701,7 +701,6 @@ const IndustryTree: React.FC<{
                                               title={sb.desc || sb.name}
                                             >
                                               <span className="truncate">{sb.name}</span>
-                                              {sb.companies?.length ? <span className="shrink-0 text-gray-400 ml-auto">{sb.companies.length}</span> : null}
                                             </button>
                                           ))}
                                         </div>
@@ -717,7 +716,6 @@ const IndustryTree: React.FC<{
                                     title={it.desc || it.name}
                                   >
                                     <span className="truncate">{it.name}</span>
-                                    {it.companies?.length ? <span className="shrink-0 text-gray-300 ml-auto">{it.companies.length}</span> : null}
                                   </button>
                                 )
                               })}
